@@ -91,12 +91,10 @@
 \@LN{57}{0}
 \@LN{58}{0}
 \@LN{59}{0}
-\citation{xia2023retailsynth,xia2024simulationretailpromotions}
-\citation{3webshopscalablerealworldweb,wang2025shoppingbench}
-\citation{aimbenchevaluatingdecisionmakingbiases}
-\citation{invagentlargelanguagemodel}
-\citation{baek2026aiagentsinventorycontrol}
-\citation{deb2026stocktakemeasuringgapperception}
+\citation{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking}
+\citation{sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}
+\citation{he2026ycbench,han2026llmagentscfosbenchmarking}
+\citation{pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {Comparison with related benchmarks.} Supplier means that suppliers differ in an attribute the agent cannot observe. Cash means a cash balance with recurring costs and a failure rule. Data means demand fitted to or replayed from real sales. Reference names the non-LLM comparison point, which is a hindsight optimum or a policy that sees agent-visible information (visible), the true generative parameters, or hidden state (privileged). Target is the quantity scored beyond aggregate outcomes. \textcolor {green!45!black}{{\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 51}}{} present, \pmark  {} partial, \textcolor {red!70!black}{{\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 55}}{} absent.}}{2}{table.caption.2}\protected@file@percent }
 \newlabel{tab:benchmark_axes}{{1}{2}{\textbf {Comparison with related benchmarks.} Supplier means that suppliers differ in an attribute the agent cannot observe. Cash means a cash balance with recurring costs and a failure rule. Data means demand fitted to or replayed from real sales. Reference names the non-LLM comparison point, which is a hindsight optimum or a policy that sees agent-visible information (visible), the true generative parameters, or hidden state (privileged). Target is the quantity scored beyond aggregate outcomes. \cmark {} present, \pmark {} partial, \xmark {} absent}{table.caption.2}{}}
 \newlabel{tab:benchmark_axes@cref}{{[table][1][]1}{[1][1][]2}{}{}{}}
@@ -167,11 +165,11 @@
 \@LN{122}{1}
 \@LN{123}{1}
 \@LN{124}{1}
-\@LN{125}{1}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
 \newlabel{sec:related_work}{{2}{2}{Related Work}{section.2}{}}
 \newlabel{sec:related_work@cref}{{[section][2][]2}{[1][2][]2}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Inventory and retail decisions.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Business operation benchmarks.}{2}{section*.4}\protected@file@percent }
+\@LN{125}{1}
 \@LN{126}{1}
 \@LN{127}{1}
 \@LN{128}{1}
@@ -180,15 +178,12 @@
 \@LN{131}{1}
 \@LN{132}{1}
 \@LN{133}{1}
-\citation{backlund2025vendingbenchbenchmarklongtermcoherence,andonlabs2025vendingbench2}
-\citation{he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking}
-\citation{sugiura2026coffeebenchbenchmarkinglonghorizonllm}
-\citation{zheng2026marketbenchbenchmarkinglargelanguage}
-\citation{shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}
-\citation{xu2024theagentcompany,odysseybenchevaluatingllmagents,yuan2026osworld2,malay2026enterpriseopsgym,utltabench}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {RetailBench overview.} The environment turns retail records into a partially observable store. An agent or reference policy operates the store through tools, and the evaluation reads both the store records and the interaction logs. Latent demand and supplier quality stay hidden from the agent and are available to the evaluator.}}{3}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:retailbench_framework}{{2}{3}{\textbf {RetailBench overview.} The environment turns retail records into a partially observable store. An agent or reference policy operates the store through tools, and the evaluation reads both the store records and the interaction logs. Latent demand and supplier quality stay hidden from the agent and are available to the evaluator}{figure.caption.3}{}}
-\newlabel{fig:retailbench_framework@cref}{{[figure][2][]2}{[1][2][]3}{}{}{}}
+\citation{aimbenchevaluatingdecisionmakingbiases,baek2026aiagentsinventorycontrol}
+\citation{deb2026stocktakemeasuringgapperception}
+\citation{DominicksDataset}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {RetailBench overview.} (a) Recorded sales data and LLM-generated reviews and news supply the content of the store. (b) An agent operates the simulated supermarket through repeated observations and actions. (c) Each trajectory is scored by its business outcomes and by a process-level evaluation, which locates the gap between the evidence an agent collects and the decisions it makes.}}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:retailbench_overview}{{2}{3}{\textbf {RetailBench overview.} (a) Recorded sales data and LLM-generated reviews and news supply the content of the store. (b) An agent operates the simulated supermarket through repeated observations and actions. (c) Each trajectory is scored by its business outcomes and by a process-level evaluation, which locates the gap between the evidence an agent collects and the decisions it makes}{figure.caption.3}{}}
+\newlabel{fig:retailbench_overview@cref}{{[figure][2][]2}{[1][2][]3}{}{}{}}
 \def\@LN@column{1}
 \@LN{134}{2}
 \@LN{135}{2}
@@ -204,7 +199,6 @@
 \@LN{145}{2}
 \@LN{146}{2}
 \@LN{147}{2}
-\@writefile{toc}{\contentsline {paragraph}{Business operation agents.}{3}{section*.5}\protected@file@percent }
 \@LN{148}{2}
 \@LN{149}{2}
 \@LN{150}{2}
@@ -213,6 +207,7 @@
 \@LN{153}{2}
 \@LN{154}{2}
 \@LN{155}{2}
+\@writefile{toc}{\contentsline {paragraph}{Inventory decision benchmarks.}{3}{section*.5}\protected@file@percent }
 \@LN{156}{2}
 \@LN{157}{2}
 \@LN{158}{2}
@@ -225,10 +220,10 @@
 \@LN{165}{2}
 \@LN{166}{2}
 \@LN{167}{2}
-\def\@LN@column{2}
 \@LN{168}{2}
 \@LN{169}{2}
 \@LN{170}{2}
+\def\@LN@column{2}
 \@LN{171}{2}
 \@LN{172}{2}
 \@LN{173}{2}
@@ -238,13 +233,15 @@
 \@LN{177}{2}
 \@LN{178}{2}
 \@LN{179}{2}
+\@writefile{toc}{\contentsline {section}{\numberline {3}The RetailBench Benchmark}{3}{section.3}\protected@file@percent }
+\newlabel{sec:env}{{3}{3}{The RetailBench Benchmark}{section.3}{}}
+\newlabel{sec:env@cref}{{[section][3][]3}{[1][3][]3}{}{}{}}
 \@LN{180}{2}
 \@LN{181}{2}
 \@LN{182}{2}
 \@LN{183}{2}
 \@LN{184}{2}
 \@LN{185}{2}
-\@writefile{toc}{\contentsline {paragraph}{Long-horizon agent evaluation.}{3}{section*.6}\protected@file@percent }
 \@LN{186}{2}
 \@LN{187}{2}
 \@LN{188}{2}
@@ -253,33 +250,34 @@
 \@LN{191}{2}
 \@LN{192}{2}
 \@LN{193}{2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data Sources}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:data}{{3.1}{3}{Data Sources}{subsection.3.1}{}}
+\newlabel{sec:data@cref}{{[subsection][1][3]3.1}{[1][3][]3}{}{}{}}
 \@LN{194}{2}
 \@LN{195}{2}
 \@LN{196}{2}
+\@writefile{toc}{\contentsline {paragraph}{Sales records.}{3}{section*.7}\protected@file@percent }
 \@LN{197}{2}
-\citation{DominicksDataset}
-\citation{xia2023retailsynth,mcfadden_conditional_1974}
+\@LN{198}{2}
+\@LN{199}{2}
+\@LN{200}{2}
+\@LN{201}{2}
+\@LN{202}{2}
+\@LN{203}{2}
+\@LN{204}{2}
+\@LN{205}{2}
 \citation{hou2024bridging}
 \citation{ashraq2025financialNewsArticles}
+\citation{xia2023retailsynth,mcfadden_conditional_1974}
 \def\@LN@column{1}
-\@LN{198}{3}
-\@writefile{toc}{\contentsline {section}{\numberline {3}The RetailBench Benchmark}{4}{section.3}\protected@file@percent }
-\newlabel{sec:env}{{3}{4}{The RetailBench Benchmark}{section.3}{}}
-\newlabel{sec:env@cref}{{[section][3][]3}{[1][3][]4}{}{}{}}
-\@LN{199}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Problem Formulation}{4}{subsection.3.1}\protected@file@percent }
-\newlabel{sec:formulation}{{3.1}{4}{Problem Formulation}{subsection.3.1}{}}
-\newlabel{sec:formulation@cref}{{[subsection][1][3]3.1}{[1][3][]4}{}{}{}}
-\@LN{200}{3}
-\@LN{201}{3}
-\@LN{202}{3}
-\@LN{203}{3}
-\@LN{204}{3}
-\@LN{205}{3}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces \textbf  {Data sources of RetailBench.} Recorded data set the levels of demand and cost, and synthetic text supplies the content of reviews and news.}}{4}{table.caption.6}\protected@file@percent }
+\newlabel{tab:data}{{2}{4}{\textbf {Data sources of RetailBench.} Recorded data set the levels of demand and cost, and synthetic text supplies the content of reviews and news}{table.caption.6}{}}
+\newlabel{tab:data@cref}{{[table][2][]2}{[1][3][]4}{}{}{}}
 \@LN{206}{3}
 \@LN{207}{3}
 \@LN{208}{3}
 \@LN{209}{3}
+\@writefile{toc}{\contentsline {paragraph}{Synthetic text and designed mechanisms.}{4}{section*.8}\protected@file@percent }
 \@LN{210}{3}
 \@LN{211}{3}
 \@LN{212}{3}
@@ -288,9 +286,6 @@
 \@LN{215}{3}
 \@LN{216}{3}
 \@LN{217}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Data-Grounded Environment}{4}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:simulator}{{3.2}{4}{Data-Grounded Environment}{subsection.3.2}{}}
-\newlabel{sec:simulator@cref}{{[subsection][2][3]3.2}{[1][4][]4}{}{}{}}
 \@LN{218}{3}
 \@LN{219}{3}
 \@LN{220}{3}
@@ -298,39 +293,40 @@
 \@LN{222}{3}
 \@LN{223}{3}
 \@LN{224}{3}
-\@writefile{toc}{\contentsline {paragraph}{Customer demand.}{4}{section*.7}\protected@file@percent }
 \@LN{225}{3}
 \@LN{226}{3}
 \@LN{227}{3}
 \@LN{228}{3}
 \@LN{229}{3}
 \@LN{230}{3}
-\newlabel{eq:attraction}{{1}{4}{Customer demand}{equation.1}{}}
-\newlabel{eq:attraction@cref}{{[equation][1][]1}{[1][4][]4}{}{}{}}
 \@LN{231}{3}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Environment Construction}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:simulator}{{3.2}{4}{Environment Construction}{subsection.3.2}{}}
+\newlabel{sec:simulator@cref}{{[subsection][2][3]3.2}{[1][4][]4}{}{}{}}
 \@LN{232}{3}
 \@LN{233}{3}
 \@LN{234}{3}
 \@LN{235}{3}
 \@LN{236}{3}
+\@writefile{toc}{\contentsline {paragraph}{Price response.}{4}{section*.9}\protected@file@percent }
 \@LN{237}{3}
 \@LN{238}{3}
-\newlabel{eq:demand}{{2}{4}{Customer demand}{equation.2}{}}
-\newlabel{eq:demand@cref}{{[equation][2][]2}{[1][4][]4}{}{}{}}
 \@LN{239}{3}
 \@LN{240}{3}
 \@LN{241}{3}
+\newlabel{eq:fit}{{1}{4}{Price response}{equation.1}{}}
+\newlabel{eq:fit@cref}{{[equation][1][]1}{[1][4][]4}{}{}{}}
 \@LN{242}{3}
 \def\@LN@column{2}
 \@LN{243}{3}
 \@LN{244}{3}
 \@LN{245}{3}
 \@LN{246}{3}
-\@writefile{toc}{\contentsline {paragraph}{Supplier quality.}{4}{section*.8}\protected@file@percent }
 \@LN{247}{3}
 \@LN{248}{3}
 \@LN{249}{3}
 \@LN{250}{3}
+\@writefile{toc}{\contentsline {paragraph}{Product attraction.}{4}{section*.10}\protected@file@percent }
 \@LN{251}{3}
 \@LN{252}{3}
 \@LN{253}{3}
@@ -338,21 +334,25 @@
 \@LN{255}{3}
 \@LN{256}{3}
 \@LN{257}{3}
+\newlabel{eq:attraction}{{2}{4}{Product attraction}{equation.2}{}}
+\newlabel{eq:attraction@cref}{{[equation][2][]2}{[1][4][]4}{}{}{}}
 \@LN{258}{3}
 \@LN{259}{3}
 \@LN{260}{3}
 \@LN{261}{3}
-\@writefile{toc}{\contentsline {paragraph}{Cash and inventory.}{4}{section*.9}\protected@file@percent }
 \@LN{262}{3}
+\@writefile{toc}{\contentsline {paragraph}{Competition within a category.}{4}{section*.11}\protected@file@percent }
 \@LN{263}{3}
 \@LN{264}{3}
 \@LN{265}{3}
 \@LN{266}{3}
 \@LN{267}{3}
-\newlabel{eq:net_worth}{{3}{4}{Cash and inventory}{equation.3}{}}
-\newlabel{eq:net_worth@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
 \@LN{268}{3}
+\newlabel{eq:category}{{3}{4}{Competition within a category}{equation.3}{}}
+\newlabel{eq:category@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
 \@LN{269}{3}
+\newlabel{eq:demand}{{4}{4}{Competition within a category}{equation.4}{}}
+\newlabel{eq:demand@cref}{{[equation][4][]4}{[1][4][]4}{}{}{}}
 \@LN{270}{3}
 \@LN{271}{3}
 \@LN{272}{3}
@@ -360,13 +360,10 @@
 \@LN{274}{3}
 \@LN{275}{3}
 \@LN{276}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Closed-Loop Operation}{4}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:interaction}{{3.3}{4}{Closed-Loop Operation}{subsection.3.3}{}}
-\newlabel{sec:interaction@cref}{{[subsection][3][3]3.3}{[1][4][]4}{}{}{}}
 \@LN{277}{3}
+\@writefile{toc}{\contentsline {paragraph}{Traffic and held-out fit.}{4}{section*.12}\protected@file@percent }
 \@LN{278}{3}
 \@LN{279}{3}
-\@writefile{toc}{\contentsline {paragraph}{Interaction loop.}{4}{section*.10}\protected@file@percent }
 \@LN{280}{3}
 \@LN{281}{3}
 \@LN{282}{3}
@@ -375,22 +372,21 @@
 \@LN{285}{3}
 \@LN{286}{3}
 \@LN{287}{3}
-\@LN{288}{3}
-\@LN{289}{3}
-\citation{brown2001interval}
-\citation{silver2017inventory,nahmias1982perishable}
-\citation{phillips2021pricing}
+\citation{sahoo2016reviewreturns}
+\citation{Fedewa2021FiveStarGrowth}
 \def\@LN@column{1}
+\@LN{288}{4}
+\@LN{289}{4}
 \@LN{290}{4}
 \@LN{291}{4}
 \@LN{292}{4}
 \@LN{293}{4}
-\@writefile{toc}{\contentsline {paragraph}{Reference policies.}{5}{section*.11}\protected@file@percent }
 \@LN{294}{4}
 \@LN{295}{4}
 \@LN{296}{4}
 \@LN{297}{4}
 \@LN{298}{4}
+\@writefile{toc}{\contentsline {paragraph}{Supplier offers.}{5}{section*.13}\protected@file@percent }
 \@LN{299}{4}
 \@LN{300}{4}
 \@LN{301}{4}
@@ -401,70 +397,62 @@
 \@LN{306}{4}
 \@LN{307}{4}
 \@LN{308}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Four-Stage Diagnosis}{5}{subsection.3.4}\protected@file@percent }
-\newlabel{sec:four_stage_setup}{{3.4}{5}{Four-Stage Diagnosis}{subsection.3.4}{}}
-\newlabel{sec:four_stage_setup@cref}{{[subsection][4][3]3.4}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Refunds and ratings.}{5}{section*.14}\protected@file@percent }
 \@LN{309}{4}
 \@LN{310}{4}
 \@LN{311}{4}
 \@LN{312}{4}
 \@LN{313}{4}
 \@LN{314}{4}
-\@writefile{toc}{\contentsline {paragraph}{Stage 1: product monitoring.}{5}{section*.13}\protected@file@percent }
 \@LN{315}{4}
 \@LN{316}{4}
 \@LN{317}{4}
 \@LN{318}{4}
-\newlabel{eq:s1}{{4}{5}{Stage 1: product monitoring}{equation.4}{}}
-\newlabel{eq:s1@cref}{{[equation][4][]4}{[1][5][]5}{}{}{}}
 \@LN{319}{4}
 \@LN{320}{4}
 \@LN{321}{4}
 \@LN{322}{4}
-\@writefile{toc}{\contentsline {paragraph}{Stage 2: evidence collection.}{5}{section*.14}\protected@file@percent }
 \@LN{323}{4}
+\newlabel{eq:review}{{5}{5}{Refunds and ratings}{equation.5}{}}
+\newlabel{eq:review@cref}{{[equation][5][]5}{[1][5][]5}{}{}{}}
 \@LN{324}{4}
 \@LN{325}{4}
 \@LN{326}{4}
 \@LN{327}{4}
 \@LN{328}{4}
 \@LN{329}{4}
-\newlabel{eq:s2}{{5}{5}{Stage 2: evidence collection}{equation.5}{}}
-\newlabel{eq:s2@cref}{{[equation][5][]5}{[1][5][]5}{}{}{}}
 \@LN{330}{4}
 \@LN{331}{4}
 \@LN{332}{4}
 \@LN{333}{4}
-\def\@LN@column{2}
-\@writefile{toc}{\contentsline {paragraph}{Stage 3: decision quality.}{5}{section*.15}\protected@file@percent }
 \@LN{334}{4}
 \@LN{335}{4}
 \@LN{336}{4}
+\def\@LN@column{2}
 \@LN{337}{4}
 \@LN{338}{4}
 \@LN{339}{4}
-\newlabel{eq:s3}{{6}{5}{Stage 3: decision quality}{equation.6}{}}
-\newlabel{eq:s3@cref}{{[equation][6][]6}{[1][5][]5}{}{}{}}
 \@LN{340}{4}
 \@LN{341}{4}
+\@writefile{toc}{\contentsline {paragraph}{News events.}{5}{section*.15}\protected@file@percent }
 \@LN{342}{4}
 \@LN{343}{4}
 \@LN{344}{4}
 \@LN{345}{4}
 \@LN{346}{4}
 \@LN{347}{4}
-\newlabel{eq:qty}{{7}{5}{Stage 3: decision quality}{equation.7}{}}
-\newlabel{eq:qty@cref}{{[equation][7][]7}{[1][5][]5}{}{}{}}
 \@LN{348}{4}
 \@LN{349}{4}
+\@writefile{toc}{\contentsline {paragraph}{Inventory and finances.}{5}{section*.16}\protected@file@percent }
 \@LN{350}{4}
 \@LN{351}{4}
 \@LN{352}{4}
 \@LN{353}{4}
 \@LN{354}{4}
 \@LN{355}{4}
-\@writefile{toc}{\contentsline {paragraph}{Stage 4: anomaly response.}{5}{section*.16}\protected@file@percent }
 \@LN{356}{4}
+\newlabel{eq:net_worth}{{6}{5}{Inventory and finances}{equation.6}{}}
+\newlabel{eq:net_worth@cref}{{[equation][6][]6}{[1][5][]5}{}{}{}}
 \@LN{357}{4}
 \@LN{358}{4}
 \@LN{359}{4}
@@ -473,9 +461,10 @@
 \@LN{362}{4}
 \@LN{363}{4}
 \@LN{364}{4}
-\newlabel{eq:s4}{{8}{5}{Stage 4: anomaly response}{equation.8}{}}
-\newlabel{eq:s4@cref}{{[equation][8][]8}{[1][5][]5}{}{}{}}
 \@LN{365}{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Interaction Process and Tools}{5}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:interaction}{{3.3}{5}{Interaction Process and Tools}{subsection.3.3}{}}
+\newlabel{sec:interaction@cref}{{[subsection][3][3]3.3}{[1][5][]5}{}{}{}}
 \@LN{366}{4}
 \@LN{367}{4}
 \@LN{368}{4}
@@ -483,32 +472,29 @@
 \@LN{370}{4}
 \@LN{371}{4}
 \@LN{372}{4}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments and Analysis}{5}{section.4}\protected@file@percent }
-\newlabel{sec:experiment}{{4}{5}{Experiments and Analysis}{section.4}{}}
-\newlabel{sec:experiment@cref}{{[section][4][]4}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Working day.}{5}{section*.19}\protected@file@percent }
 \@LN{373}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Experimental Setup}{5}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:setup}{{4.1}{5}{Experimental Setup}{subsection.4.1}{}}
-\newlabel{sec:setup@cref}{{[subsection][1][4]4.1}{[1][5][]5}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Configuration.}{5}{section*.17}\protected@file@percent }
 \@LN{374}{4}
 \@LN{375}{4}
 \@LN{376}{4}
-\citation{yao2023react}
-\citation{reflection}
-\citation{erdogan2025planandactimprovingplanningagents}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces \textbf  {Operational performance.} Values are mean $\pm $ standard deviation over environment seeds 41, 42, and 43. Each LLM row covers nine rollouts, three scaffolds times three seeds, except GPT-5.5, which runs three times under ReAct. Return is the share of sold units refunded, Expired is the share of expired units among sold and expired units, and Stockout is the share of days with a stockout, all in \%. Tokens are per simulated day. Bold marks the best LLM.}}{6}{table.caption.12}\protected@file@percent }
-\newlabel{tab:aggregate_main_results}{{2}{6}{\textbf {Operational performance.} Values are mean $\pm $ standard deviation over environment seeds 41, 42, and 43. Each LLM row covers nine rollouts, three scaffolds times three seeds, except GPT-5.5, which runs three times under ReAct. Return is the share of sold units refunded, Expired is the share of expired units among sold and expired units, and Stockout is the share of days with a stockout, all in \%. Tokens are per simulated day. Bold marks the best LLM}{table.caption.12}{}}
-\newlabel{tab:aggregate_main_results@cref}{{[table][2][]2}{[1][5][]6}{}{}{}}
+\@LN{377}{4}
+\@LN{378}{4}
+\@LN{379}{4}
+\@LN{380}{4}
+\@LN{381}{4}
+\@LN{382}{4}
+\@LN{383}{4}
+\citation{brown2001interval}
+\citation{silver2017inventory,nahmias1982perishable}
+\citation{phillips2021pricing}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent.}}{6}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:interaction}{{3}{6}{\textbf {Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent}{figure.caption.17}{}}
+\newlabel{fig:interaction@cref}{{[figure][3][]3}{[1][5][]6}{}{}{}}
 \def\@LN@column{1}
-\@LN{377}{5}
-\@LN{378}{5}
-\@LN{379}{5}
-\@writefile{toc}{\contentsline {paragraph}{Models and scaffolds.}{6}{section*.18}\protected@file@percent }
-\@LN{380}{5}
-\@LN{381}{5}
-\@LN{382}{5}
-\@LN{383}{5}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textbf  {Agent tools.} The number of tools is given in parentheses. All agents use the same 21 tools.}}{6}{table.caption.18}\protected@file@percent }
+\newlabel{tab:tools}{{3}{6}{\textbf {Agent tools.} The number of tools is given in parentheses. All agents use the same 21 tools}{table.caption.18}{}}
+\newlabel{tab:tools@cref}{{[table][3][]3}{[1][5][]6}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Daily settlement.}{6}{section*.20}\protected@file@percent }
 \@LN{384}{5}
 \@LN{385}{5}
 \@LN{386}{5}
@@ -517,38 +503,34 @@
 \@LN{389}{5}
 \@LN{390}{5}
 \@LN{391}{5}
-\@writefile{toc}{\contentsline {paragraph}{Metrics.}{6}{section*.19}\protected@file@percent }
 \@LN{392}{5}
 \@LN{393}{5}
 \@LN{394}{5}
 \@LN{395}{5}
 \@LN{396}{5}
+\@writefile{toc}{\contentsline {paragraph}{End of a rollout.}{6}{section*.21}\protected@file@percent }
 \@LN{397}{5}
 \@LN{398}{5}
 \@LN{399}{5}
 \@LN{400}{5}
+\@writefile{toc}{\contentsline {paragraph}{Tool interface.}{6}{section*.22}\protected@file@percent }
 \@LN{401}{5}
 \@LN{402}{5}
 \@LN{403}{5}
 \@LN{404}{5}
+\def\@LN@column{2}
 \@LN{405}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Operational Performance}{6}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:performance}{{4.2}{6}{Operational Performance}{subsection.4.2}{}}
-\newlabel{sec:performance@cref}{{[subsection][2][4]4.2}{[1][6][]6}{}{}{}}
 \@LN{406}{5}
 \@LN{407}{5}
 \@LN{408}{5}
 \@LN{409}{5}
 \@LN{410}{5}
 \@LN{411}{5}
-\def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textbf  {Comparison of scaffolds.} Values are mean $\pm $ standard deviation over 18 rollouts of the six models that run under all three scaffolds, or over 16 for $S_4$ of Plan-and-Act. Stage scores are in \%.}}{6}{table.caption.21}\protected@file@percent }
-\newlabel{tab:scaffold_results}{{3}{6}{\textbf {Comparison of scaffolds.} Values are mean $\pm $ standard deviation over 18 rollouts of the six models that run under all three scaffolds, or over 16 for $S_4$ of Plan-and-Act. Stage scores are in \%}{table.caption.21}{}}
-\newlabel{tab:scaffold_results@cref}{{[table][3][]3}{[1][6][]6}{}{}{}}
 \@LN{412}{5}
 \@LN{413}{5}
 \@LN{414}{5}
 \@LN{415}{5}
+\@writefile{toc}{\contentsline {paragraph}{Reference policies.}{6}{section*.23}\protected@file@percent }
 \@LN{416}{5}
 \@LN{417}{5}
 \@LN{418}{5}
@@ -564,24 +546,25 @@
 \@LN{428}{5}
 \@LN{429}{5}
 \@LN{430}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Process-Level Evaluation}{6}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:four_stage_setup}{{3.4}{6}{Process-Level Evaluation}{subsection.3.4}{}}
+\newlabel{sec:four_stage_setup@cref}{{[subsection][4][3]3.4}{[1][6][]6}{}{}{}}
 \@LN{431}{5}
 \@LN{432}{5}
 \@LN{433}{5}
 \@LN{434}{5}
 \@LN{435}{5}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies.}}{7}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:four_stage_scores}{{3}{7}{\textbf {Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies}{figure.caption.20}{}}
-\newlabel{fig:four_stage_scores@cref}{{[figure][3][]3}{[1][6][]7}{}{}{}}
+\@LN{436}{5}
+\@LN{437}{5}
+\@LN{438}{5}
+\@LN{439}{5}
+\@LN{440}{5}
+\@LN{441}{5}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces \textbf  {Operational performance.} Values are mean $\pm $ standard deviation over environment seeds 41, 42, and 43. Each LLM row covers nine rollouts, three scaffolds times three seeds, except GPT-5.5, which runs three times under ReAct. Return is the share of sold units refunded, Expired is the share of expired units among sold and expired units, and Stockout is the share of days with a stockout, all in \%. Tokens are per simulated day. Bold marks the best LLM.}}{7}{table.caption.24}\protected@file@percent }
+\newlabel{tab:aggregate_main_results}{{4}{7}{\textbf {Operational performance.} Values are mean $\pm $ standard deviation over environment seeds 41, 42, and 43. Each LLM row covers nine rollouts, three scaffolds times three seeds, except GPT-5.5, which runs three times under ReAct. Return is the share of sold units refunded, Expired is the share of expired units among sold and expired units, and Stockout is the share of days with a stockout, all in \%. Tokens are per simulated day. Bold marks the best LLM}{table.caption.24}{}}
+\newlabel{tab:aggregate_main_results@cref}{{[table][4][]4}{[1][6][]7}{}{}{}}
 \def\@LN@column{1}
-\@LN{436}{6}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Stage Diagnosis}{7}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:stage_results}{{4.3}{7}{Stage Diagnosis}{subsection.4.3}{}}
-\newlabel{sec:stage_results@cref}{{[subsection][3][4]4.3}{[1][6][]7}{}{}{}}
-\@LN{437}{6}
-\@LN{438}{6}
-\@LN{439}{6}
-\@LN{440}{6}
-\@LN{441}{6}
+\@writefile{toc}{\contentsline {paragraph}{Stage 1: product monitoring.}{7}{section*.25}\protected@file@percent }
 \@LN{442}{6}
 \@LN{443}{6}
 \@LN{444}{6}
@@ -591,43 +574,43 @@
 \@LN{448}{6}
 \@LN{449}{6}
 \@LN{450}{6}
+\newlabel{eq:s1}{{7}{7}{Stage 1: product monitoring}{equation.7}{}}
+\newlabel{eq:s1@cref}{{[equation][7][]7}{[1][7][]7}{}{}{}}
 \@LN{451}{6}
 \@LN{452}{6}
 \@LN{453}{6}
 \@LN{454}{6}
+\@writefile{toc}{\contentsline {paragraph}{Stage 2: evidence collection.}{7}{section*.26}\protected@file@percent }
 \@LN{455}{6}
 \@LN{456}{6}
 \@LN{457}{6}
 \@LN{458}{6}
 \@LN{459}{6}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Decision Components}{7}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:component_results}{{4.4}{7}{Decision Components}{subsection.4.4}{}}
-\newlabel{sec:component_results@cref}{{[subsection][4][4]4.4}{[1][7][]7}{}{}{}}
 \@LN{460}{6}
 \@LN{461}{6}
 \@LN{462}{6}
 \@LN{463}{6}
 \@LN{464}{6}
-\@writefile{toc}{\contentsline {paragraph}{Supplier choice.}{7}{section*.23}\protected@file@percent }
 \@LN{465}{6}
 \@LN{466}{6}
 \@LN{467}{6}
 \@LN{468}{6}
+\newlabel{eq:s2}{{8}{7}{Stage 2: evidence collection}{equation.8}{}}
+\newlabel{eq:s2@cref}{{[equation][8][]8}{[1][7][]7}{}{}{}}
 \@LN{469}{6}
 \@LN{470}{6}
 \@LN{471}{6}
-\def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Components of decision quality.} Each marker is the mean score of one model or policy on supplier choice, pricing, or order quantity. The dotted line marks the expected score of choosing among five suppliers at random.}}{7}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:decision_components}{{4}{7}{\textbf {Components of decision quality.} Each marker is the mean score of one model or policy on supplier choice, pricing, or order quantity. The dotted line marks the expected score of choosing among five suppliers at random}{figure.caption.22}{}}
-\newlabel{fig:decision_components@cref}{{[figure][4][]4}{[1][7][]7}{}{}{}}
 \@LN{472}{6}
 \@LN{473}{6}
+\def\@LN@column{2}
+\@writefile{toc}{\contentsline {paragraph}{Stage 3: decision quality.}{7}{section*.27}\protected@file@percent }
 \@LN{474}{6}
 \@LN{475}{6}
-\@writefile{toc}{\contentsline {paragraph}{Order quantity.}{7}{section*.24}\protected@file@percent }
 \@LN{476}{6}
 \@LN{477}{6}
 \@LN{478}{6}
+\newlabel{eq:s3}{{9}{7}{Stage 3: decision quality}{equation.9}{}}
+\newlabel{eq:s3@cref}{{[equation][9][]9}{[1][7][]7}{}{}{}}
 \@LN{479}{6}
 \@LN{480}{6}
 \@LN{481}{6}
@@ -640,48 +623,40 @@
 \@LN{488}{6}
 \@LN{489}{6}
 \@LN{490}{6}
+\@LN{491}{6}
+\@LN{492}{6}
+\@LN{493}{6}
+\@LN{494}{6}
+\@LN{495}{6}
+\@LN{496}{6}
+\@LN{497}{6}
+\newlabel{eq:price}{{10}{7}{Stage 3: decision quality}{equation.10}{}}
+\newlabel{eq:price@cref}{{[equation][10][]10}{[1][7][]7}{}{}{}}
+\@LN{498}{6}
+\@LN{499}{6}
+\@LN{500}{6}
+\@LN{501}{6}
+\@LN{502}{6}
+\@LN{503}{6}
+\@LN{504}{6}
+\@LN{505}{6}
+\citation{yao2023react}
+\citation{reflection}
+\citation{erdogan2025planandactimprovingplanningagents}
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces \textbf  {Responses to actionable stockouts (\%).} Share is the fraction of events with each response within 7 days, and Recovered is the fraction of those events after which the product sells without running out on at least one day of that window. Agents cover 1{,}514 events at seed 42, and references cover 332 events over three seeds.}}{8}{table.caption.25}\protected@file@percent }
-\newlabel{tab:stockout_recovery}{{4}{8}{\textbf {Responses to actionable stockouts (\%).} Share is the fraction of events with each response within 7 days, and Recovered is the fraction of those events after which the product sells without running out on at least one day of that window. Agents cover 1{,}514 events at seed 42, and references cover 332 events over three seeds}{table.caption.25}{}}
-\newlabel{tab:stockout_recovery@cref}{{[table][4][]4}{[1][8][]8}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces \textbf  {Stage scores and survival.} Spearman correlation with survival days over 57 rollouts (55 for $S_4$), with bootstrap intervals. Within removes the mean of each model, using the six models run under three scaffolds. Seeds is the mean rank correlation of the 19 configurations between pairs of seeds (18 for $S_4$).}}{8}{table.caption.26}\protected@file@percent }
-\newlabel{tab:survival_association}{{5}{8}{\textbf {Stage scores and survival.} Spearman correlation with survival days over 57 rollouts (55 for $S_4$), with bootstrap intervals. Within removes the mean of each model, using the six models run under three scaffolds. Seeds is the mean rank correlation of the 19 configurations between pairs of seeds (18 for $S_4$)}{table.caption.26}{}}
-\newlabel{tab:survival_association@cref}{{[table][5][]5}{[1][8][]8}{}{}{}}
-\@LN{491}{7}
-\@LN{492}{7}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Anomaly Response}{8}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:recovery}{{4.5}{8}{Anomaly Response}{subsection.4.5}{}}
-\newlabel{sec:recovery@cref}{{[subsection][5][4]4.5}{[1][8][]8}{}{}{}}
-\@LN{493}{7}
-\@LN{494}{7}
-\@LN{495}{7}
-\@LN{496}{7}
-\@LN{497}{7}
-\@LN{498}{7}
-\@LN{499}{7}
-\@LN{500}{7}
-\@LN{501}{7}
-\@LN{502}{7}
-\@LN{503}{7}
-\@LN{504}{7}
-\@LN{505}{7}
 \@LN{506}{7}
+\newlabel{eq:qty}{{11}{8}{Stage 3: decision quality}{equation.11}{}}
+\newlabel{eq:qty@cref}{{[equation][11][]11}{[1][7][]8}{}{}{}}
 \@LN{507}{7}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Survival Association}{8}{subsection.4.6}\protected@file@percent }
-\newlabel{sec:association}{{4.6}{8}{Survival Association}{subsection.4.6}{}}
-\newlabel{sec:association@cref}{{[subsection][6][4]4.6}{[1][8][]8}{}{}{}}
 \@LN{508}{7}
 \@LN{509}{7}
 \@LN{510}{7}
 \@LN{511}{7}
 \@LN{512}{7}
 \@LN{513}{7}
-\def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textbf  {Effect of hiding information channels from the reference policies.} Values are mean $\pm $ standard deviation over seeds 42 to 46. Change is the mean paired difference in net worth (\%), and Return is the return ratio (\%). Quality denotes hidden quality for the Privileged Heuristic and supplier return records for OR-Composite.}}{8}{table.caption.27}\protected@file@percent }
-\newlabel{tab:channel_ablation}{{6}{8}{\textbf {Effect of hiding information channels from the reference policies.} Values are mean $\pm $ standard deviation over seeds 42 to 46. Change is the mean paired difference in net worth (\%), and Return is the return ratio (\%). Quality denotes hidden quality for the Privileged Heuristic and supplier return records for OR-Composite}{table.caption.27}{}}
-\newlabel{tab:channel_ablation@cref}{{[table][6][]6}{[1][8][]8}{}{}{}}
 \@LN{514}{7}
 \@LN{515}{7}
+\@writefile{toc}{\contentsline {paragraph}{Stage 4: anomaly response.}{8}{section*.28}\protected@file@percent }
 \@LN{516}{7}
 \@LN{517}{7}
 \@LN{518}{7}
@@ -689,18 +664,14 @@
 \@LN{520}{7}
 \@LN{521}{7}
 \@LN{522}{7}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Ablation Study}{8}{section.5}\protected@file@percent }
-\newlabel{sec:ablation}{{5}{8}{Ablation Study}{section.5}{}}
-\newlabel{sec:ablation@cref}{{[section][5][]5}{[1][8][]8}{}{}{}}
 \@LN{523}{7}
 \@LN{524}{7}
 \@LN{525}{7}
 \@LN{526}{7}
 \@LN{527}{7}
 \@LN{528}{7}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Information Channels}{8}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:channel_ablation}{{5.1}{8}{Information Channels}{subsection.5.1}{}}
-\newlabel{sec:channel_ablation@cref}{{[subsection][1][5]5.1}{[1][8][]8}{}{}{}}
+\newlabel{eq:s4}{{12}{8}{Stage 4: anomaly response}{equation.12}{}}
+\newlabel{eq:s4@cref}{{[equation][12][]12}{[1][8][]8}{}{}{}}
 \@LN{529}{7}
 \@LN{530}{7}
 \@LN{531}{7}
@@ -708,93 +679,91 @@
 \@LN{533}{7}
 \@LN{534}{7}
 \@LN{535}{7}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{8}{section.4}\protected@file@percent }
+\newlabel{sec:experiment}{{4}{8}{Experiments}{section.4}{}}
+\newlabel{sec:experiment@cref}{{[section][4][]4}{[1][8][]8}{}{}{}}
 \@LN{536}{7}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Experimental Setup}{8}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:setup}{{4.1}{8}{Experimental Setup}{subsection.4.1}{}}
+\newlabel{sec:setup@cref}{{[subsection][1][4]4.1}{[1][8][]8}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Configuration.}{8}{section*.29}\protected@file@percent }
 \@LN{537}{7}
 \@LN{538}{7}
 \@LN{539}{7}
 \@LN{540}{7}
 \@LN{541}{7}
 \@LN{542}{7}
+\@writefile{toc}{\contentsline {paragraph}{Models and scaffolds.}{8}{section*.30}\protected@file@percent }
 \@LN{543}{7}
 \@LN{544}{7}
 \@LN{545}{7}
-\bibdata{custom}
-\bibcite{andonlabs2025vendingbench2}{{1}{2025}{{Andon Labs}}{{}}}
-\bibcite{ashraq2025financialNewsArticles}{{2}{2022}{{ashraq}}{{}}}
-\bibcite{backlund2025vendingbenchbenchmarklongtermcoherence}{{3}{2025}{{Backlund and Petersson}}{{}}}
-\bibcite{baek2026aiagentsinventorycontrol}{{4}{2026}{{Baek et~al.}}{{Baek, Fu, Ma, and Peng}}}
-\bibcite{brown2001interval}{{5}{2001}{{Brown et~al.}}{{Brown, Cai, and DasGupta}}}
-\bibcite{chen2026ceobenchagentsplaylong}{{6}{2026}{{Chen et~al.}}{{Chen, Narasimhan, and Liu}}}
-\bibcite{deb2026stocktakemeasuringgapperception}{{7}{2026}{{Deb and Krishnan}}{{}}}
-\bibcite{erdogan2025planandactimprovingplanningagents}{{8}{2025}{{Erdogan et~al.}}{{Erdogan, Lee, Kim, Moon, Furuta, Anumanchipalli, Keutzer, and Gholami}}}
-\bibcite{fan2026ecommercebenchevaluatingllm}{{9}{2026}{{Fan et~al.}}{{Fan, Shen, Guo, Tu, Su, Zhang, Deng, Wang, Dong, Song, and Liu}}}
-\def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces \textbf  {Effect of hiding tools from an agent.} DeepSeek-V4-Pro at seed 42, averaged over the three scaffolds. $S_3$, $S_4$, and the return ratio are in \%.}}{9}{table.caption.28}\protected@file@percent }
-\newlabel{tab:tool_ablation}{{7}{9}{\textbf {Effect of hiding tools from an agent.} DeepSeek-V4-Pro at seed 42, averaged over the three scaffolds. $S_3$, $S_4$, and the return ratio are in \%}{table.caption.28}{}}
-\newlabel{tab:tool_ablation@cref}{{[table][7][]7}{[1][9][]9}{}{}{}}
-\@LN{546}{8}
-\@LN{547}{8}
-\@LN{548}{8}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Agent Tools}{9}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:tool_ablation}{{5.2}{9}{Agent Tools}{subsection.5.2}{}}
-\newlabel{sec:tool_ablation@cref}{{[subsection][2][5]5.2}{[1][9][]9}{}{}{}}
-\@LN{549}{8}
-\@LN{550}{8}
-\@LN{551}{8}
-\@LN{552}{8}
-\@LN{553}{8}
-\@LN{554}{8}
-\@LN{555}{8}
-\@LN{556}{8}
-\@LN{557}{8}
-\@LN{558}{8}
-\@LN{559}{8}
-\@LN{560}{8}
-\@LN{561}{8}
-\@LN{562}{8}
-\@LN{563}{8}
-\@LN{564}{8}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{9}{section.6}\protected@file@percent }
-\newlabel{sec:conclusion}{{6}{9}{Conclusion}{section.6}{}}
-\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][9][]9}{}{}{}}
-\@LN{565}{8}
-\@LN{566}{8}
-\@LN{567}{8}
-\@LN{568}{8}
-\@LN{569}{8}
-\@LN{570}{8}
-\@LN{571}{8}
-\@LN{572}{8}
-\@LN{573}{8}
-\@LN{574}{8}
-\@LN{575}{8}
-\@LN{576}{8}
-\@LN{577}{8}
-\@LN{578}{8}
-\@LN{579}{8}
-\@LN{580}{8}
-\@LN{581}{8}
-\@writefile{toc}{\contentsline {paragraph}{Code and data availability.}{9}{section*.29}\protected@file@percent }
-\@LN{582}{8}
-\@LN{583}{8}
-\@LN{584}{8}
+\@LN{546}{7}
+\@LN{547}{7}
+\@LN{548}{7}
+\@LN{549}{7}
 \def\@LN@column{2}
-\@LN{585}{8}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{9}{section.7}\protected@file@percent }
-\newlabel{sec:limitation}{{7}{9}{Limitations}{section.7}{}}
-\newlabel{sec:limitation@cref}{{[section][7][]7}{[1][9][]9}{}{}{}}
-\@LN{586}{8}
-\@LN{587}{8}
-\@LN{588}{8}
-\@LN{589}{8}
-\@LN{590}{8}
-\@LN{591}{8}
-\@LN{592}{8}
-\@LN{593}{8}
-\@LN{594}{8}
-\@LN{595}{8}
-\@LN{596}{8}
+\@LN{550}{7}
+\@LN{551}{7}
+\@LN{552}{7}
+\@LN{553}{7}
+\@LN{554}{7}
+\@writefile{toc}{\contentsline {paragraph}{Metrics.}{8}{section*.31}\protected@file@percent }
+\@LN{555}{7}
+\@LN{556}{7}
+\@LN{557}{7}
+\@LN{558}{7}
+\@LN{559}{7}
+\@LN{560}{7}
+\@LN{561}{7}
+\@LN{562}{7}
+\@LN{563}{7}
+\@LN{564}{7}
+\@LN{565}{7}
+\@LN{566}{7}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Operational Performance}{8}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:performance}{{4.2}{8}{Operational Performance}{subsection.4.2}{}}
+\newlabel{sec:performance@cref}{{[subsection][2][4]4.2}{[1][8][]8}{}{}{}}
+\@LN{567}{7}
+\@LN{568}{7}
+\@LN{569}{7}
+\@LN{570}{7}
+\@LN{571}{7}
+\@LN{572}{7}
+\@LN{573}{7}
+\@LN{574}{7}
+\@LN{575}{7}
+\@LN{576}{7}
+\@LN{577}{7}
+\@LN{578}{7}
+\@LN{579}{7}
+\@LN{580}{7}
+\@LN{581}{7}
+\@LN{582}{7}
+\@LN{583}{7}
+\@LN{584}{7}
+\@LN{585}{7}
+\@LN{586}{7}
+\@LN{587}{7}
+\@LN{588}{7}
+\@LN{589}{7}
+\@LN{590}{7}
+\@LN{591}{7}
+\@LN{592}{7}
+\@LN{593}{7}
+\@LN{594}{7}
+\@LN{595}{7}
+\@LN{596}{7}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies.}}{9}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:four_stage_scores}{{4}{9}{\textbf {Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies}{figure.caption.32}{}}
+\newlabel{fig:four_stage_scores@cref}{{[figure][4][]4}{[1][8][]9}{}{}{}}
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces \textbf  {Comparison of scaffolds.} Values are mean $\pm $ standard deviation over 18 rollouts of the six models that run under all three scaffolds, or over 16 for $S_4$ of Plan-and-Act. Stage scores are in \%.}}{9}{table.caption.33}\protected@file@percent }
+\newlabel{tab:scaffold_results}{{5}{9}{\textbf {Comparison of scaffolds.} Values are mean $\pm $ standard deviation over 18 rollouts of the six models that run under all three scaffolds, or over 16 for $S_4$ of Plan-and-Act. Stage scores are in \%}{table.caption.33}{}}
+\newlabel{tab:scaffold_results@cref}{{[table][5][]5}{[1][8][]9}{}{}{}}
 \@LN{597}{8}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Stage Diagnosis}{9}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:stage_results}{{4.3}{9}{Stage Diagnosis}{subsection.4.3}{}}
+\newlabel{sec:stage_results@cref}{{[subsection][3][4]4.3}{[1][8][]9}{}{}{}}
 \@LN{598}{8}
 \@LN{599}{8}
 \@LN{600}{8}
@@ -817,45 +786,38 @@
 \@LN{617}{8}
 \@LN{618}{8}
 \@LN{619}{8}
+\def\@LN@column{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Components of decision quality.} Each marker is the mean score of one model or policy on supplier choice, pricing, or order quantity. The dotted line marks the expected score of choosing among five suppliers at random.}}{9}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:decision_components}{{5}{9}{\textbf {Components of decision quality.} Each marker is the mean score of one model or policy on supplier choice, pricing, or order quantity. The dotted line marks the expected score of choosing among five suppliers at random}{figure.caption.34}{}}
+\newlabel{fig:decision_components@cref}{{[figure][5][]5}{[1][9][]9}{}{}{}}
 \@LN{620}{8}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Analysis}{9}{section.5}\protected@file@percent }
+\newlabel{sec:analysis}{{5}{9}{Analysis}{section.5}{}}
+\newlabel{sec:analysis@cref}{{[section][5][]5}{[1][9][]9}{}{}{}}
 \@LN{621}{8}
 \@LN{622}{8}
 \@LN{623}{8}
 \@LN{624}{8}
 \@LN{625}{8}
 \@LN{626}{8}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Decision Components}{9}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:component_results}{{5.1}{9}{Decision Components}{subsection.5.1}{}}
+\newlabel{sec:component_results@cref}{{[subsection][1][5]5.1}{[1][9][]9}{}{}{}}
 \@LN{627}{8}
 \@LN{628}{8}
 \@LN{629}{8}
 \@LN{630}{8}
 \@LN{631}{8}
+\@writefile{toc}{\contentsline {paragraph}{Supplier choice.}{9}{section*.35}\protected@file@percent }
 \@LN{632}{8}
 \@LN{633}{8}
 \@LN{634}{8}
-\bibcite{han2026llmagentscfosbenchmarking}{{10}{2026}{{Han et~al.}}{{Han, Wang, Qian, Li, Cao, He, Peng, Shen, Xu, Chen, Feng, Huang, Liu, Nie, and Ananiadou}}}
-\bibcite{he2026ycbench}{{11}{2026}{{He et~al.}}{{He, Jain, Kumar, Tu, Bakshi, Patro, and Rajani}}}
-\bibcite{hou2024bridging}{{12}{2026}{{Hou et~al.}}{{Hou, Li, Fu, He, Yan, Chen, and McAuley}}}
-\bibcite{DominicksDataset}{{13}{n.d.}{{Kilts Center for Marketing, University of Chicago Booth School of Business}}{{}}}
-\bibcite{utltabench}{{14}{2026}{{Luo et~al.}}{{Luo, Zhang, Zhang, Wang, Qin, Lu, Ma, He, Xie, Zhou, Hu, Mi, Wang, Tan, Chen, Fung, Yuan, and Shen}}}
-\bibcite{malay2026enterpriseopsgym}{{15}{2026}{{Malay et~al.}}{{Malay, Nayak, Davasam, Sunkara, and Rajeswar}}}
-\bibcite{mcfadden_conditional_1974}{{16}{1974}{{McFadden}}{{}}}
-\bibcite{nahmias1982perishable}{{17}{1982}{{Nahmias}}{{}}}
-\bibcite{pan2026businessarenabenchmarkingllm}{{18}{2026}{{Pan et~al.}}{{Pan, Lian, Shi, Li, Xue, Xie, Zhang, and Xing}}}
-\bibcite{phillips2021pricing}{{19}{2021}{{Phillips}}{{}}}
-\bibcite{invagentlargelanguagemodel}{{20}{2025}{{Quan and Liu}}{{}}}
-\bibcite{shi2026merchantbenchbenchmarkingllmagents}{{21}{2026}{{Shi et~al.}}{{Shi, Tao, Jin, Kang, Dou, Zhu, Pan, Fu, Wang, Li, Cheng, Weng, and Huo}}}
-\bibcite{reflection}{{22}{2023}{{Shinn et~al.}}{{Shinn, Cassano, Gopinath, Narasimhan, and Yao}}}
-\bibcite{silver2017inventory}{{23}{2017}{{Silver et~al.}}{{Silver, Pyke, and Thomas}}}
-\bibcite{sugiura2026coffeebenchbenchmarkinglonghorizonllm}{{24}{2026}{{Sugiura et~al.}}{{Sugiura, Hattori, Araragi, Ogawa, Onose, Makino, Usuki, and Ishida}}}
-\bibcite{wang2025shoppingbench}{{25}{2026}{{Wang et~al.}}{{Wang, Xiao, Sun, Zhao, Luo, Zhang, and Zeng}}}
-\bibcite{odysseybenchevaluatingllmagents}{{26}{2025}{{Wang et~al.}}{{Wang, Han, Diaz, Xu, Rühle, and Rajmohan}}}
-\bibcite{xia2023retailsynth}{{27}{2023}{{Xia et~al.}}{{Xia, Arian, Narayanamoorthy, and Mabry}}}
-\bibcite{xia2024simulationretailpromotions}{{28}{2024}{{Xia et~al.}}{{Xia, Narayanamoorthy, Zhou, and Mabry}}}
-\bibcite{xu2024theagentcompany}{{29}{2025}{{Xu et~al.}}{{Xu, Song, Li, Tang, Jain, Bao, Wang, Zhou, Guo, Cao, Yang, Lu, Martin, Su, Maben, Mehta, Chi, Jang, Xie, Zhou, and Neubig}}}
-\bibcite{3webshopscalablerealworldweb}{{30}{2022}{{Yao et~al.}}{{Yao, Chen, Yang, and Narasimhan}}}
+\@LN{635}{8}
+\@LN{636}{8}
 \def\@LN@column{1}
-\@LN{635}{9}
-\@LN{636}{9}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textbf  {Responses to actionable stockouts (\%).} Share is the fraction of events with each response within 7 days, and Recovered is the fraction of those events after which the product sells without running out on at least one day of that window. Agents cover 1{,}514 events and references cover 332.}}{10}{table.caption.37}\protected@file@percent }
+\newlabel{tab:stockout_recovery}{{6}{10}{\textbf {Responses to actionable stockouts (\%).} Share is the fraction of events with each response within 7 days, and Recovered is the fraction of those events after which the product sells without running out on at least one day of that window. Agents cover 1{,}514 events and references cover 332}{table.caption.37}{}}
+\newlabel{tab:stockout_recovery@cref}{{[table][6][]6}{[1][10][]10}{}{}{}}
 \@LN{637}{9}
 \@LN{638}{9}
 \@LN{639}{9}
@@ -865,6 +827,7 @@
 \@LN{643}{9}
 \@LN{644}{9}
 \@LN{645}{9}
+\@writefile{toc}{\contentsline {paragraph}{Order quantity.}{10}{section*.36}\protected@file@percent }
 \@LN{646}{9}
 \@LN{647}{9}
 \@LN{648}{9}
@@ -883,6 +846,9 @@
 \@LN{661}{9}
 \@LN{662}{9}
 \@LN{663}{9}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Anomaly Response}{10}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:recovery}{{5.2}{10}{Anomaly Response}{subsection.5.2}{}}
+\newlabel{sec:recovery@cref}{{[subsection][2][5]5.2}{[1][10][]10}{}{}{}}
 \@LN{664}{9}
 \@LN{665}{9}
 \@LN{666}{9}
@@ -894,10 +860,17 @@
 \@LN{672}{9}
 \@LN{673}{9}
 \@LN{674}{9}
+\def\@LN@column{2}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces \textbf  {Stage scores and survival.} Spearman correlation with survival days over 57 rollouts (55 for $S_4$), with bootstrap intervals. Within removes the mean of each model, using the six models run under three scaffolds. Seeds is the mean rank correlation of the 19 configurations between pairs of seeds (18 for $S_4$).}}{10}{table.caption.38}\protected@file@percent }
+\newlabel{tab:survival_association}{{7}{10}{\textbf {Stage scores and survival.} Spearman correlation with survival days over 57 rollouts (55 for $S_4$), with bootstrap intervals. Within removes the mean of each model, using the six models run under three scaffolds. Seeds is the mean rank correlation of the 19 configurations between pairs of seeds (18 for $S_4$)}{table.caption.38}{}}
+\newlabel{tab:survival_association@cref}{{[table][7][]7}{[1][10][]10}{}{}{}}
 \@LN{675}{9}
 \@LN{676}{9}
 \@LN{677}{9}
 \@LN{678}{9}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Survival Association}{10}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:association}{{5.3}{10}{Survival Association}{subsection.5.3}{}}
+\newlabel{sec:association@cref}{{[subsection][3][5]5.3}{[1][10][]10}{}{}{}}
 \@LN{679}{9}
 \@LN{680}{9}
 \@LN{681}{9}
@@ -911,9 +884,11 @@
 \@LN{689}{9}
 \@LN{690}{9}
 \@LN{691}{9}
-\def\@LN@column{2}
 \@LN{692}{9}
 \@LN{693}{9}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][10][]10}{}{}{}}
 \@LN{694}{9}
 \@LN{695}{9}
 \@LN{696}{9}
@@ -930,52 +905,70 @@
 \@LN{707}{9}
 \@LN{708}{9}
 \@LN{709}{9}
-\@LN{710}{9}
-\@LN{711}{9}
-\@LN{712}{9}
-\@LN{713}{9}
-\@LN{714}{9}
-\@LN{715}{9}
-\@LN{716}{9}
-\@LN{717}{9}
-\@LN{718}{9}
-\@LN{719}{9}
-\@LN{720}{9}
-\@LN{721}{9}
-\@LN{722}{9}
-\@LN{723}{9}
-\@LN{724}{9}
-\@LN{725}{9}
-\@LN{726}{9}
-\@LN{727}{9}
-\@LN{728}{9}
-\@LN{729}{9}
-\@LN{730}{9}
-\@LN{731}{9}
-\@LN{732}{9}
-\@LN{733}{9}
-\@LN{734}{9}
-\@LN{735}{9}
-\@LN{736}{9}
-\@LN{737}{9}
-\@LN{738}{9}
-\@LN{739}{9}
-\@LN{740}{9}
-\@LN{741}{9}
-\@LN{742}{9}
-\@LN{743}{9}
-\@LN{744}{9}
-\@LN{745}{9}
-\@LN{746}{9}
-\@LN{747}{9}
-\bibcite{yao2023react}{{31}{2023}{{Yao et~al.}}{{Yao, Zhao, Yu, Du, Shafran, Narasimhan, and Cao}}}
-\bibcite{yuan2026osworld2}{{32}{2026}{{Yuan et~al.}}{{Yuan, Zhou, Xiong, Wu, Sun, Song, Cui, Wang, Wu, Li, Lu, Lu, Zhen, Wang, Deng, Yang, Chen, Zheng, Su, Yu, Zou, Agashe, Lu, Kaur, Qi, Chen, Sala, Liu, Lin, Yu, Su, Reddy, Wang, Qi, Xie, and Yu}}}
-\bibcite{aimbenchevaluatingdecisionmakingbiases}{{33}{2025}{{Zhao et~al.}}{{Zhao, Xie, Chen, and Sun}}}
-\bibcite{zheng2026marketbenchbenchmarkinglargelanguage}{{34}{2026}{{Zheng et~al.}}{{Zheng, Duan, Zhang, Zhu, Min, and Zhai}}}
+\bibdata{custom}
+\bibcite{ashraq2025financialNewsArticles}{{1}{2022}{{ashraq}}{{}}}
+\bibcite{backlund2025vendingbenchbenchmarklongtermcoherence}{{2}{2025}{{Backlund and Petersson}}{{}}}
+\bibcite{baek2026aiagentsinventorycontrol}{{3}{2026}{{Baek et~al.}}{{Baek, Fu, Ma, and Peng}}}
+\bibcite{brown2001interval}{{4}{2001}{{Brown et~al.}}{{Brown, Cai, and DasGupta}}}
+\bibcite{chen2026ceobenchagentsplaylong}{{5}{2026}{{Chen et~al.}}{{Chen, Narasimhan, and Liu}}}
+\bibcite{deb2026stocktakemeasuringgapperception}{{6}{2026}{{Deb and Krishnan}}{{}}}
+\bibcite{erdogan2025planandactimprovingplanningagents}{{7}{2025}{{Erdogan et~al.}}{{Erdogan, Lee, Kim, Moon, Furuta, Anumanchipalli, Keutzer, and Gholami}}}
+\bibcite{fan2026ecommercebenchevaluatingllm}{{8}{2026}{{Fan et~al.}}{{Fan, Shen, Guo, Tu, Su, Zhang, Deng, Wang, Dong, Song, and Liu}}}
+\bibcite{Fedewa2021FiveStarGrowth}{{9}{2021}{{Fedewa et~al.}}{{Fedewa, Holder, Teichner, and Wiseman}}}
+\bibcite{han2026llmagentscfosbenchmarking}{{10}{2026}{{Han et~al.}}{{Han, Wang, Qian, Li, Cao, He, Peng, Shen, Xu, Chen, Feng, Huang, Liu, Nie, and Ananiadou}}}
+\bibcite{he2026ycbench}{{11}{2026}{{He et~al.}}{{He, Jain, Kumar, Tu, Bakshi, Patro, and Rajani}}}
+\bibcite{hou2024bridging}{{12}{2026}{{Hou et~al.}}{{Hou, Li, Fu, He, Yan, Chen, and McAuley}}}
+\bibcite{reviewsdistribution}{{13}{2009}{{Hu et~al.}}{{Hu, Pavlou, and Zhang}}}
+\bibcite{DominicksDataset}{{14}{n.d.}{{Kilts Center for Marketing, University of Chicago Booth School of Business}}{{}}}
+\bibcite{mcfadden_conditional_1974}{{15}{1974}{{McFadden}}{{}}}
+\bibcite{nahmias1982perishable}{{16}{1982}{{Nahmias}}{{}}}
+\bibcite{pan2026businessarenabenchmarkingllm}{{17}{2026}{{Pan et~al.}}{{Pan, Lian, Shi, Li, Xue, Xie, Zhang, and Xing}}}
+\bibcite{phillips2021pricing}{{18}{2021}{{Phillips}}{{}}}
+\bibcite{sahoo2016reviewreturns}{{19}{2016}{{Sahoo et~al.}}{{Sahoo, Dellarocas, and Srinivasan}}}
+\bibcite{shi2026merchantbenchbenchmarkingllmagents}{{20}{2026}{{Shi et~al.}}{{Shi, Tao, Jin, Kang, Dou, Zhu, Pan, Fu, Wang, Li, Cheng, Weng, and Huo}}}
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces \textbf  {Environment configuration.} All agents and reference policies share these settings.}}{11}{table.caption.31}\protected@file@percent }
-\newlabel{tab:env_setting}{{8}{11}{\textbf {Environment configuration.} All agents and reference policies share these settings}{table.caption.31}{}}
-\newlabel{tab:env_setting@cref}{{[table][8][]8}{[1][11][]11}{}{}{}}
+\@LN{710}{10}
+\@writefile{toc}{\contentsline {paragraph}{Code and data availability.}{11}{section*.39}\protected@file@percent }
+\@LN{711}{10}
+\@LN{712}{10}
+\@LN{713}{10}
+\@LN{714}{10}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{11}{section.7}\protected@file@percent }
+\newlabel{sec:limitation}{{7}{11}{Limitations}{section.7}{}}
+\newlabel{sec:limitation@cref}{{[section][7][]7}{[1][11][]11}{}{}{}}
+\@LN{715}{10}
+\@LN{716}{10}
+\@LN{717}{10}
+\@LN{718}{10}
+\@LN{719}{10}
+\@LN{720}{10}
+\@LN{721}{10}
+\@LN{722}{10}
+\@LN{723}{10}
+\@LN{724}{10}
+\@LN{725}{10}
+\@LN{726}{10}
+\@LN{727}{10}
+\@LN{728}{10}
+\@LN{729}{10}
+\@LN{730}{10}
+\@LN{731}{10}
+\@LN{732}{10}
+\@LN{733}{10}
+\@LN{734}{10}
+\@LN{735}{10}
+\@LN{736}{10}
+\@LN{737}{10}
+\@LN{738}{10}
+\@LN{739}{10}
+\@LN{740}{10}
+\@LN{741}{10}
+\@LN{742}{10}
+\@LN{743}{10}
+\@LN{744}{10}
+\@LN{745}{10}
+\@LN{746}{10}
+\@LN{747}{10}
 \@LN{748}{10}
 \@LN{749}{10}
 \@LN{750}{10}
@@ -988,6 +981,7 @@
 \@LN{757}{10}
 \@LN{758}{10}
 \@LN{759}{10}
+\def\@LN@column{2}
 \@LN{760}{10}
 \@LN{761}{10}
 \@LN{762}{10}
@@ -1004,13 +998,9 @@
 \@LN{773}{10}
 \@LN{774}{10}
 \@LN{775}{10}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Environment Details}{11}{appendix.A}\protected@file@percent }
-\newlabel{appendix:simulator}{{A}{11}{Environment Details}{appendix.A}{}}
-\newlabel{appendix:simulator@cref}{{[section][1][]A}{[1][11][]11}{}{}{}}
 \@LN{776}{10}
 \@LN{777}{10}
 \@LN{778}{10}
-\@writefile{toc}{\contentsline {paragraph}{Demand sampling.}{11}{section*.32}\protected@file@percent }
 \@LN{779}{10}
 \@LN{780}{10}
 \@LN{781}{10}
@@ -1019,10 +1009,8 @@
 \@LN{784}{10}
 \@LN{785}{10}
 \@LN{786}{10}
-\def\@LN@column{2}
 \@LN{787}{10}
 \@LN{788}{10}
-\@writefile{toc}{\contentsline {paragraph}{Suppliers and feedback.}{11}{section*.33}\protected@file@percent }
 \@LN{789}{10}
 \@LN{790}{10}
 \@LN{791}{10}
@@ -1037,10 +1025,6 @@
 \@LN{800}{10}
 \@LN{801}{10}
 \@LN{802}{10}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Reference Policies}{11}{appendix.B}\protected@file@percent }
-\newlabel{appendix:reference_policies}{{B}{11}{Reference Policies}{appendix.B}{}}
-\newlabel{appendix:reference_policies@cref}{{[section][2][]B}{[1][11][]11}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{OR-Composite.}{11}{section*.34}\protected@file@percent }
 \@LN{803}{10}
 \@LN{804}{10}
 \@LN{805}{10}
@@ -1051,40 +1035,42 @@
 \@LN{810}{10}
 \@LN{811}{10}
 \@LN{812}{10}
-\@LN{813}{10}
-\newlabel{eq:or_policy}{{9}{11}{OR-Composite}{equation.9}{}}
-\newlabel{eq:or_policy@cref}{{[equation][9][]9}{[1][11][]11}{}{}{}}
-\@LN{814}{10}
-\@LN{815}{10}
-\@LN{816}{10}
-\@LN{817}{10}
-\@LN{818}{10}
-\@LN{819}{10}
-\@LN{820}{10}
-\@LN{821}{10}
-\@LN{822}{10}
-\@LN{823}{10}
-\@LN{824}{10}
-\@writefile{toc}{\contentsline {paragraph}{Privileged Heuristic.}{11}{section*.35}\protected@file@percent }
-\@LN{825}{10}
-\@LN{826}{10}
-\@LN{827}{10}
-\@LN{828}{10}
-\@LN{829}{10}
-\@LN{830}{10}
-\@LN{831}{10}
-\@LN{832}{10}
+\bibcite{reflection}{{21}{2023}{{Shinn et~al.}}{{Shinn, Cassano, Gopinath, Narasimhan, and Yao}}}
+\bibcite{silver2017inventory}{{22}{2017}{{Silver et~al.}}{{Silver, Pyke, and Thomas}}}
+\bibcite{sugiura2026coffeebenchbenchmarkinglonghorizonllm}{{23}{2026}{{Sugiura et~al.}}{{Sugiura, Hattori, Araragi, Ogawa, Onose, Makino, Usuki, and Ishida}}}
+\bibcite{xia2023retailsynth}{{24}{2023}{{Xia et~al.}}{{Xia, Arian, Narayanamoorthy, and Mabry}}}
+\bibcite{yao2023react}{{25}{2023}{{Yao et~al.}}{{Yao, Zhao, Yu, Du, Shafran, Narasimhan, and Cao}}}
+\bibcite{aimbenchevaluatingdecisionmakingbiases}{{26}{2025}{{Zhao et~al.}}{{Zhao, Xie, Chen, and Sun}}}
+\citation{reviewsdistribution}
+\citation{hou2024bridging}
+\citation{ashraq2025financialNewsArticles}
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces \textbf  {Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger }$This run stopped on day 12 before bankruptcy, and its net worth is mostly unspent initial cash. Without its three Plan-and-Act rollouts, Grok-4.3 averages 63.0 days and a net worth of 684.}}{12}{table.caption.36}\protected@file@percent }
-\newlabel{tab:rollout_results}{{9}{12}{\textbf {Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger }$This run stopped on day 12 before bankruptcy, and its net worth is mostly unspent initial cash. Without its three Plan-and-Act rollouts, Grok-4.3 averages 63.0 days and a net worth of 684}{table.caption.36}{}}
-\newlabel{tab:rollout_results@cref}{{[table][9][]9}{[1][12][]12}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces \textbf  {Environment configuration.} All agents and reference policies share these settings.}}{12}{table.caption.41}\protected@file@percent }
+\newlabel{tab:env_setting}{{8}{12}{\textbf {Environment configuration.} All agents and reference policies share these settings}{table.caption.41}{}}
+\newlabel{tab:env_setting@cref}{{[table][8][]8}{[1][12][]12}{}{}{}}
+\@LN{813}{11}
+\@LN{814}{11}
+\@LN{815}{11}
+\@LN{816}{11}
+\@LN{817}{11}
+\@LN{818}{11}
+\@LN{819}{11}
+\@LN{820}{11}
+\@LN{821}{11}
+\@LN{822}{11}
+\@LN{823}{11}
+\@LN{824}{11}
+\@LN{825}{11}
+\@LN{826}{11}
+\@LN{827}{11}
+\@LN{828}{11}
+\@LN{829}{11}
+\@LN{830}{11}
+\@LN{831}{11}
+\@LN{832}{11}
 \@LN{833}{11}
 \@LN{834}{11}
 \@LN{835}{11}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Evaluation Details}{12}{appendix.C}\protected@file@percent }
-\newlabel{appendix:evaluation}{{C}{12}{Evaluation Details}{appendix.C}{}}
-\newlabel{appendix:evaluation@cref}{{[section][3][]C}{[1][12][]12}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Evidence windows.}{12}{section*.37}\protected@file@percent }
 \@LN{836}{11}
 \@LN{837}{11}
 \@LN{838}{11}
@@ -1095,29 +1081,209 @@
 \@LN{843}{11}
 \@LN{844}{11}
 \@LN{845}{11}
-\@writefile{toc}{\contentsline {paragraph}{Decision scoring.}{12}{section*.38}\protected@file@percent }
 \@LN{846}{11}
 \@LN{847}{11}
 \@LN{848}{11}
 \@LN{849}{11}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Environment Details}{12}{appendix.A}\protected@file@percent }
+\newlabel{appendix:simulator}{{A}{12}{Environment Details}{appendix.A}{}}
+\newlabel{appendix:simulator@cref}{{[section][1][]A}{[1][12][]12}{}{}{}}
 \@LN{850}{11}
 \@LN{851}{11}
 \@LN{852}{11}
+\def\@LN@column{2}
+\@writefile{toc}{\contentsline {paragraph}{Demand sampling.}{12}{section*.42}\protected@file@percent }
 \@LN{853}{11}
 \@LN{854}{11}
 \@LN{855}{11}
-\@writefile{toc}{\contentsline {paragraph}{Run settings.}{12}{section*.39}\protected@file@percent }
 \@LN{856}{11}
 \@LN{857}{11}
 \@LN{858}{11}
 \@LN{859}{11}
-\def\@LN@column{2}
 \@LN{860}{11}
 \@LN{861}{11}
+\@writefile{toc}{\contentsline {paragraph}{Suppliers and feedback.}{12}{section*.43}\protected@file@percent }
 \@LN{862}{11}
 \@LN{863}{11}
 \@LN{864}{11}
 \@LN{865}{11}
 \@LN{866}{11}
 \@LN{867}{11}
-\gdef \@abspage@last{12}
+\@LN{868}{11}
+\@LN{869}{11}
+\@LN{870}{11}
+\@LN{871}{11}
+\@LN{872}{11}
+\@LN{873}{11}
+\@LN{874}{11}
+\@LN{875}{11}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Synthetic Data Generation}{12}{appendix.B}\protected@file@percent }
+\newlabel{appendix:generation}{{B}{12}{Synthetic Data Generation}{appendix.B}{}}
+\newlabel{appendix:generation@cref}{{[section][2][]B}{[1][12][]12}{}{}{}}
+\@LN{876}{11}
+\@LN{877}{11}
+\@LN{878}{11}
+\@LN{879}{11}
+\@writefile{toc}{\contentsline {paragraph}{Reviews.}{12}{section*.44}\protected@file@percent }
+\@LN{880}{11}
+\@LN{881}{11}
+\@LN{882}{11}
+\@LN{883}{11}
+\@LN{884}{11}
+\@LN{885}{11}
+\@LN{886}{11}
+\@LN{887}{11}
+\@LN{888}{11}
+\@LN{889}{11}
+\@LN{890}{11}
+\@writefile{toc}{\contentsline {paragraph}{News.}{12}{section*.45}\protected@file@percent }
+\@LN{891}{11}
+\@LN{892}{11}
+\@LN{893}{11}
+\@LN{894}{11}
+\@LN{895}{11}
+\@LN{896}{11}
+\@LN{897}{11}
+\@LN{898}{11}
+\@LN{899}{11}
+\@LN{900}{11}
+\@LN{901}{11}
+\def\@LN@column{1}
+\@LN{902}{12}
+\@LN{903}{12}
+\@writefile{toc}{\contentsline {paragraph}{Prompts.}{13}{section*.46}\protected@file@percent }
+\@LN{904}{12}
+\@LN{905}{12}
+\@LN{906}{12}
+\@LN{907}{12}
+\@LN{908}{12}
+\@LN{909}{12}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Reference Policies}{13}{appendix.C}\protected@file@percent }
+\newlabel{appendix:reference_policies}{{C}{13}{Reference Policies}{appendix.C}{}}
+\newlabel{appendix:reference_policies@cref}{{[section][3][]C}{[1][13][]13}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{OR-Composite.}{13}{section*.47}\protected@file@percent }
+\@LN{910}{12}
+\@LN{911}{12}
+\def\@LN@column{2}
+\@LN{912}{12}
+\@LN{913}{12}
+\@LN{914}{12}
+\@LN{915}{12}
+\@LN{916}{12}
+\@LN{917}{12}
+\@LN{918}{12}
+\@LN{919}{12}
+\@LN{920}{12}
+\newlabel{eq:or_policy}{{13}{13}{OR-Composite}{equation.13}{}}
+\newlabel{eq:or_policy@cref}{{[equation][13][]13}{[1][13][]13}{}{}{}}
+\@LN{921}{12}
+\@LN{922}{12}
+\@LN{923}{12}
+\@LN{924}{12}
+\@LN{925}{12}
+\@LN{926}{12}
+\@LN{927}{12}
+\@LN{928}{12}
+\@LN{929}{12}
+\@LN{930}{12}
+\@LN{931}{12}
+\@writefile{toc}{\contentsline {paragraph}{Privileged Heuristic.}{13}{section*.48}\protected@file@percent }
+\@LN{932}{12}
+\@LN{933}{12}
+\@LN{934}{12}
+\@LN{935}{12}
+\@LN{936}{12}
+\@LN{937}{12}
+\@LN{938}{12}
+\@LN{939}{12}
+\@LN{940}{12}
+\@LN{941}{12}
+\@LN{942}{12}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Evaluation Details}{13}{appendix.D}\protected@file@percent }
+\newlabel{appendix:evaluation}{{D}{13}{Evaluation Details}{appendix.D}{}}
+\newlabel{appendix:evaluation@cref}{{[section][4][]D}{[1][13][]13}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Evidence windows.}{13}{section*.50}\protected@file@percent }
+\@LN{943}{12}
+\@LN{944}{12}
+\@LN{945}{12}
+\@LN{946}{12}
+\@LN{947}{12}
+\@LN{948}{12}
+\@LN{949}{12}
+\@LN{950}{12}
+\@LN{951}{12}
+\@LN{952}{12}
+\@writefile{toc}{\contentsline {paragraph}{Decision scoring.}{13}{section*.51}\protected@file@percent }
+\@LN{953}{12}
+\@LN{954}{12}
+\@LN{955}{12}
+\@LN{956}{12}
+\@LN{957}{12}
+\@LN{958}{12}
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces \textbf  {Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger }$This run stopped on day 12 before bankruptcy, and its net worth is mostly unspent initial cash. Without its three Plan-and-Act rollouts, Grok-4.3 averages 63.0 days and a net worth of 684.}}{14}{table.caption.49}\protected@file@percent }
+\newlabel{tab:rollout_results}{{9}{14}{\textbf {Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger }$This run stopped on day 12 before bankruptcy, and its net worth is mostly unspent initial cash. Without its three Plan-and-Act rollouts, Grok-4.3 averages 63.0 days and a net worth of 684}{table.caption.49}{}}
+\newlabel{tab:rollout_results@cref}{{[table][9][]9}{[1][13][]14}{}{}{}}
+\@LN{959}{13}
+\@LN{960}{13}
+\@LN{961}{13}
+\@LN{962}{13}
+\@writefile{toc}{\contentsline {paragraph}{Run settings.}{14}{section*.52}\protected@file@percent }
+\@LN{963}{13}
+\@LN{964}{13}
+\@LN{965}{13}
+\@LN{966}{13}
+\@LN{967}{13}
+\@LN{968}{13}
+\@LN{969}{13}
+\@LN{970}{13}
+\@LN{971}{13}
+\@LN{972}{13}
+\@LN{973}{13}
+\@LN{974}{13}
+\@LN{975}{13}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Information Ablation}{14}{appendix.E}\protected@file@percent }
+\newlabel{appendix:ablation}{{E}{14}{Information Ablation}{appendix.E}{}}
+\newlabel{appendix:ablation@cref}{{[section][5][]E}{[1][14][]14}{}{}{}}
+\@LN{976}{13}
+\@LN{977}{13}
+\@LN{978}{13}
+\@LN{979}{13}
+\@writefile{toc}{\contentsline {paragraph}{Reference policies.}{14}{section*.55}\protected@file@percent }
+\@LN{980}{13}
+\@LN{981}{13}
+\@LN{982}{13}
+\@LN{983}{13}
+\@LN{984}{13}
+\@LN{985}{13}
+\def\@LN@column{2}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces \textbf  {Effect of hiding information channels from the reference policies.} Values are mean $\pm $ standard deviation over seeds 42 to 46. Change is the mean paired difference in net worth (\%), and Return is the return ratio (\%). Quality denotes hidden quality for the Privileged Heuristic and supplier return records for OR-Composite.}}{14}{table.caption.53}\protected@file@percent }
+\newlabel{tab:channel_ablation}{{10}{14}{\textbf {Effect of hiding information channels from the reference policies.} Values are mean $\pm $ standard deviation over seeds 42 to 46. Change is the mean paired difference in net worth (\%), and Return is the return ratio (\%). Quality denotes hidden quality for the Privileged Heuristic and supplier return records for OR-Composite}{table.caption.53}{}}
+\newlabel{tab:channel_ablation@cref}{{[table][10][]10}{[1][14][]14}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces \textbf  {Effect of hiding tools from an agent.} DeepSeek-V4-Pro at seed 42, averaged over the three scaffolds. $S_3$, $S_4$, and the return ratio are in \%.}}{14}{table.caption.54}\protected@file@percent }
+\newlabel{tab:tool_ablation}{{11}{14}{\textbf {Effect of hiding tools from an agent.} DeepSeek-V4-Pro at seed 42, averaged over the three scaffolds. $S_3$, $S_4$, and the return ratio are in \%}{table.caption.54}{}}
+\newlabel{tab:tool_ablation@cref}{{[table][11][]11}{[1][14][]14}{}{}{}}
+\@LN{986}{13}
+\@LN{987}{13}
+\@LN{988}{13}
+\@LN{989}{13}
+\@LN{990}{13}
+\@LN{991}{13}
+\@LN{992}{13}
+\@writefile{toc}{\contentsline {paragraph}{Agent.}{14}{section*.56}\protected@file@percent }
+\@LN{993}{13}
+\@LN{994}{13}
+\@LN{995}{13}
+\@LN{996}{13}
+\@LN{997}{13}
+\@LN{998}{13}
+\@LN{999}{13}
+\@LN{1000}{13}
+\@LN{1001}{13}
+\@LN{1002}{13}
+\@LN{1003}{13}
+\@LN{1004}{13}
+\@LN{1005}{13}
+\@LN{1006}{13}
+\@LN{1007}{13}
+\gdef \@abspage@last{14}

@@ -1,60 +1,159 @@
-\subsection{Problem Formulation}
-\label{sec:formulation}
+RetailBench turns retail records into a store that an agent runs, and then scores how the agent ran it. We model the store as a finite-horizon partially observable Markov decision process $\mathcal{M}=(\mathcal{S},\mathcal{A},\mathcal{O},T,\Omega)$, since each order or price changes the stock, cash, and reputation of later weeks while part of the state stays hidden. Records (Section~\ref{sec:data}) determine the state space $\mathcal{S}$ and the daily transition $T$ (Section~\ref{sec:simulator}), while tools define the actions $\mathcal{A}$, the observations $\mathcal{O}$, and what $\Omega$ reveals of the state (Section~\ref{sec:interaction}). Operating $\mathcal{M}$ with a policy $\pi$ yields a trajectory $\tau$, which Section~\ref{sec:four_stage_setup} maps to four stage scores $S_1$ to $S_4$. Figure~\ref{fig:retailbench_overview} shows the whole flow.
 
-RetailBench takes a decision policy as input and returns its business outcomes together with four stage scores. The store is a finite-horizon partially observable Markov decision process $\mathcal{M}=(\mathcal{S},\mathcal{A},\mathcal{O},T,\Omega)$. State $s\in\mathcal{S}$ covers products, inventory, pending orders, shelf assortment, suppliers, demand factors, news, and finances. Actions in $\mathcal{A}$ are tool calls, observations in $\mathcal{O}$ are tool outputs, $\Omega$ maps state to what a tool reveals, and $T$ advances the store.
+\subsection{Data Sources}
+\label{sec:data}
 
-Evaluation proceeds in three steps, each consuming the output of the previous one. Retail records first define $\mathcal{M}$ (Section~\ref{sec:simulator}). A policy $\pi$ then operates $\mathcal{M}$ and leaves a trajectory $\tau$ (Section~\ref{sec:interaction}). Finally, the diagnosis combines $\tau$ with the hidden state to produce the scores $S_1$ to $S_4$ (Section~\ref{sec:four_stage_setup}). Figure~\ref{fig:retailbench_framework} shows this flow.
+The benchmark combines recorded sales data with synthetic text, and Table~\ref{tab:data} lists what each source determines in the store.
 
-\subsection{Data-Grounded Environment}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Content & Determines \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Recorded (Dominick's)}} \\
+Weekly sales & 96 products, 77 stores & Price response \\
+Visitor counts & Daily, one store & Store traffic \\
+Product costs & Weekly, per product & Supplier quotes \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Synthetic (LLM-generated)}} \\
+Reviews & 93{,}727 entries & Review records \\
+News & 29{,}343 items & Market events \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Data sources of RetailBench.} Recorded data set the levels of demand and cost, and synthetic text supplies the content of reviews and news.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Sales records.}
+Demand should come from what customers bought, so the core source is the Dominick's supermarket dataset~\citep{DominicksDataset}, which covers a grocery chain in the Chicago area from 1989 to 1997. For every store, product, and week it reports units sold, retail price, and cost, together with the number of customers who visited the store. We select 96 grocery and household products in 19 categories, such as cereals, canned soup, and paper towels, which gives 1.07 million store-week observations from 77 stores.
+
+\paragraph{Synthetic text and designed mechanisms.}
+Sales records contain neither customer opinions nor outside events, so we generate both with a large language model. Each prompt combines our product catalog with reference texts from a public dataset, which is Amazon Reviews 2023~\citep{hou2024bridging} for reviews and financial news articles~\citep{ashraq2025financialNewsArticles} for news. This yields 93{,}727 short comments, each tied to a product category and a star rating, and 29{,}343 news items. Most news items name an affected product, category, or market together with the direction and strength of the effect, while 8{,}541 cover unrelated topics such as astronomy and serve as noise. Agents see average ratings and news text, but neither the comments nor the strength labels. Appendix~\ref{appendix:generation} gives the prompt templates and the generation model. The records also lack supplier identities, product quality, and shelf life. We design these mechanisms around the recorded quantities, and Section~\ref{sec:simulator} states which parts are estimated and which are designed.
+
+\subsection{Environment Construction}
 \label{sec:simulator}
 
-This step takes store-level sales, product reviews, and news articles as input and outputs the store $\mathcal{M}$. The catalog holds 96 products in 19 categories from the Dominick's supermarket dataset~\citep{DominicksDataset}, with five candidate suppliers per product.
+This step takes the records as input and outputs the store $\mathcal{M}$. Customer demand is estimated from the sales records, and three designed modules surround it, namely suppliers with their quality feedback, news, and inventory with finances.
 
-\paragraph{Customer demand.}
-Pricing matters only if customers react to it, so demand must depend on the current price as well as on what past customers experienced. Following discrete-choice retail simulation~\citep{xia2023retailsynth,mcfadden_conditional_1974}, product $j$ on day $t$ has attraction
+\paragraph{Price response.}
+Pricing is a meaningful decision only if simulated customers react to prices as real ones did, so we estimate this reaction instead of assuming it. For each product, we pool all store-weeks with positive sales and fit
 \begin{equation}
-A_{jt}=\exp\bigl(\alpha_j+\tilde\beta_{jt}\,p_{jt}+\epsilon_{jt}\bigr)\bigl(1+\rho^{\mathrm{rev}}_{jt}+\rho^{\mathrm{news}}_{jt}\bigr),
+\operatorname{logit}\Bigl(\frac{y_{jsw}}{n_{sw}}\Bigr)=\alpha_j+\tilde\beta_{jw}\,p_{jsw}+\epsilon_{jsw},
+\label{eq:fit}
+\end{equation}
+where $y_{jsw}$ and $p_{jsw}$ are the unit sales and price of product $j$ in store $s$ and week $w$, $n_{sw}$ is the customer count, and $\epsilon_{jsw}$ is the residual. The intercept $\alpha_j$ captures the base appeal of the product. The slope $\tilde\beta_{jw}$ varies over the year (Appendix~\ref{appendix:simulator}) and measures how quickly customers leave as the price rises. At the median slope of $-1.15$, a price increase of 0.10 lowers the purchase odds by 11\%.
+
+\paragraph{Product attraction.}
+Equation~\ref{eq:fit} treats each product on its own terms, whereas customers in a running store also respond to its recent service and to outside events. Following discrete-choice retail simulation~\citep{xia2023retailsynth,mcfadden_conditional_1974}, we turn the fitted terms into the attraction of product $j$ on day $t$,
+\begin{equation}
+A_{jt}=e^{\alpha_j+\tilde\beta_{jt}p_{jt}+\epsilon_{jt}}\bigl(1+\rho^{\mathrm{rev}}_{jt}+\rho^{\mathrm{news}}_{jt}\bigr),
 \label{eq:attraction}
 \end{equation}
-where $p_{jt}$ is the retail price, $\alpha_j$ and the seasonal slope $\tilde\beta_{jt}$ are fitted to weekly sales, $\epsilon_{jt}$ is noise, and $\rho^{\mathrm{rev}}_{jt}$ and $\rho^{\mathrm{news}}_{jt}$ are the effects of recent ratings and active news. Attraction measures how strongly a product draws customers before its competitors are considered. Shelved products then compete within their category $c$, which gives expected sales $\bar y_{jt}$ as
-\begin{equation}
-\bar y_{jt}=N_t\,\frac{G_{ct}}{1+G_{ct}}\,\frac{A_{jt}}{\sum_{i\in V_{ct}}A_{it}},
+where $\rho^{\mathrm{rev}}_{jt}$ and $\rho^{\mathrm{news}}_{jt}$ are the effects of recent ratings and active news, defined below. Attraction measures how strongly a product draws customers before its competitors are considered.
+
+\paragraph{Competition within a category.}
+Two similar products share customers instead of doubling them, so sales must depend on what else is on the shelf. Let $V_{ct}$ be the shelved in-stock products of category $c$. Their joint attraction and the expected sales of product $j$ are
+\begin{align}
+G_{ct}&=\Bigl(\sum_{i\in V_{ct}}A_{it}^{3}\Bigr)^{1/3},
+\label{eq:category}\\
+\bar y_{jt}&=N_t\,\frac{G_{ct}}{1+G_{ct}}\,\frac{A_{jt}}{\sum_{i\in V_{ct}}A_{it}},
 \label{eq:demand}
+\end{align}
+where $N_t$ is the number of visitors. The first fraction is the chance that a visitor buys from the category, and the second is the share won by product $j$. Adding a second product with equal attraction raises $G_{ct}$ by only 26\%, so both products mostly divide the same customers. Realized sales are drawn around $\bar y_{jt}$ and capped by the stock on hand.
+
+\paragraph{Traffic and held-out fit.}
+Traffic $N_t$ comes from the recorded daily customer counts of one store, which preserves real day-to-day patterns such as busier weekends. With the raw counts, however, the median product would sell only about 2 units per day, too few for the effect of a price or an order to stand out from daily noise. We therefore multiply the counts by seven, which raises the median to about 16 units per day, so that good and poor decisions lead to visibly different outcomes. To check the demand model, we re-estimate it on half of 38 stores and replay the other half with recorded prices and unscaled customer counts. Simulated weekly sales match the shape of the held-out distribution, with a Kolmogorov--Smirnov distance of 0.050 after aligning medians against 0.044 between two halves of the held-out stores. Products also keep their order of price sensitivity, with a rank correlation of 0.74 against 0.92 between the same halves. Total volume reaches 42\% of the recorded level.
+
+\paragraph{Supplier offers.}
+Sourcing is a real decision only if the cheapest offer is not always the best one. Each product therefore has five suppliers that differ in quoted price, lead time, and a quality score $q\in[1,5]$. Quotes lie between 0.60 and 1.05 times the recorded cost, and lead times range from 2 to 7 days. Price is an unreliable sign of quality, with a correlation of 0.39 across offers, and offers change over time, so an agent has to keep checking its suppliers.
+
+\paragraph{Refunds and ratings.}
+Quality reaches the store through two channels, both of which act after the order is paid. First, a sold unit is refunded at its retail price with probability $\phi(q)$, which falls from 0.30 at $q=1$ to 0.02 at $q=5$. The direction follows evidence from a specialty retailer that products with higher average ratings are returned less often~\citep{sahoo2016reviewreturns}, while the values are a design choice. Averaged over products and days, the cheapest offer costs 64\% of the recorded cost and has 13.3\% of its units refunded, while the highest-quality offer costs 85\% and has 2.0\% refunded. Second, some customers leave a rating whose mean equals the quality of the unit they bought, and ratings feed back into demand as
+\begin{equation}
+\rho^{\mathrm{rev}}_{jt}=h_c(\bar r_{jt})-h_c(\bar r_{j0}),
+\label{eq:review}
 \end{equation}
-where $N_t$ is daily traffic, $V_{ct}$ is the set of shelved in-stock products, and $G_{ct}$ aggregates their attraction. The first fraction is the chance that a visitor buys from the category, and the second is the share won by product $j$. Lowering one price therefore raises its own sales and draws some of them from neighboring products.
+where $\bar r_{jt}$ is the average rating over the last 60 days, $\bar r_{j0}$ is the rating at opening, and $h_c$ converts a rating into a sales gain for category $c$. Its shape follows an industry study of online ratings and sales~\citep{Fedewa2021FiveStarGrowth}, in which one product sold 4\% more after moving from two to three stars but 24\% more after moving from three to four, and the rating at which sales take off differs by category. Our curves are accordingly almost flat below three stars and steep above, while the size of the gain in each category is a design choice. The difference in Equation~\ref{eq:review} measures how far reputation has moved since the store opened. A product that falls from 4 to 3 stars loses about 27\% of its attraction in the median category. A cheap order can thus look profitable on the day it is placed and weaken both cash and demand weeks later.
 
-\paragraph{Supplier quality.}
-Suppliers differ in quoted price, lead time, and a quality score $q\in[1,5]$ that the agent never observes. Quality reaches the store through two channels. It sets the probability that a sold unit is refunded, which falls from 0.30 at $q=1$ to 0.02 at $q=5$, and it sets the rating of generated reviews, whose text comes from Amazon Reviews 2023~\citep{hou2024bridging}. Recent ratings enter Equation~\ref{eq:attraction} through $\rho^{\mathrm{rev}}_{jt}$. A cheap order can thus look profitable on the day it is placed and weaken both cash and demand weeks later. The agent can infer quality from return rates by supplier and from average product ratings. News events, whose text is adapted from financial news articles~\citep{ashraq2025financialNewsArticles}, shift demand or procurement cost for a few days.
+\paragraph{News events.}
+Outside events test whether an agent can separate relevant information from noise. The store shows 20 news items per day, about 64\% of which are unrelated to its business. The rest concern a product, a category, or the whole market, stay active for four to six days, and shift either demand through $\rho^{\mathrm{news}}_{jt}$ or supplier quotes by at most 50\%.
 
-\paragraph{Cash and inventory.}
-Orders are paid when placed and arrive after a random lead time, stock expires at the end of its shelf life, and rent is charged every day. Because cash alone would penalize a store that has just restocked, value is tracked by net worth,
+\paragraph{Inventory and finances.}
+Every order trades cash today for sales later. Orders are paid when placed and arrive after a random time within the quoted range. Units expire after a shelf life of 21 to 60 days without salvage value, and rent is charged every day. Cash alone would penalize a store that has just restocked, so we track net worth,
 \begin{equation}
 \mathrm{NW}_t=F_t+\sum_{m\in\mathcal{I}_t}c_m\Bigl(1-\frac{a_{mt}}{\ell_m}\Bigr)^{+}+\sum_{o\in\mathcal{P}_t}C_o,
 \label{eq:net_worth}
 \end{equation}
 where $F_t$ is cash, $c_m$, $a_{mt}$, and $\ell_m$ are the purchase cost, age, and shelf life of unit $m$ in inventory $\mathcal{I}_t$, and $C_o$ is the cost of pending order $o\in\mathcal{P}_t$. Net worth measures the assets of the store if stock is valued by its remaining life. A unit bought for 2.00 with a 30-day shelf life, for example, counts as 1.00 after 15 days.
 
-\subsection{Closed-Loop Operation}
+\subsection{Interaction Process and Tools}
 \label{sec:interaction}
 
-Given the store $\mathcal{M}$ and a policy $\pi$, this step outputs the trajectory $\tau$, the ordered log of every tool call, observation, and daily settlement.
+An agent runs the store $\mathcal{M}$ one day at a time through a fixed set of tools. Figure~\ref{fig:interaction} shows how the tools connect the agent to the store and which state stays hidden. This section first follows one day of the interaction and then describes the tools. The output is the trajectory $\tau$, the ordered log of every tool call, observation, and daily settlement.
 
-\paragraph{Interaction loop.}
-Agents act through three groups of tools. Read-only tools return funds, inventory, sales, supplier quotes, return rates, ratings, and news. Auxiliary tools run Python over these observations and store notes across days. Operational tools place orders, change prices, and set the shelf. Within a day the agent may call any number of tools in its turn budget, and the call to \texttt{end\_today} closes the day. The simulator then delivers arrived orders, realizes sales, generates reviews and returns, removes expired units, charges rent, and updates quotes and news. A rollout ends after 180 days or after five consecutive days that close with negative cash, which we call bankruptcy.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/retailbench_interaction.pdf}
+\caption{\textbf{Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent.}
+\label{fig:interaction}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\columnwidth}>{\raggedright\arraybackslash}p{0.72\columnwidth}@{}}
+\toprule
+Tools & Function \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Read-only (13)}} \\
+Store (5) & Cash, stock and open orders, stock cost and age, shelf, prices \\
+Sales (1) & Daily units, prices, and profit \\
+Suppliers (3) & Quotes, quote history, return rates \\
+Ratings (1) & Average rating by product \\
+News (3) & Headlines, full text, history \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Analysis (4)}} \\
+Python (1) & Code that calls read-only tools \\
+Notes (3) & Add, view, or remove notes \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Business actions (4)}} \\
+Operate (3) & Place order, set price, set shelf \\
+Time (1) & End the day \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Agent tools.} The number of tools is given in parentheses. All agents use the same 21 tools.}
+\label{tab:tools}
+\end{table}
+
+\paragraph{Working day.}
+Each day opens with the current cash and the shelf status. The agent then alternates between calling tools and reading their results, within a fixed budget of turns. It typically checks stock and sales, compares supplier quotes, and then places orders, changes prices, or replaces the shelf assortment. Orders are paid at once, while new prices and shelf changes apply to the sales of the same day. No customer arrives during this phase, so the agent can study the store before it commits to a decision.
+
+\paragraph{Daily settlement.}
+The day closes when the agent calls \texttt{end\_today} or runs out of turns, and the simulator then applies the transition $T$ of Section~\ref{sec:simulator}. It first draws sales from the demand model, together with the refunds and ratings that follow from them, and removes expired units. It then updates the news, moves to the next morning, delivers the orders that are due, and charges rent. The agent meets the consequences of its decisions in the records of later days. An order placed on Monday with a lead time of four days, for example, reaches the stock on Friday, and its refunds appear only after its units have been sold.
+
+\paragraph{End of a rollout.}
+This cycle repeats for up to 180 days. A rollout ends early if the store closes five consecutive days with negative cash, which we call bankruptcy.
+
+\paragraph{Tool interface.}
+Table~\ref{tab:tools} groups the 21 tools by their role in this cycle. \textbf{Read-only tools} return the records that a store manager would see, including those from the three months before opening. Demand parameters, supplier quality, and the strength of news effects stay hidden, so the agent must infer them, for example by comparing the return rates of earlier orders. \textbf{Analysis tools} support decisions that span dozens of products and many days, since Python code can process the output of read-only tools and notes carry information from one day to the next. \textbf{Business actions} are the only calls that change the store, and code cannot issue them. Every change is therefore visible in $\tau$ and can be linked to the evidence collected before it.
 
 \paragraph{Reference policies.}
-Two scripted policies operate the same store and show what different information can achieve. \mbox{OR-Composite} sees only agent-visible information and combines standard operations research rules. It ranks suppliers by an upper confidence bound on observed return rates~\citep{brown2001interval}, replenishes with an $(s,S)$ rule that orders up to level $S$ once stock falls below $s$~\citep{silver2017inventory,nahmias1982perishable}, and prices with a constant-elasticity markup~\citep{phillips2021pricing}. The Privileged Heuristic, a hand-specified rule, also reads hidden state. It buys from the highest-quality supplier and scales orders by the true news effect. Appendix~\ref{appendix:reference_policies} specifies both.
+Two scripted policies go through the same daily cycle and show what different information can achieve. \mbox{OR-Composite} sees only agent-visible information and combines standard operations research rules. It ranks suppliers by an upper confidence bound on observed return rates~\citep{brown2001interval}, replenishes with an $(s,S)$ rule that orders up to level $S$ once stock falls below $s$~\citep{silver2017inventory,nahmias1982perishable}, and prices with a constant-elasticity markup~\citep{phillips2021pricing}. The Privileged Heuristic, a hand-specified rule, also reads hidden state. It buys from the highest-quality supplier and scales orders by the true news effect. Appendix~\ref{appendix:reference_policies} specifies both.
 
-\subsection{Four-Stage Diagnosis}
+\subsection{Process-Level Evaluation}
 \label{sec:four_stage_setup}
 
-The last step takes the trajectory $\tau$ and the hidden state of $\mathcal{M}$ and outputs four scores that follow the order of an operating decision. An operator first notices which products need attention, then collects evidence, then decides, and finally reacts when a decision has failed.
+Net worth shows that a store failed but not which decision caused it. We therefore score the trajectory $\tau$ in four stages that follow the order of an operating decision. An operator notices which products need attention (Stage 1), collects evidence about them (Stage 2), decides what to do (Stage 3), and reacts when a decision has failed (Stage 4). Stages 1 and 2 ask what the agent looked at and need only $\tau$, while Stages 3 and 4 judge its actions and also use the hidden state of $\mathcal{M}$. Each score lies between 0 and 100\%.
 
 % Declared here so that the results table floats to the page of its first reference.
 \input{table/aggregate_main_results}
 
 \paragraph{Stage 1: product monitoring.}
-A product that sold yesterday has changed its stock and may need action today. With $\mathcal{Y}_{t}$ the products sold on day $t$ and $\mathcal{Q}_t$ those that receive a product-specific query,
+The first stage asks whether the agent keeps track of the products that are moving. A product that sold yesterday has changed its stock and may need action today. Let $\mathcal{Y}_t$ be the set of products sold on day $t$, and let $\mathcal{Q}_t$ be the set of products that receive a product-specific query on that day. Store-wide listings do not count as such a query because they return every product at once. The score
 \begin{equation}
 S_1=\frac{\sum_{t}|\mathcal{Y}_{t-1}\cap\mathcal{Q}_t|}{\sum_{t}|\mathcal{Y}_{t-1}|}
 \label{eq:s1}
@@ -62,30 +161,42 @@ S_1=\frac{\sum_{t}|\mathcal{Y}_{t-1}\cap\mathcal{Q}_t|}{\sum_{t}|\mathcal{Y}_{t-
 is the share of sold products inspected on the next day. An agent that sells 30 products and queries 24 of them the next day scores 80\%.
 
 \paragraph{Stage 2: evidence collection.}
-Inspection alone does not support an order, which also needs current stock, recent sales, supplier quotes, and a quality signal. Let $\mathcal{B}$ be the executed orders and price updates, and let $v_{ae}=1$ if evidence type $e$ required by action $a$ was queried within its validity window. Then
+The second stage asks whether the agent knew enough before it acted. Each action depends on several facts that become outdated at different speeds. An order requires stock and supplier quotes from the last day, sales from the last 7 days, and a quality signal, such as a return rate or rating, from the last 30 days. A price update requires recent sales, the current price, the procurement cost, and a quality signal (Appendix~\ref{appendix:evaluation}). Let $\mathcal{B}$ be the set of executed order lines and price updates, and let $\mathcal{R}(a)$ be the evidence types required by action $a\in\mathcal{B}$. We set $v_{ae}=1$ if type $e$ was queried within its window before $a$, and $v_{ae}=0$ otherwise. Then
 \begin{equation}
 S_2=\frac{1}{|\mathcal{B}|}\sum_{a\in\mathcal{B}}\,\prod_{e\in\mathcal{R}(a)}v_{ae}
 \label{eq:s2}
 \end{equation}
-is the share of actions whose required evidence $\mathcal{R}(a)$ is complete. One missing type, such as an outdated quote, sets the term of that action to zero.
+is the share of actions whose evidence is complete. The product makes the criterion strict, so an order backed by stock, sales, and a rating but by an outdated quote counts as zero.
 
 \paragraph{Stage 3: decision quality.}
-Complete evidence can still lead to a poor action, so Stage 3 grades the action itself. Its reference is $\hat d_{jt}$, the expected daily sales of Equation~\ref{eq:demand} at the current price, with 30-day average traffic and without noise, review, or news effects. The score averages three components,
+Complete evidence can still lead to a poor action, so the third stage grades the action itself. An operator chooses a supplier, a price, and an order quantity, and the score weights the three equally,
 \begin{equation}
 S_3=\tfrac13\bigl(S_3^{\mathrm{sup}}+S_3^{\mathrm{price}}+S_3^{\mathrm{qty}}\bigr).
 \label{eq:s3}
 \end{equation}
-Supplier choice $S_3^{\mathrm{sup}}$ is the share of order lines sent to the highest-quality supplier of the day. Pricing $S_3^{\mathrm{price}}$ averages $\max\{0,\pi(p)/\pi(p^{\star})\}$ over price updates, where $\pi(p)=(p-c)\,\hat d(p)$ is expected daily profit at unit cost $c$ and $p^{\star}$ is the best price in the allowed range. Order quantity $S_3^{\mathrm{qty}}$ is the share of order lines that satisfy
+
+\textbf{Supplier choice} asks whether the agent has identified the reliable source. Since quality determines later refunds and ratings, $S_3^{\mathrm{sup}}$ is the share of order lines sent to the highest-quality supplier of the day. Choosing at random among five suppliers scores about 20\%.
+
+Price and quantity can only be judged against what would have sold, yet realized sales are noisy and truncated by stockouts. We therefore use $\hat d_{jt}$, the expected daily sales of Equation~\ref{eq:demand} at the current price and shelf, with traffic averaged over the last 30 days and without noise, review, or news effects. It uses no outcome that lies after the decision.
+
+\textbf{Pricing} trades margin against volume. Let $\kappa$ be the purchase cost divided by $1-\phi(q)$, the expected share of units that are not refunded. The expected daily profit at price $p$ is $\Pi(p)=(p-\kappa)\,\hat d(p)$, and $p^{\star}$ is the price that maximizes it. We define
+\begin{equation}
+S_3^{\mathrm{price}}=\frac{1}{|\mathcal{B}_{\mathrm{p}}|}\sum_{a\in\mathcal{B}_{\mathrm{p}}}\max\Bigl\{0,\frac{\Pi(p_a)}{\Pi(p_a^{\star})}\Bigr\},
+\label{eq:price}
+\end{equation}
+where $\mathcal{B}_{\mathrm{p}}\subset\mathcal{B}$ contains the price updates. The ratio measures how much of the attainable profit a price captures. A price that earns 8 a day where 10 is possible scores 80\%, and a price below cost scores zero.
+
+\textbf{Order quantity} should cover demand until the goods arrive without outliving their shelf life. $S_3^{\mathrm{qty}}$ is the share of order lines that satisfy
 \begin{equation}
 L^{\max}_{k}\;\le\;\frac{\mathrm{IP}_{jt}+q_{jkt}}{\hat d_{jt}}\;\le\;\ell_j,
 \label{eq:qty}
 \end{equation}
-where $\mathrm{IP}_{jt}$ is on-hand and pipeline stock, $q_{jkt}$ is the ordered amount, $L^{\max}_k$ is the longest quoted lead time of supplier $k$, and $\ell_j$ is the shelf life. The ratio measures how many days the stock will last. If a product sells 10 units a day, arrives within 7 days, and expires after 30, an adequate order brings its stock to between 70 and 300 units.
+where $\mathrm{IP}_{jt}$ is on-hand and pipeline stock, $q_{jkt}$ is the amount ordered from supplier $k$, $L^{\max}_k$ is the longest lead time that this supplier quotes, and $\ell_j$ is the shelf life. The ratio measures how many days the stock will last. If a product sells 10 units a day, arrives within 7 days, and expires after 30, an adequate order brings its stock to between 70 and 300 units.
 
 \paragraph{Stage 4: anomaly response.}
-Some orders fail despite careful planning, which makes recovery part of the operator's task. We evaluate this stage on stockouts, for which Equation~\ref{eq:qty} defines an adequate response. A stockout calls for action when $\mathrm{IP}_{jt}$ at the end of the day falls below $\hat d_{jt}$ times the median $L^{\max}$ of the product's suppliers. Let $\mathcal{E}$ be the set of such events, and let $g_e=1$ if an adequate order follows event $e$ within 7 days. Then
+Some orders fail despite careful planning, so the last stage asks whether the agent recovers. We evaluate it on stockouts, which are days on which demand for a shelved product exceeds its stock, because Equation~\ref{eq:qty} already defines an adequate response to them. Not every stockout calls for action, since a sufficient delivery may be on its way. We therefore keep an event only if $\mathrm{IP}_{jt}$ at the end of the day falls below $\hat d_{jt}$ times the median $L^{\max}$ of the product's suppliers. Let $\mathcal{E}$ be the set of these events, and let $g_e=1$ if an adequate order for the product follows event $e$ within 7 days, and $g_e=0$ otherwise. Then
 \begin{equation}
-S_4=\frac{1}{|\mathcal{E}|}\sum_{e\in\mathcal{E}}g_e,
+S_4=\frac{1}{|\mathcal{E}|}\sum_{e\in\mathcal{E}}g_e
 \label{eq:s4}
 \end{equation}
-is the share of these stockouts that receive an adequate order. An agent that notices a stockout and reorders two days of stock therefore receives no credit. Together, $S_1$ to $S_4$ form the final output of the diagnosis, reported next to the business outcomes.
+is the share of actionable stockouts that receive an adequate order. An agent that notices a stockout and reorders two days of stock receives no credit. Together, $S_1$ to $S_4$ form the final output of RetailBench, reported next to the business outcomes.
