@@ -1,39 +1,23 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.08}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrr}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Entry & Days $\uparrow$ & Net worth $\uparrow$ & Sales $\uparrow$ & Return $\downarrow$ & Expired $\downarrow$ & Stockout-day rate $\downarrow$ & Tokens per Day $\downarrow$ \\
+ & Days $\uparrow$ & Net worth $\uparrow$ & Sales (k) $\uparrow$ & Return $\downarrow$ & Expired $\downarrow$ & Stockout $\downarrow$ & Tokens (k) $\downarrow$ \\
 \midrule
-DeepSeek-V4-Pro & \secondval{139.3 $\pm$ 43.2} & 2,258.10 $\pm$ 6,810.42 & \secondval{110,980 $\pm$ 68,622} & \secondval{0.094 $\pm$ 0.007} & 0.039 $\pm$ 0.022 & 0.659 $\pm$ 0.111 & 450,693 $\pm$ 62,795 \\
-GLM-5.1 & 55.0 $\pm$ 5.6 & -113.13 $\pm$ 4,113.31 & 4,842 $\pm$ 3,555 & \secondval{0.094 $\pm$ 0.053} & 0.013 $\pm$ 0.015 & \bestval{0.300 $\pm$ 0.148} & 1,016,126 $\pm$ 157,931 \\
-Grok-4.3 & 40.3 $\pm$ 24.8 & \secondval{8,201.74 $\pm$ 12,806.30} & 10,861 $\pm$ 10,275 & 0.095 $\pm$ 0.038 & 0.077 $\pm$ 0.088 & \secondval{0.395 $\pm$ 0.036} & \secondval{259,191 $\pm$ 171,982} \\
-Kimi-K2.6 & 95.0 $\pm$ 32.4 & 1,566.00 $\pm$ 4,005.87 & 55,317 $\pm$ 28,258 & 0.109 $\pm$ 0.016 & 0.014 $\pm$ 0.023 & 0.533 $\pm$ 0.103 & 684,782 $\pm$ 295,717 \\
-MiniMax-M2.5 & 63.3 $\pm$ 8.7 & 602.42 $\pm$ 1,104.83 & 20,908 $\pm$ 3,587 & 0.105 $\pm$ 0.002 & \bestval{0.005 $\pm$ 0.003} & 0.731 $\pm$ 0.081 & 802,006 $\pm$ 419,031 \\
-Qwen3.5-397B-A17B & 57.0 $\pm$ 12.1 & 3,709.77 $\pm$ 2,473.06 & 32,857 $\pm$ 2,774 & 0.106 $\pm$ 0.010 & 0.069 $\pm$ 0.036 & 0.645 $\pm$ 0.057 & 886,581 $\pm$ 179,962 \\
-GPT-5.5 & \bestval{180.0 $\pm$ --} & \bestval{24,350.98 $\pm$ --} & \bestval{136,405 $\pm$ --} & \bestval{0.065 $\pm$ --} & \secondval{0.011 $\pm$ --} & 0.761 $\pm$ -- & \bestval{176,260 $\pm$ --} \\
+GPT-5.5 & \textbf{180.0} $\pm$ 0.0 & \textbf{24{,}495} $\pm$ 4{,}787 & \textbf{134.5} $\pm$ 2.9 & \textbf{6.2} $\pm$ 0.9 & 1.3 $\pm$ 0.2 & 78.3 $\pm$ 4.3 & \textbf{178.7} $\pm$ 16.5 \\
+DeepSeek-V4-Pro & 126.6 $\pm$ 48.1 & 1{,}566 $\pm$ 6{,}116 & 103.4 $\pm$ 64.5 & 9.6 $\pm$ 0.7 & 4.3 $\pm$ 2.5 & 66.1 $\pm$ 10.8 & 450.6 $\pm$ 96.1 \\
+Kimi-K2.6 & 100.0 $\pm$ 44.9 & 1{,}987 $\pm$ 3{,}565 & 57.0 $\pm$ 35.5 & 10.9 $\pm$ 1.4 & 1.3 $\pm$ 1.8 & 52.6 $\pm$ 8.5 & 612.5 $\pm$ 262.6 \\
+Qwen3.5-397B-A17B & 61.6 $\pm$ 18.0 & 3{,}236 $\pm$ 2{,}576 & 34.1 $\pm$ 7.8 & 10.4 $\pm$ 1.1 & 8.0 $\pm$ 4.5 & 63.8 $\pm$ 7.6 & 861.6 $\pm$ 153.9 \\
+MiniMax-M2.5 & 59.6 $\pm$ 12.4 & 612 $\pm$ 1{,}588 & 19.1 $\pm$ 4.0 & 10.2 $\pm$ 0.5 & \textbf{0.5} $\pm$ 0.2 & 71.6 $\pm$ 9.1 & 779.3 $\pm$ 302.7 \\
+GLM-5.1 & 56.0 $\pm$ 12.1 & 399 $\pm$ 3{,}734 & 8.6 $\pm$ 10.8 & 9.4 $\pm$ 4.7 & 1.4 $\pm$ 1.5 & \textbf{29.6} $\pm$ 15.4 & 1{,}054.2 $\pm$ 187.8 \\
+Grok-4.3 & 48.0 $\pm$ 28.9 & 638 $\pm$ 9{,}870 & 14.0 $\pm$ 14.4 & 9.6 $\pm$ 3.1 & 8.1 $\pm$ 8.4 & 38.3 $\pm$ 8.8 & 251.9 $\pm$ 142.4 \\
 \midrule
-OR-Composite (classical OR) & 180.0 & 80,801.21 & 202,557 & 0.047 & 0.013 & 0.417 & \\
-\midrule
-Privileged Heuristic & 180.0 & 124,491.15 & 263,310 & 0.020 & 0.024 & 0.678 & \\
+OR-Composite & 180.0 $\pm$ 0.0 & 96{,}383 $\pm$ 12{,}100 & 205.7 $\pm$ 3.1 & 4.3 $\pm$ 0.2 & 1.0 $\pm$ 0.4 & 41.7 $\pm$ 4.4 & -- \\
+Privileged Heuristic & 180.0 $\pm$ 0.0 & 141{,}928 $\pm$ 11{,}214 & 262.6 $\pm$ 12.2 & 2.0 $\pm$ 0.0 & 1.6 $\pm$ 1.2 & 70.7 $\pm$ 4.5 & -- \\
 \bottomrule
 \end{tabular}
-}
-\caption{Model-level outcome summary.
-Results are reported as mean $\pm$ sample standard deviation
-across three scaffolds, except GPT-5.5 (ReAct only).
-LLM agents substantially underperform both references,
-with the best LLM achieving only 30.1\% of OR-Composite's
-final net worth.
-Bold and underline indicate the best and second-best LLM results.
-OR-Composite uses only agent-visible information
-(Appendix~\ref{appendix:or_composite}),
-while the Privileged Heuristic is a hand-specified rule
-with access to hidden simulator state
-(Appendix~\ref{appendix:handcrafted_policy}).}
+\caption{\textbf{Operational performance.} Values are mean $\pm$ standard deviation over environment seeds 41, 42, and 43. Each LLM row covers nine rollouts, three scaffolds times three seeds, except GPT-5.5, which runs three times under ReAct. Return is the share of sold units refunded, Expired is the share of expired units among sold and expired units, and Stockout is the share of days with a stockout, all in \%. Tokens are per simulated day. Bold marks the best LLM.}
 \label{tab:aggregate_main_results}
-\vspace{-3mm}
 \end{table*}

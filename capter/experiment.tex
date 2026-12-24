@@ -1,102 +1,88 @@
-\subsection{Experimental Results}
-\label{sec:benchmark_results}
-\label{sec:failure_pattern_analysis}
-\label{sec:failure_analysis}
-
-% Figure 3 is defined here so that it floats to the top of page 7.
+\subsection{Operational Performance}
+\label{sec:performance}
 \begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/four_stage_scores.pdf}
-    \caption{Four-stage diagnostic scores (\%, higher is better).
-    LLM results are averaged across evaluated scaffolds;
-    $^{\dagger}$GPT-5.5 is evaluated under ReAct only.
-    Stage 3 is the mean of the order-quantity reasonable rate and the
-    highest-quality-supplier rate (Appendix~\ref{appendix:stage_metrics}).
-    DS-V4-Pro, MM-M2.5, and Qwen3.5 denote DeepSeek-V4-Pro,
-    MiniMax-M2.5, and Qwen3.5-397B-A17B, respectively.
-    OR-Composite is an operations-research reference,
-    and the Privileged Heuristic is a hand-specified rule with access to hidden simulator state.}
-    \label{fig:four_stage_scores}
-    \vspace{-2mm}
+\centering
+\includegraphics[width=\textwidth]{figures/four_stage_scores.pdf}
+\caption{\textbf{Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies.}
+\label{fig:four_stage_scores}
 \end{figure*}
 
-\paragraph{Long-horizon operational performance.}
-Table~\ref{tab:aggregate_main_results} summarizes performance across ReAct, Reflection, and Plan-and-Act for the six models with complete scaffold coverage, reporting means and sample standard deviations across scaffolds rather than independent trials. GPT-5.5 is evaluated under ReAct only. No scaffold consistently dominates, with ReAct, Reflection, and Plan-and-Act achieving win counts of 2/2/2 for both final net worth and sales, and 3/1/2 for survival. Results for all 19 rollouts and the scaffold win counts are provided in Appendix~\ref{appendix:rollout_results}.
 
-Results reveal substantial limitations in sustaining effective operations over long horizons. Mean survival ranges from 40.3 days (Grok-4.3) to 139.3 days (DeepSeek-V4-Pro), with none of the six fully evaluated models reaching the 180-day horizon on average. Only two of 19 rollouts complete all 180 days: DeepSeek-V4-Pro with Plan-and-Act and GPT-5.5 with ReAct. Moreover, completing the horizon does not guarantee strong business performance. The Privileged Heuristic achieves a final net worth of 124{,}491.15 and sales of 263{,}310 units, compared with 80{,}801.21 and 202{,}557 units for OR-Composite. DeepSeek-V4-Pro achieves the highest across-scaffold mean sales among fully evaluated models (110{,}980 units), while GPT-5.5 (ReAct), despite completing the full horizon, achieves only 24{,}350.98 in final net worth and 136{,}405 units in sales. These results reveal a substantial gap between sustained operation and effective long-horizon business performance.
+We first ask how well agents run the store as a whole, comparing the seven LLMs with the two reference policies on the same seeds. Table~\ref{tab:aggregate_main_results} shows a wide gap in both survival and value. Only 6 of 57 agent rollouts reach day 180, and three of them belong to GPT-5.5, whereas both reference policies finish every run. GPT-5.5 ends with a mean net worth of 24{,}495, below the 30{,}000 it started with and equal to 25.4\% of OR-Composite and 17.3\% of the Privileged Heuristic. Since OR-Composite reads the same information as the agents, its lead reflects how that information is used.
 
-\paragraph{Four-stage decision-making diagnosis.}
-To characterize the observed performance gaps, we analyze agent
-trajectories across four stages: product monitoring, evidence collection,
-decision-making, and anomaly response
-(Section~\ref{sec:four_stage_setup}).
-Figure~\ref{fig:four_stage_scores} summarizes the corresponding
-diagnostic scores across models and reference policies.
-A general pattern emerges: LLM agents perform relatively well
-in product monitoring and evidence collection, but show substantially
-weaker performance in decision-making and anomaly response.
-We further examine these patterns using pooled statistics from
-all 19 rollouts and individual-rollout results.
-These analyses are descriptive, with one rollout per
-model--scaffold configuration. Detailed results are provided
-in Appendix~\ref{appendix:stage_metrics}.
+Sales volume alone does not explain the outcome. GPT-5.5 sells 65\% as many units as OR-Composite but keeps a quarter of its net worth, and its stock runs out on 78.3\% of days compared with 41.7\%. Net worth also says little about survival across rollouts (Spearman $\rho=+0.17$), because a store that closes early still holds unsold stock. 
 
-\paragraph{Product Monitoring and evidence collection: effective information acquisition.}
-As shown in Figure~\ref{fig:four_stage_scores}, most models
-perform relatively well in the first two stages.
-Across all LLM rollouts, 91.8\% of 31{,}527 sold
-product--days receive a product-specific query on the following
-day. Five of seven models achieve mean Stage~1 scores above
-85\%, while GPT-5.5, DeepSeek-V4-Pro, and Kimi-K2.6 exceed
-93\% in Stage~2. In contrast, GLM-5.1 and Grok-4.3 exhibit
-substantially lower scores, particularly in evidence collection
-(33.3\% and 16.6\%, respectively).
-These results suggest that information acquisition is
-relatively reliable among stronger agents, although
-substantial variation remains across models.
+The choice of scaffold matters less than the choice of model. Table~\ref{tab:scaffold_results} averages the six models that run under all three scaffolds, whose mean survival spans 19 days, while the means of these models span 79 days. No scaffold leads consistently, as Plan-and-Act lasts longest for three models, Reflection for two, and ReAct for one. Stage scores also stay within eight points of each other. Prompting structure alone therefore does not repair the operating process, and the stage scores show where that process breaks.
 
+\input{table/scaffold_results}
+
+\subsection{Stage Diagnosis}
+\label{sec:stage_results}
+To locate the failure, we score every trajectory on the four stages of Section~\ref{sec:four_stage_setup}. Figure~\ref{fig:four_stage_scores} shows that scores fall as the process moves from reading records to acting on them. Averaged over all rollouts, agents inspect 75.4\% of the products sold on the previous day and collect complete evidence for 68.0\% of their actions, while decision quality drops to 42.1\% and anomaly response to 20.9\%. The early stages separate models rather than limit all of them. Five models exceed 70\% on both, and GLM-5.1 and Grok-4.3 fall behind because they act on few or outdated queries.
+
+Strong retrieval does not carry over to later stages. Kimi-K2.6 has complete evidence for 97.5\% of its actions and reaches 43.8\% in decision quality, close to the 43.3\% of GLM-5.1, whose evidence is complete for 31.5\%. Even GPT-5.5, which is nearly perfect in the first two stages, scores 60.9\% on decisions against 74.4\% for OR-Composite. The main loss therefore occurs when evidence is converted into an action, which the next analysis divides by type of decision.
+
+\subsection{Decision Components}
+\label{sec:component_results}
 \begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/order_quantity_classification.pdf}
-    \caption{Order-quantity classification. LLM agents frequently under-order, while Qwen3.5 and Grok-4.3 also exhibit substantial over-ordering. Each bar partitions executed order lines into under-ordered (cover below the quoted maximum lead time), reasonable, and over-ordered (cover above shelf life). LLM results are averaged across evaluated scaffolds; $^{\dagger}$GPT-5.5 is evaluated under ReAct only. Numbers on the right indicate median days of cover.
-    }
-    \label{fig:order_quantity}
+\centering
+\includegraphics[width=\columnwidth]{figures/decision_components.pdf}
+\caption{\textbf{Components of decision quality.} Each marker is the mean score of one model or policy on supplier choice, pricing, or order quantity. The dotted line marks the expected score of choosing among five suppliers at random.}
+\label{fig:decision_components}
 \end{figure}
 
-\paragraph{Decision-making: shallow evidence-to-decision integration.}
-Despite relatively strong evidence collection, LLM agents show substantial weaknesses in order sizing and supplier selection (Figure~\ref{fig:four_stage_scores}). Among 5{,}146 LLM order lines with a valid demand reference, only 53.7\% have days of cover within the prescribed window between the supplier's maximum quoted lead time and the product's shelf life, compared with 92.4\% for OR-Composite and 89.4\% for the Privileged Heuristic (Figure~\ref{fig:order_quantity}). Model-level means range from 15.9\% for GLM-5.1 to 74.0\% for GPT-5.5. Under-ordering is the dominant deviation, accounting for 40.5\% of valid LLM order lines. Over-ordering is also substantial for Qwen3.5 and Grok-4.3, with model-level mean rates of 18.5\% and 23.7\%, respectively. Supplier-quality alignment is similarly limited: across 5{,}172 order lines, LLM agents choose the highest-quality supplier in only 21.6\% of cases, close to the 20\% rate under uniform random selection. Model-level means range from 14.4\% to 34.8\%, compared with 53.8\% for OR-Composite. These evaluator-side probes use action-day state to assess order sizing and sourcing; they do not evaluate pricing or establish overall economic optimality. Together with the weaker business outcomes, these results suggest \textbf{shallow evidence-to-decision integration}: extensive querying is not consistently accompanied by ordering decisions aligned with the demand and supplier-quality references.
+Decision quality combines three choices, and Figure~\ref{fig:decision_components} separates them. Pricing is the strongest component for every agent, supplier choice is near chance for most of them, and order quantity varies the most across models.
 
-\paragraph{Anomaly response: inconsistent operational follow-up.}
-Figure~\ref{fig:four_stage_scores} further shows limited
-responsiveness to operational anomalies.
-Among 2{,}374 eligible stockout and expiration events,
-only 33.7\% are followed by an order or price adjustment
-within three days, with response rates of 35.0\% for
-stockouts and 22.8\% for expirations.
-An additional 86 events are right-censored.
-Model-level response rates range from 22.7\% to 53.8\%,
-with no individual rollout exceeding 57.0\%.
-Importantly, response frequency does not necessarily
-reflect corrective effectiveness: OR-Composite achieves
-a lower response rate than MiniMax-M2.5
-(49.7\% vs. 53.8\%), yet substantially higher final
-net worth (80{,}801.21 vs. 602.42).
-Stage~4 therefore measures response coverage rather than
-corrective effectiveness, revealing
-\textbf{inconsistent operational follow-up}
-among LLM agents.
+\paragraph{Supplier choice.}
+Agents pick the highest-quality supplier for 20.9\% of order lines in an average rollout, about the 20\% expected from random choice. The pooled actions at seed 42 reveal the rule they follow instead. They buy the cheapest quote on 55.7\% of lines, compared with 11.8\% for OR-Composite. Cheap purchases come back as refunds, since agents have 9.8\% of their sales returned and OR-Composite 4.3\%. Agents thus treat the visible quote as the cost of a product and leave out the quality cost that arrives later.
 
+\paragraph{Order quantity.}
+Agents size 41.3\% of their order lines adequately, against 92.7\% for OR-Composite. The errors are one-sided. At seed 42, 40.5\% of agent lines cover less than the supplier's longest lead time and only 5.8\% exceed shelf life. Each error has the expected consequence, as a stockout follows 44.5\% of under-ordered lines and 34.2\% of adequate ones, and expiry follows 17.0\% of over-ordered lines and 2.5\% of adequate ones. The dominant mistake is ordering too little, which leaves shelves empty before the next delivery. This finding is stable under a different criterion. Scaling the lower bound of Equation~\ref{eq:qty} by 0.8 or 1.2 changes the adequate share at seed 42 from 53.7\% to 62.4\% or 46.2\%, and the ranking of rollouts keeps a correlation of at least 0.97 with the original one.
 
-\paragraph{Summary.}
-Together, the outcome and trajectory analyses highlight persistent
-challenges in long-horizon retail operations. Despite relatively
-strong performance in product monitoring and evidence collection,
-LLM agents size roughly half of their orders outside the feasible
-cover window and select suppliers near chance, while
-approximately two-thirds of eligible operational anomalies receive
-no corresponding action within three days. These findings reveal
-two recurring failure patterns:
-\textbf{shallow evidence-to-decision integration} and
-\textbf{limited responsiveness to salient operational anomalies},
-which may partly explain the poor long-horizon performance
-observed in some agents.
+\subsection{Anomaly Response}
+\label{sec:recovery}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{LLM agents} & \multicolumn{2}{c}{References} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Response & Share & Recovered & Share & Recovered \\
+\midrule
+Adequate order & 23.8 & 87.8 & 75.6 & 76.5 \\
+Inadequate order & 34.3 & 62.2 & 12.7 & 73.8 \\
+No order & 41.9 & 49.1 & 11.7 & 71.8 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Responses to actionable stockouts (\%).} Share is the fraction of events with each response within 7 days, and Recovered is the fraction of those events after which the product sells without running out on at least one day of that window. Agents cover 1{,}514 events at seed 42, and references cover 332 events over three seeds.}
+\label{tab:stockout_recovery}
+\end{table}
+
+Because small orders make stockouts frequent, we examine what agents do once a product has run out. Table~\ref{tab:stockout_recovery} groups actionable stockouts by the response of the following 7 days. Agents leave 41.9\% of them without any order and answer another 34.3\% with an inadequate one, while the reference policies place an adequate order in 75.6\% of cases. The response matters for the agents, whose products recover after 87.8\% of adequate orders and 49.1\% of events without an order. Recovery in the reference stores exceeds 70\% for every response. Agents thus often order too little or nothing after a stockout, and the products they do reorder adequately usually return to sale.
+
+\subsection{Survival Association}
+\label{sec:association}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Score & All rollouts [95\% CI] & Within & Seeds \\
+\midrule
+Monitoring $S_1$ & $+0.56$ [$+0.35$, $+0.70$] & $+0.18$ & $0.89$ \\
+Evidence $S_2$ & $+0.57$ [$+0.34$, $+0.74$] & $+0.16$ & $0.90$ \\
+Decision $S_3$ & \textbf{+0.68} [$+0.47$, $+0.82$] & \textbf{+0.73} & $0.92$ \\
+\quad Supplier & $+0.08$ [$-0.18$, $+0.34$] & $-0.26$ & $0.81$ \\
+\quad Pricing & $+0.29$ [$+0.03$, $+0.55$] & $+0.51$ & $0.91$ \\
+\quad Quantity & $+0.66$ [$+0.45$, $+0.81$] & $+0.67$ & $0.94$ \\
+Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Stage scores and survival.} Spearman correlation with survival days over 57 rollouts (55 for $S_4$), with bootstrap intervals. Within removes the mean of each model, using the six models run under three scaffolds. Seeds is the mean rank correlation of the 19 configurations between pairs of seeds (18 for $S_4$).}
+\label{tab:survival_association}
+\end{table}
+
+Finally, we test whether the stage scores track how long a store survives, both across all rollouts and within each model. In Table~\ref{tab:survival_association}, all four stages correlate with survival across rollouts, but only the later ones keep their association once model differences are removed. Decision quality correlates at $+0.68$ overall and $+0.73$ within models, whereas evidence collection falls from $+0.57$ to $+0.16$. Order quantity carries most of this signal among the three components. Configurations also keep their ranks across seeds, with a mean rank correlation of 0.92 for decision quality. Among runs of one model, those that last longer are the ones that decide better, not the ones that read more.

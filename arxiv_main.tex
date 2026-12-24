@@ -63,6 +63,7 @@
     citecolor=blue,
     urlcolor=blue
 }
+\usepackage[capitalize,noabbrev]{cleveref}
 \setcounter{tocdepth}{2}
 
 
@@ -103,23 +104,24 @@ Zhisong Zhang\textsuperscript{\dag} \\
 \label{sec:related_work}
 \input{./capter/related_work.tex}
 
-\section{Environment Construction}
+\section{The RetailBench Benchmark}
 \label{sec:env}
 \input{./capter/environment_construction.tex}
 
-\section{Experimental Setup}
-\label{sec:evaluation_protocol}
-\input{./capter/evaluation_protocol.tex}
-
-\section{Results}
+\section{Experiments and Analysis}
 \label{sec:experiment}
+\input{./capter/evaluation_protocol.tex}
 \input{./capter/experiment.tex}
+
+\section{Ablation Study}
+\label{sec:ablation}
+\input{./capter/ablation.tex}
 
 \section{Conclusion}
 \label{sec:conclusion}
 \input{capter/conclusion}
 
-\noindent\textbf{Code and data availability.}
+\paragraph{Code and data availability.}
 \input{capter/code_availability}
 
 \section{Limitations}

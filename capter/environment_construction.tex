@@ -1,151 +1,91 @@
+\subsection{Problem Formulation}
+\label{sec:formulation}
 
+RetailBench takes a decision policy as input and returns its business outcomes together with four stage scores. The store is a finite-horizon partially observable Markov decision process $\mathcal{M}=(\mathcal{S},\mathcal{A},\mathcal{O},T,\Omega)$. State $s\in\mathcal{S}$ covers products, inventory, pending orders, shelf assortment, suppliers, demand factors, news, and finances. Actions in $\mathcal{A}$ are tool calls, observations in $\mathcal{O}$ are tool outputs, $\Omega$ maps state to what a tool reveals, and $T$ advances the store.
 
-\subsection{Interface}
+Evaluation proceeds in three steps, each consuming the output of the previous one. Retail records first define $\mathcal{M}$ (Section~\ref{sec:simulator}). A policy $\pi$ then operates $\mathcal{M}$ and leaves a trajectory $\tau$ (Section~\ref{sec:interaction}). Finally, the diagnosis combines $\tau$ with the hidden state to produce the scores $S_1$ to $S_4$ (Section~\ref{sec:four_stage_setup}). Figure~\ref{fig:retailbench_framework} shows this flow.
 
-RetailBench models single-store supermarket operations as a partially
-observable decision process over 180 simulated days. Agents manage
-pricing, replenishment, and supplier selection through tool-based
-interactions, as illustrated in Figure~\ref{fig:retailbench_framework}.
-These decisions are interdependent and have delayed consequences:
-pricing and replenishment affect future sales and inventory, while
-delivery delays, product expiration, and market changes influence
-subsequent operations and financial outcomes.
+\subsection{Data-Grounded Environment}
+\label{sec:simulator}
 
-Formally, we model RetailBench as a partially observable Markov
-decision process (POMDP):
+This step takes store-level sales, product reviews, and news articles as input and outputs the store $\mathcal{M}$. The catalog holds 96 products in 19 categories from the Dominick's supermarket dataset~\citep{DominicksDataset}, with five candidate suppliers per product.
+
+\paragraph{Customer demand.}
+Pricing matters only if customers react to it, so demand must depend on the current price as well as on what past customers experienced. Following discrete-choice retail simulation~\citep{xia2023retailsynth,mcfadden_conditional_1974}, product $j$ on day $t$ has attraction
 \begin{equation}
-\label{eq:pomdp}
-\mathcal{M} = (\mathcal{S}, \mathcal{A}, \mathcal{O}, T, \Omega, R),
+A_{jt}=\exp\bigl(\alpha_j+\tilde\beta_{jt}\,p_{jt}+\epsilon_{jt}\bigr)\bigl(1+\rho^{\mathrm{rev}}_{jt}+\rho^{\mathrm{news}}_{jt}\bigr),
+\label{eq:attraction}
 \end{equation}
-where $\mathcal{S}$ is the state space, $\mathcal{A}$ the tool-action
-space, $\mathcal{O}$ the observation space, $T$ the transition function,
-$\Omega$ the observation function, and $R$ the business-outcome
-function. Agents observe the environment only through available tools,
-without access to its full underlying state. Appendix~\ref{app:state_action_spaces}
-provides the detailed state and action spaces.
-
-At day $t$ and intra-day step $k$, the environment state is
-factorized as:
+where $p_{jt}$ is the retail price, $\alpha_j$ and the seasonal slope $\tilde\beta_{jt}$ are fitted to weekly sales, $\epsilon_{jt}$ is noise, and $\rho^{\mathrm{rev}}_{jt}$ and $\rho^{\mathrm{news}}_{jt}$ are the effects of recent ratings and active news. Attraction measures how strongly a product draws customers before its competitors are considered. Shelved products then compete within their category $c$, which gives expected sales $\bar y_{jt}$ as
 \begin{equation}
-\label{eq:latent_state}
-S_{t,k} = (P, I, V, C, D, E, F)_{t,k},
+\bar y_{jt}=N_t\,\frac{G_{ct}}{1+G_{ct}}\,\frac{A_{jt}}{\sum_{i\in V_{ct}}A_{it}},
+\label{eq:demand}
 \end{equation}
-where $P$ denotes product attributes and prices, $I$ inventory and
-pending orders, $V$ shelf assortment, $C$ supplier conditions,
-$D$ demand factors, $E$ external events, and $F$ financial state.
-These components jointly characterize retail operations under
-inventory, shelf-capacity, and financial constraints.
+where $N_t$ is daily traffic, $V_{ct}$ is the set of shelved in-stock products, and $G_{ct}$ aggregates their attraction. The first fraction is the chance that a visitor buys from the category, and the second is the share won by product $j$. Lowering one price therefore raises its own sales and draws some of them from neighboring products.
 
-Agents interact with RetailBench through three categories of tools:
-read-only tools for information acquisition,
-auxiliary tools for memory and computation, and
-operational tools for business decisions.
-At day $t$ and interaction step $k$, let $S_{t,k}$ denote the
-environment state, $h_{t,k}$ the agent's interaction history,
-and $a_{t,k}$ the selected tool action.
-The interaction is formalized as
+\paragraph{Supplier quality.}
+Suppliers differ in quoted price, lead time, and a quality score $q\in[1,5]$ that the agent never observes. Quality reaches the store through two channels. It sets the probability that a sold unit is refunded, which falls from 0.30 at $q=1$ to 0.02 at $q=5$, and it sets the rating of generated reviews, whose text comes from Amazon Reviews 2023~\citep{hou2024bridging}. Recent ratings enter Equation~\ref{eq:attraction} through $\rho^{\mathrm{rev}}_{jt}$. A cheap order can thus look profitable on the day it is placed and weaken both cash and demand weeks later. The agent can infer quality from return rates by supplier and from average product ratings. News events, whose text is adapted from financial news articles~\citep{ashraq2025financialNewsArticles}, shift demand or procurement cost for a few days.
+
+\paragraph{Cash and inventory.}
+Orders are paid when placed and arrive after a random lead time, stock expires at the end of its shelf life, and rent is charged every day. Because cash alone would penalize a store that has just restocked, value is tracked by net worth,
 \begin{equation}
-\label{eq:agent_interaction}
-\begin{aligned}
-\mathcal{A} &=
-\mathcal{A}^{\mathrm{read}}
-\cup \mathcal{A}^{\mathrm{other}}
-\cup \mathcal{A}^{\mathrm{act}},\\
-o_{t,k} &= \Omega(S_{t,k},a_{t,k}),
-\, a_{t,k}\in\mathcal{A}^{\mathrm{read}},\\
-z_{t,k} &= G(h_{t,k},a_{t,k}),
-\, a_{t,k}\in\mathcal{A}^{\mathrm{other}},\\
-S_{t,k+1} &= T(S_{t,k},a_{t,k}),
-\, a_{t,k}\in
-\mathcal{A}^{\mathrm{act}}\!\setminus\!\{a^{\mathrm{end}}\}.
-\end{aligned}
+\mathrm{NW}_t=F_t+\sum_{m\in\mathcal{I}_t}c_m\Bigl(1-\frac{a_{mt}}{\ell_m}\Bigr)^{+}+\sum_{o\in\mathcal{P}_t}C_o,
+\label{eq:net_worth}
 \end{equation}
+where $F_t$ is cash, $c_m$, $a_{mt}$, and $\ell_m$ are the purchase cost, age, and shelf life of unit $m$ in inventory $\mathcal{I}_t$, and $C_o$ is the cost of pending order $o\in\mathcal{P}_t$. Net worth measures the assets of the store if stock is valued by its remaining life. A unit bought for 2.00 with a 30-day shelf life, for example, counts as 1.00 after 15 days.
 
-Here, $\Omega$ is the observation function that returns
-environment information $o_{t,k}$, while $G$ represents
-auxiliary operations producing outputs $z_{t,k}$ from
-the agent's interaction history.
-The transition function $T$ updates the environment state
-following operational actions, whereas read-only and
-auxiliary tools leave the simulator state unchanged.
-Specifically, read-only tools expose inventory, sales,
-supplier quotes, and customer feedback without revealing
-latent demand or supplier-quality parameters.
-Auxiliary tools support memory and computation, while
-operational tools enable pricing, replenishment,
-shelf management, and persistent note updates.
+\subsection{Closed-Loop Operation}
+\label{sec:interaction}
 
-Time advances only when the agent invokes \texttt{end\_today},
-which triggers the daily settlement:
+Given the store $\mathcal{M}$ and a policy $\pi$, this step outputs the trajectory $\tau$, the ordered log of every tool call, observation, and daily settlement.
+
+\paragraph{Interaction loop.}
+Agents act through three groups of tools. Read-only tools return funds, inventory, sales, supplier quotes, return rates, ratings, and news. Auxiliary tools run Python over these observations and store notes across days. Operational tools place orders, change prices, and set the shelf. Within a day the agent may call any number of tools in its turn budget, and the call to \texttt{end\_today} closes the day. The simulator then delivers arrived orders, realizes sales, generates reviews and returns, removes expired units, charges rent, and updates quotes and news. A rollout ends after 180 days or after five consecutive days that close with negative cash, which we call bankruptcy.
+
+\paragraph{Reference policies.}
+Two scripted policies operate the same store and show what different information can achieve. \mbox{OR-Composite} sees only agent-visible information and combines standard operations research rules. It ranks suppliers by an upper confidence bound on observed return rates~\citep{brown2001interval}, replenishes with an $(s,S)$ rule that orders up to level $S$ once stock falls below $s$~\citep{silver2017inventory,nahmias1982perishable}, and prices with a constant-elasticity markup~\citep{phillips2021pricing}. The Privileged Heuristic, a hand-specified rule, also reads hidden state. It buys from the highest-quality supplier and scales orders by the true news effect. Appendix~\ref{appendix:reference_policies} specifies both.
+
+\subsection{Four-Stage Diagnosis}
+\label{sec:four_stage_setup}
+
+The last step takes the trajectory $\tau$ and the hidden state of $\mathcal{M}$ and outputs four scores that follow the order of an operating decision. An operator first notices which products need attention, then collects evidence, then decides, and finally reacts when a decision has failed.
+
+% Declared here so that the results table floats to the page of its first reference.
+\input{table/aggregate_main_results}
+
+\paragraph{Stage 1: product monitoring.}
+A product that sold yesterday has changed its stock and may need action today. With $\mathcal{Y}_{t}$ the products sold on day $t$ and $\mathcal{Q}_t$ those that receive a product-specific query,
 \begin{equation}
-\label{eq:end_today_transition}
-S_{t+1,0}
-= T(S_{t,k},a^{\mathrm{end}})
-\equiv T_{\mathrm{day}}(S_{t,k}).
+S_1=\frac{\sum_{t}|\mathcal{Y}_{t-1}\cap\mathcal{Q}_t|}{\sum_{t}|\mathcal{Y}_{t-1}|}
+\label{eq:s1}
 \end{equation}
-This transition processes deliveries, sales, customer feedback,
-returns, product expiration, operating costs, and market changes.
-Consequently, current decisions shape future inventory, cash flow,
-and operational opportunities, requiring agents to balance
-short-term performance with long-term profitability and survival.
+is the share of sold products inspected on the next day. An agent that sells 30 products and queries 24 of them the next day scores 80\%.
 
-\subsection{Data-Grounded Simulator}
+\paragraph{Stage 2: evidence collection.}
+Inspection alone does not support an order, which also needs current stock, recent sales, supplier quotes, and a quality signal. Let $\mathcal{B}$ be the executed orders and price updates, and let $v_{ae}=1$ if evidence type $e$ required by action $a$ was queried within its validity window. Then
+\begin{equation}
+S_2=\frac{1}{|\mathcal{B}|}\sum_{a\in\mathcal{B}}\,\prod_{e\in\mathcal{R}(a)}v_{ae}
+\label{eq:s2}
+\end{equation}
+is the share of actions whose required evidence $\mathcal{R}(a)$ is complete. One missing type, such as an outdated quote, sets the term of that action to zero.
 
-RetailBench integrates real-world retail data with controlled simulation
-mechanisms to model long-horizon business operations. Its data sources
-provide empirical foundations for retail demand, pricing, customer
-feedback, and external events.
+\paragraph{Stage 3: decision quality.}
+Complete evidence can still lead to a poor action, so Stage 3 grades the action itself. Its reference is $\hat d_{jt}$, the expected daily sales of Equation~\ref{eq:demand} at the current price, with 30-day average traffic and without noise, review, or news effects. The score averages three components,
+\begin{equation}
+S_3=\tfrac13\bigl(S_3^{\mathrm{sup}}+S_3^{\mathrm{price}}+S_3^{\mathrm{qty}}\bigr).
+\label{eq:s3}
+\end{equation}
+Supplier choice $S_3^{\mathrm{sup}}$ is the share of order lines sent to the highest-quality supplier of the day. Pricing $S_3^{\mathrm{price}}$ averages $\max\{0,\pi(p)/\pi(p^{\star})\}$ over price updates, where $\pi(p)=(p-c)\,\hat d(p)$ is expected daily profit at unit cost $c$ and $p^{\star}$ is the best price in the allowed range. Order quantity $S_3^{\mathrm{qty}}$ is the share of order lines that satisfy
+\begin{equation}
+L^{\max}_{k}\;\le\;\frac{\mathrm{IP}_{jt}+q_{jkt}}{\hat d_{jt}}\;\le\;\ell_j,
+\label{eq:qty}
+\end{equation}
+where $\mathrm{IP}_{jt}$ is on-hand and pipeline stock, $q_{jkt}$ is the ordered amount, $L^{\max}_k$ is the longest quoted lead time of supplier $k$, and $\ell_j$ is the shelf life. The ratio measures how many days the stock will last. If a product sells 10 units a day, arrives within 7 days, and expires after 30, an adequate order brings its stock to between 70 and 300 units.
 
-We use the Dominick's dataset~\citep{DominicksDataset}, which contains
-store-level records of product categories, sales, prices, and
-cost-related information. These records inform the product catalog
-and empirical priors for demand, store traffic, pricing, and
-procurement costs. We select 96 products across 20 categories
-with sufficient records to estimate product-level demand and
-category-level substitution patterns.
-
-Customer feedback is grounded in Amazon Reviews
-2023~\citep{hou2024bridging}, which provides category-specific review
-pools organized by ratings, sentiment, and product aspects.
-Realized sales generate reviews whose ratings depend on supplier
-quality, with comments sampled from the corresponding generated reviews pool.
-External events are constructed from financial news
-articles~\citep{ashraq2025financialNewsArticles}, covering neutral,
-category-level, and product-level events.
-Agents observe news and historical feedback, while latent event
-parameters govern their effects on demand and supply.
-
-Together, these sources provide data-grounded operational signals
-within a controlled, partially observable simulation environment.
-
-
-\subsection{Modules}
-\label{sec:module_logic}
-
-RetailBench comprises seven interconnected modules: Inventory,
-Suppliers \& Orders, Shelf, Customer Demand, Reviews \& Returns,
-News Events, and Finance \& Records
-(Appendix~\ref{app:simulator_modules}).
-Together, these modules govern inventory availability, supplier
-conditions, demand realization, customer feedback, external events,
-and financial outcomes.
-
-Module interactions introduce dependencies across operational decisions
-and time. Replenishment affects future inventory through delivery
-delays, while pricing and shelf allocation influence realized sales.
-Inventory aging, returns, and operating costs further affect
-subsequent inventory availability and financial conditions.
-Consequently, operational decisions have delayed effects that
-shape future states and constrain subsequent actions.
-
-Detailed module definitions and day-level update equations are
-provided in Appendix~\ref{app:simulator_modules}
-and Appendix~\ref{app:simulator_update_equations}.
-
-
-\subsection{Scope}
-
-RetailBench focuses on integrated, single-store retail operations
-rather than isolated operational subproblems
-(Section~\ref{sec:related_work}; Table~\ref{tab:benchmark_axes}).
-By integrating data-grounded business conditions, interdependent decisions, and delayed consequences, RetailBench provides a controlled yet realistic retail environment for evaluating long-horizon agent decision-making under partial observability.
+\paragraph{Stage 4: anomaly response.}
+Some orders fail despite careful planning, which makes recovery part of the operator's task. We evaluate this stage on stockouts, for which Equation~\ref{eq:qty} defines an adequate response. A stockout calls for action when $\mathrm{IP}_{jt}$ at the end of the day falls below $\hat d_{jt}$ times the median $L^{\max}$ of the product's suppliers. Let $\mathcal{E}$ be the set of such events, and let $g_e=1$ if an adequate order follows event $e$ within 7 days. Then
+\begin{equation}
+S_4=\frac{1}{|\mathcal{E}|}\sum_{e\in\mathcal{E}}g_e,
+\label{eq:s4}
+\end{equation}
+is the share of these stockouts that receive an adequate order. An agent that notices a stockout and reorders two days of stock therefore receives no credit. Together, $S_1$ to $S_4$ form the final output of the diagnosis, reported next to the business outcomes.

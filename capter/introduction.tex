@@ -1,39 +1,95 @@
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/net_worth_over_time.pdf}
-\caption{Daily net worth trajectories of the two reference
-policies and the longest-surviving rollout for each LLM.
-Each trajectory terminates when its rollout ends.
-Most LLM agents fail to sustain operations over the full
-horizon, and even the best-performing agent substantially
-underperforms both reference policies in final net worth.
-OR-Composite is an operations-research baseline using
-only agent-visible information, whereas the Privileged Heuristic
-is a hand-specified rule with access to hidden simulator state.}
+\caption{\textbf{Outcomes and stage scores.} (a) Net worth on day 180. Bars are means over seeds 41, 42, and 43. OR-Composite sees only agent-visible information, and the Privileged Heuristic also reads hidden simulator state. (b) Mean stage scores over all LLM rollouts.}
 \label{fig:net_worth}
-\vspace{-2mm}
 \end{figure}
+
 \input{table/benchmark_comparison}
 
-Large language models (LLMs) with reasoning and tool-use capabilities have made rapid progress on challenging benchmarks for code editing~\citep{swe-bench, tbench_2025}, mathematical and expert-level problem solving~\citep{omni-olpc, hle}, information retrieval~\citep{mialon2023gaiabenchmarkgeneralai, browsecomp}, and web interaction~\citep{webarenarea, mind2web}. However, these benchmark successes often do not translate into equally reliable performance in real-world settings, where agents must sustain coherent decision-making, adapt to evolving conditions, and recover from accumulated errors over extended horizons.
+Large language model (LLM) agents have attracted growing interest for their
+potential to autonomously manage long-horizon business
+operations~\citep{he2026ycbench,chen2026ceobenchagentsplaylong,shi2026merchantbenchbenchmarkingllmagents}.
+Recent benchmarks have explored this capability across diverse business
+domains, including vending machines, software startups, coffee supply chains,
+online retail, and corporate
+finance~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,sugiura2026coffeebenchbenchmarkinglonghorizonllm,fan2026ecommercebenchevaluatingllm,han2026llmagentscfosbenchmarking}.
+In these settings, individual decisions reshape future operating conditions
+and constrain subsequent choices, allowing early mistakes to compound over time.
+Evaluating such agents therefore requires both realistic operating environments
+and a detailed understanding of their decision-making processes.
 
-Recent studies reveal substantial limitations in agent reliability in realistic environments, where even leading agents struggle to sustain effective decision-making amid complex operational constraints, evolving conditions, and delayed consequences \citep{kwa2025measuringaiabilitycomplete, metr2025measuring, nof1, andonlabs2025vendingbench2, backlund2025vendingbenchbenchmarklongtermcoherence}. To better capture the complexity of real-world tasks, benchmarks such as OdysseyBench, OSWorld 2.0, EnterpriseOps-Gym, and YC-Bench increasingly evaluate agents in realistic environments involving interconnected decisions, dynamic feedback, and sustained interactions \citep{odysseybenchevaluatingllmagents, yuan2026osworld2,malay2026enterpriseopsgym,he2026ycbench}. However, integrated, data-grounded retail operations remain
-underrepresented in existing long-horizon agent evaluations.
+Existing benchmarks leave two key gaps in evaluating such agents.
+On the environment side,
+Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence} and
+CoffeeBench~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm} rely on synthetic
+demand models in which a product's sales depend on its own price but remain unaffected
+by the prices of competing products.
+These models oversimplify the interplay among supply, pricing, and demand in real-world
+retail settings.
+On the evaluation side, YC-Bench~\citep{he2026ycbench},
+CEO-Bench~\citep{chen2026ceobenchagentsplaylong}, and
+MerchantBench~\citep{shi2026merchantbenchbenchmarkingllmagents} primarily assess agents
+through aggregate outcomes such as final net worth or survival, providing limited insight
+into where operational failures arise.
+Recent benchmarks, including AIM-Bench~\citep{aimbenchevaluatingdecisionmakingbiases},
+InventoryBench~\citep{baek2026aiagentsinventorycontrol}, and
+StockTake~\citep{deb2026stocktakemeasuringgapperception}, partially address this
+limitation by evaluating individual replenishment decisions against optimal or
+operations research (OR) policies.
+However, their demand models overlook the effects of pricing and customer feedback
+on demand in real-world retail settings.
 
-To address the limited coverage of integrated, data-grounded
-retail operations in existing agent benchmarks, we introduce \textbf{RetailBench}, a controlled, data-grounded benchmark for long-horizon retail operations that captures the complexities of real-world business decision-making. Agents autonomously manage pricing, replenishment, supplier selection, information acquisition, and memory under delivery delays, inventory aging, stockouts, customer feedback, returns, and financial constraints.We evaluate seven LLMs in this realistic retail environment. Figure~\ref{fig:net_worth} reveals substantial gaps in long-horizon operational performance, with only two LLM completing the 180-day horizon. The strongest LLM achieves a final net worth of 24,351 and total sales of 136,405 units, substantially below OR-Composite (80,801 and 202,557), an operations-research reference restricted to agent-visible information (Appendix~\ref{appendix:or_composite}), and the Privileged Heuristic (124,491 and 263,310), a hand-specified rule with access to hidden simulator state (Appendix~\ref{appendix:handcrafted_policy}).
 
-To further investigate these performance gaps, we conduct a four-stage analysis of agent trajectories. Our analysis reveals a pronounced disconnect between information acquisition and downstream decision quality: agents demonstrate strong performance in product monitoring and evidence collection, yet struggle to translate acquired evidence into effective decisions and respond promptly to salient operational anomalies amid noisy, high-volume environmental feedback.
+To address these limitations, we introduce \textbf{RetailBench}, the first supermarket
+management benchmark grounded in real-world sales and review data
+(\cref{fig:retailbench_framework}).
+Drawing on sales records of 96 products across 19 categories, RetailBench simulates
+a partially observable supermarket for up to 180 days.
+The environment captures the dynamic interplay among sourcing, replenishment, pricing,
+and customer feedback, all of which jointly shape future sales.
+To pinpoint the sources of operational failures, RetailBench evaluates the
+decision-making process across four dimensions: product monitoring,
+evidence collection, decision quality, and anomaly response.
+We complement this evaluation framework with two hand-crafted baselines:
+OR-Composite measures the performance gap between LLM agents and traditional
+operations research methods under identical information constraints, while
+Privileged Heuristic provides an estimate of the potential performance
+ceiling with access to hidden state.
 
-Our main contributions are as follows:
+We evaluate seven LLMs across 57 rollouts (\cref{fig:net_worth}).
+Only six rollouts reach day~180, and none ends above its initial net worth.
+Even the strongest agent, GPT-5.5, achieves only 25.4\% of the final net worth
+attained by OR-Composite.
+Process-level analysis reveals that the performance gap emerges primarily
+after evidence collection.
+Despite near-perfect scores in product monitoring (99.9\%) and evidence
+collection (98.6\%), GPT-5.5 substantially trails OR-Composite in decision
+quality (60.9\% vs.\ 74.4\%) and, most notably, in anomaly response
+(31.8\% vs.\ 56.9\%).
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{A realistic, data-grounded benchmark for long-horizon retail operations.}
-    We introduce \textbf{RetailBench}, a controlled, data-grounded environment that captures the complexity of real-world retail operations, where pricing, inventory management, supplier selection, customer feedback, and financial constraints jointly shape long-term outcomes (Section~\ref{sec:env}).
+Further analysis reveals two recurring failure patterns across models.
+Agents struggle to \textbf{balance immediate costs against long-term quality
+consequences} in supplier selection.
+Despite explicit guidance on the downstream effects of supplier quality,
+agents select the cheapest supplier for 55.7\% of order lines and experience
+a return rate of 9.8\%, compared with 4.3\% for OR-Composite.
+Agents also struggle to \textbf{calibrate replenishment quantities to demand},
+consistently underestimating inventory requirements.
+Only 41.3\% of their order lines are adequately sized, compared with 92.7\%
+for OR-Composite, resulting in frequent stockouts and lost sales.
 
-    \item \textbf{Systematic evaluation of agents in realistic, long-horizon settings.}
-    We evaluate 19 model--scaffold configurations over a 180-day horizon, revealing substantial limitations in sustained operational performance and large gaps relative to an operations-research reference and the Privileged Heuristic (Section~\ref{sec:benchmark_results}).
+Our contributions are summarized as follows:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item We introduce \textbf{RetailBench}, a long-horizon supermarket management
+    benchmark grounded in real-world sales and review data
+    (\cref{sec:simulator,sec:interaction}).
 
-    \item \textbf{Fine-grained diagnosis of long-horizon agent failures.}
-    We analyze agent trajectories across four stages: product monitoring, evidence collection, decision-making, and anomaly response. Our findings reveal two recurring failure patterns in realistic operational settings: \textbf{shallow evidence-to-decision integration} and \textbf{limited responsiveness to salient operational anomalies} (Sections~\ref{sec:four_stage_setup} and~\ref{sec:failure_pattern_analysis}).
+    \item We propose a four-dimensional process-level evaluation framework
+    and two reference policies to diagnose operational failures
+    (\cref{sec:interaction,sec:four_stage_setup}).
+
+    \item We identify a key bottleneck in translating evidence into effective
+    business decisions, particularly in supplier selection and replenishment
+    (\cref{sec:performance,sec:stage_results,sec:component_results}).
 \end{itemize}
