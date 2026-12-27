@@ -1,16 +1,21 @@
-Large language model (LLM) agents are increasingly studied for long-horizon autonomous
-business operations.
-However, existing benchmarks often rely on outcome-only metrics without real sales
-grounding, obscuring where decisions fail.
-We introduce RetailBench, the first supermarket management benchmark grounded in
-real-world sales data.
-RetailBench simulates daily store operations with dynamic interactions among pricing,
-replenishment, supplier selection, and customer feedback.
-To pinpoint the sources of operational failures, 
-RetailBench evaluates the decision-making process across four dimensions: 
-product monitoring, evidence collection, decision quality, and anomaly response.
-Our evaluation of seven LLMs across three agent scaffolds reveals that none consistently sustain business growth throughout the simulation. 
-Process-level analysis further shows that even the strongest agent achieves near-perfect scores in product monitoring and evidence collection 
-but exhibits substantial weaknesses in decision quality and, most notably, in anomaly response. 
-
-
+Large language model (LLM) agents are increasingly studied for
+autonomous business management.
+In retail, agents must anticipate how seasonality, cross-product
+substitution, pricing, supplier selection, and customer reviews
+shape demand.
+Existing benchmarks often simplify these interactions and rely
+on aggregate outcomes that obscure where agents fail.
+We therefore introduce RetailBench, a long-horizon supermarket
+management benchmark grounded in real-world transactions.
+Beyond seasonality and cross-product substitution, it models how
+prices directly affect current demand and how supplier quality
+shapes future demand through customer ratings.
+To diagnose failures, RetailBench pairs two rule-based reference
+policies with metrics for product monitoring, evidence collection,
+decision quality, and anomaly response.
+Across seven LLMs and three scaffolds, the strongest agent,
+GPT-5.5, attains only 22.7\% of an operations research policy's
+mean final net worth under identical information constraints.
+Despite near-perfect monitoring and evidence collection, 
+agents struggle to translate gathered evidence into effective actions, 
+with short-horizon decision and poor quantitative calibration emerging as recurring weaknesses.
