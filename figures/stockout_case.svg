@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="648" viewBox="0 0 800 648">
+<rect width="800" height="648" fill="white"/>
+<rect x="215" y="19" width="156" height="70" rx="4" fill="#F1F5FB" stroke="#192F50" stroke-width="4"/>
+<rect x="229" y="32" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="264" y="32" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="299" y="32" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="334" y="32" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="211" y="82" width="164" height="10" rx="2" fill="#B5CAF0" stroke="#192F50" stroke-width="4"/>
+<rect x="222" y="93" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<rect x="348" y="93" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<circle cx="371" cy="79" r="21" fill="#FFD887" stroke="#192F50" stroke-width="4"/>
+<text x="371" y="90" fill="#192F50" font-family="Arial" font-size="32" font-weight="700" text-anchor="middle">!</text>
+<text x="423" y="72" fill="#192F50" font-family="Arial" font-size="39" font-weight="700" text-anchor="start">Stockout</text>
+<path d="M400 113V134" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 134H200v21m-8 -8l8 8 8 -8" stroke="#AC393C" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200" cy="231" r="64" fill="#FCE8E5" stroke="none" stroke-width="4"/>
+<rect x="157" y="184" width="86" height="97" rx="9" fill="white" stroke="#192F50" stroke-width="4"/>
+<rect x="181" y="177" width="38" height="16" rx="5" fill="#B5CAF0" stroke="#192F50" stroke-width="4"/>
+<path d="M173 211h54" stroke="#C2D1E2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M173 232h54" stroke="#C2D1E2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M173 253h54" stroke="#C2D1E2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161 272l77 -79" stroke="#AC393C" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="242" cy="271" r="22" fill="#AC393C" stroke="white" stroke-width="4"/>
+<path d="M234 263l16 16m0 -16l-16 16" stroke="white" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="332" fill="#AC393C" font-family="Arial" font-size="34" font-weight="700" text-anchor="middle">No order</text>
+<path d="M200 354v30m-8 -8l8 8 8 -8" stroke="#AC393C" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="122" y="402" width="156" height="70" rx="4" fill="#F1F5FB" stroke="#192F50" stroke-width="4"/>
+<rect x="136" y="415" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="171" y="415" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="206" y="415" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="241" y="415" width="25" height="46" rx="5" stroke="#98ACC7" stroke-width="3" stroke-dasharray="5 4" fill="white"/>
+<rect x="118" y="465" width="164" height="10" rx="2" fill="#B5CAF0" stroke="#192F50" stroke-width="4"/>
+<rect x="129" y="476" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<rect x="255" y="476" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<text x="200" y="556" fill="#AC393C" font-family="Arial" font-size="58" font-weight="700" text-anchor="middle">49.1%</text>
+<path d="M400 134H600v21m-8 -8l8 8 8 -8" stroke="#157350" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="231" r="64" fill="#DEF3E7" stroke="none" stroke-width="4"/>
+<rect x="557" y="184" width="86" height="97" rx="9" fill="white" stroke="#192F50" stroke-width="4"/>
+<rect x="581" y="177" width="38" height="16" rx="5" fill="#B5CAF0" stroke="#192F50" stroke-width="4"/>
+<path d="M570 211l5 5 8 -10" stroke="#157350" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 211h34" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M570 232l5 5 8 -10" stroke="#157350" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 232h34" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M570 253l5 5 8 -10" stroke="#157350" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 253h34" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="642" cy="271" r="22" fill="#157350" stroke="white" stroke-width="4"/>
+<path d="M632 271l7 8 14 -17" stroke="white" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="332" fill="#157350" font-family="Arial" font-size="34" font-weight="700" text-anchor="middle">Adequate order</text>
+<path d="M600 354v30m-8 -8l8 8 8 -8" stroke="#157350" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="522" y="402" width="156" height="70" rx="4" fill="#F1F5FB" stroke="#192F50" stroke-width="4"/>
+<path d="M542 413v8l-6 9v29q0 3 3 3h19q3 0 3 -3v-29l-6 -9v-8Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="537.5" y="434" width="22" height="19" rx="1" fill="#FFCB87" stroke="none" stroke-width="4"/>
+<rect x="540" y="410" width="17" height="6" rx="2" fill="#192F50" stroke="none" stroke-width="4"/>
+<path d="M577 413v8l-6 9v29q0 3 3 3h19q3 0 3 -3v-29l-6 -9v-8Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="572.5" y="434" width="22" height="19" rx="1" fill="#86AFEB" stroke="none" stroke-width="4"/>
+<rect x="575" y="410" width="17" height="6" rx="2" fill="#192F50" stroke="none" stroke-width="4"/>
+<path d="M612 413v8l-6 9v29q0 3 3 3h19q3 0 3 -3v-29l-6 -9v-8Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="607.5" y="434" width="22" height="19" rx="1" fill="#FFCB87" stroke="none" stroke-width="4"/>
+<rect x="610" y="410" width="17" height="6" rx="2" fill="#192F50" stroke="none" stroke-width="4"/>
+<path d="M647 413v8l-6 9v29q0 3 3 3h19q3 0 3 -3v-29l-6 -9v-8Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="642.5" y="434" width="22" height="19" rx="1" fill="#86AFEB" stroke="none" stroke-width="4"/>
+<rect x="645" y="410" width="17" height="6" rx="2" fill="#192F50" stroke="none" stroke-width="4"/>
+<rect x="518" y="465" width="164" height="10" rx="2" fill="#B5CAF0" stroke="#192F50" stroke-width="4"/>
+<rect x="529" y="476" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<rect x="655" y="476" width="15" height="8" rx="4" fill="#192F50" stroke="none" stroke-width="4"/>
+<text x="600" y="556" fill="#157350" font-family="Arial" font-size="58" font-weight="700" text-anchor="middle">87.8%</text>
+<path d="M400 174V552" stroke="#D7E1EE" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="89" y="581" width="622" height="60" rx="30" fill="#EEF3FA" stroke="none" stroke-width="4"/>
+<rect x="129" y="597" width="34" height="31" rx="4" fill="white" stroke="#192F50" stroke-width="4"/>
+<path d="M129 606h34M137 592v8M155 592v8" stroke="#192F50" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="146" y="624" fill="#192F50" font-family="Arial" font-size="17" font-weight="700" text-anchor="middle">7</text>
+<text x="427" y="621" fill="#192F50" font-family="Arial" font-size="31" font-weight="700" text-anchor="middle">Sales resumed within 7 days</text>
+</svg>

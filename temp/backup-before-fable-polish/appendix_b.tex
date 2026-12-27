@@ -1,0 +1,16 @@
+\section{Reference Policies}
+\label{appendix:reference_policies}
+
+\paragraph{OR-Composite.}
+Before day 1, the policy keeps the two products per category with the highest visible contribution over the preceding 60 days. Every seven days it rates each supplier by $\bar r$, the one-sided 95\% Jeffreys upper bound on its return rate, computed from units sold and returned over 60 days, which treats untested suppliers as risky. Demand mean $\mu$ and deviation $\sigma$ come from the latest 30 sales observations without a stockout. Replenishment orders up to $S$ whenever the inventory position falls to $\min(s,S)$, with
+\begin{equation}
+\begin{aligned}
+s&=\lceil \mu H+z\sigma\sqrt{H}\,\rceil,\quad H=L+1+b,\\
+S&=\min\bigl(\lceil s+\mu T\rceil,\ \lceil\mu\ell\rceil\bigr),
+\end{aligned}
+\label{eq:or_policy}
+\end{equation}
+where $L$ is the midpoint of the quoted lead time, $\ell$ the shelf life, $z=1.28$, $b=2$ buffer days, and $T=6$ cycle days. A product that sells 10 units a day with $\sigma=3$ and $L=4$ is reordered at 81 units and filled up to 141 units. Prices follow the markup $p=\frac{c}{1-\bar r}\cdot\frac{\varepsilon}{\varepsilon-1}$, where $\varepsilon$ is the elasticity estimated from the store's own sales, and stay within the historical range of the product. When cash is short, orders are funded by unit margin times relative shortage.
+
+\paragraph{Privileged Heuristic.}
+This policy reads supplier quality and news effects from the simulator state. It keeps the two most profitable products per category, orders from the highest-quality supplier, and sets the price with the highest mean historical profit over the last 30 days. Its demand estimate is scaled by active news effects within a factor of 0.5 to 2. When on-hand stock falls to six days of this demand, it orders another six days of demand minus pending orders.

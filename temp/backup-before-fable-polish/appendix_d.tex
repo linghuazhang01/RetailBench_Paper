@@ -1,0 +1,52 @@
+\section{Information Ablation}
+\label{appendix:ablation}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Hidden channels & Net worth & Change & Return \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Privileged Heuristic}} \\
+None & 136{,}972 $\pm$ 11{,}321 & -- & 2.0 \\
+News & 131{,}886 $\pm$ 10{,}955 & $-3.4$ & 2.0 \\
+Quality & 82{,}552 $\pm$ 4{,}547 & $-39.6$ & 5.1 \\
+Quality, reviews & 3{,}974 $\pm$ 4{,}197 & $-97.1$ & 14.2 \\
+News, quality, reviews & 2{,}337 $\pm$ 2{,}255 & $-98.3$ & 14.4 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{OR-Composite}} \\
+None & 91{,}947 $\pm$ 8{,}662 & -- & 4.3 \\
+Quality & 88{,}377 $\pm$ 9{,}003 & $-3.9$ & 4.1 \\
+Quality, reviews & 6{,}051 $\pm$ 7{,}527 & $-94.0$ & 13.6 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Effect of hiding information channels from the reference policies.} Values are mean $\pm$ standard deviation over seeds 42 to 46. Change is the mean paired difference in net worth (\%), and Return is the return ratio (\%). Quality denotes hidden quality for the Privileged Heuristic and supplier return records for OR-Composite.}
+\label{tab:channel_ablation}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Hidden tools & Days & Net worth & $S_3$ & $S_4$ & Return \\
+\midrule
+None & 139.3 & 2{,}258 & 48.0 & 28.1 & 9.4 \\
+News & 133.0 & 220 & 46.7 & 21.2 & 9.5 \\
+Reviews & 137.0 & 1{,}544 & 46.4 & 21.6 & 10.0 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Effect of hiding tools from an agent.} DeepSeek-V4-Pro at seed 42, averaged over the three scaffolds. $S_3$, $S_4$, and the return ratio are in \%.}
+\label{tab:tool_ablation}
+\end{table}
+
+We measure the value of news, supplier quality, and reviews by hiding them, first from the reference policies and then from an agent. The environment itself stays unchanged.
+
+\paragraph{Reference policies.}
+A policy without its quality signal ranks suppliers by product ratings, and one that also loses reviews buys the cheapest quote. Table~\ref{tab:channel_ablation} uses seeds 42 to 46, so the complete policies differ from their values in Table~\ref{tab:aggregate_main_results}. Quality information decides whether the store earns money. Losing both quality signals removes 97.1\% of the net worth of the Privileged Heuristic and 94.0\% of that of OR-Composite, and the return ratio of both rises to about 14\%. Reviews can replace return records for OR-Composite, which loses only 3.9\% when the records alone are hidden. Hiding news costs the Privileged Heuristic 3.4\%.
+
+\paragraph{Agent.}
+We hide the news tools or the review tools from DeepSeek-V4-Pro, with one run per scaffold at seed 42. In Table~\ref{tab:tool_ablation}, decision quality moves by less than two points and the return ratio rises from 9.4\% to at most 10.0\%, while anomaly response falls by about seven points and mean net worth also declines. Survival changes by 6.3 days without news tools and 2.3 days without review tools, with a different sign across scaffolds. Three runs per condition cannot separate these shifts from variation between seeds, so we conclude only that the agent shows no loss comparable to that of the reference policies. The complete runs open review tools at most 0.23 times per day, which leaves little for this condition to remove.

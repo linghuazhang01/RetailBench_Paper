@@ -1,13 +1,11 @@
 \section{Evaluation Details}
 \label{appendix:evaluation}
 
-\input{table/rollout_results}
-
 \paragraph{Evidence windows.}
-An order requires inventory queried within 1 day, sales within 7 days, supplier quotes within 1 day, and a quality signal within 30 days. Any query that returns the return rate, average rating, or reviews of the product counts as the quality signal. Evidence is matched by product, so a return record from another supplier of the same product also counts. A price update requires recent sales, the current retail price, the procurement cost, and a quality signal.
+An order requires inventory and supplier quotes queried within 1 day, sales within 7 days, and a quality signal within 30 days. The quality signal is any query returning product ratings, reviews, or return rates. A price update requires recent sales, the current retail price, the procurement cost, and a quality signal.
 
 \paragraph{Decision scoring.}
-Order lines with $\hat d_{jt}<0.5$ are excluded from the quantity score. A stockout event is a completed day on which demand for a shelved product exceeds its available units, and events whose 7-day window passes the end of the run are dropped. For the consequences in Section~\ref{sec:component_results}, the stockout window spans the longest quoted lead time after the order, the expiry window spans the following shelf life, and only complete windows count.
+The quantity score excludes order lines with $\hat d_{jt}<0.5$. Rollouts without an actionable stockout have no $S_4$ score and do not enter its averages. For the order outcomes in Section~\ref{sec:component_results}, the stockout window spans the longest quoted lead time after the order, the expiration window spans the following shelf life, and only orders with complete windows count.
 
 \paragraph{Run settings.}
-GPT-5.5 uses the default sampling settings of its API. The other models use temperature 0.6, top-$p$ 0.95, and presence penalty 1.1. Each call allows 10{,}000 output tokens, and all scaffolds share an input budget of 50{,}000 tokens. Every day starts a new conversation, so information from earlier days reaches the agent through tools, notes, and, for Reflection, its latest reflection. All runs use the simulator revision that precedes the released one. The release changes how random numbers are drawn, so the same seed produces a different trajectory there. Table~\ref{tab:rollout_results} lists every rollout.
+GPT-5.5 uses the default sampling settings of its API, and the other models use temperature 0.6, top-$p$ 0.95, and presence penalty 1.1. Each call allows 10{,}000 output tokens, and all scaffolds share an input budget of 50{,}000 tokens. Every day starts a new conversation, so information from earlier days reaches the agent through tools, notes, and, for Reflection, its latest reflection.

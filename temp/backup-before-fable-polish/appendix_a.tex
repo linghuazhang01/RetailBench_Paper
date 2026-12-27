@@ -1,0 +1,103 @@
+\section{Environment Details}
+\label{appendix:simulator}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Initial cash, daily rent & 30{,}000, 600 \\
+Inventory, shelf capacity & 15{,}000 units, 40 products \\
+Horizon & 180 days \\
+Bankruptcy & 5 negative-cash days in a row \\
+Products, categories & 96, 19 \\
+Suppliers per product & 5 \\
+Quoted lead time & 2 to 7 days \\
+Review probability per sale & 0.05 \\
+News items per day & 20, about 64\% unrelated \\
+News scale, absolute cap & 0.8, 0.5 \\
+Category aggregation $\rho$ & 3 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Environment configuration.} All agents and reference policies share these settings.}
+\label{tab:env_setting}
+\end{table}
+
+Table~\ref{tab:env_setting} lists the configuration. The store opens on 7 September 1991 with the customer counts of Dominick's store 12, multiplied by seven.
+
+\paragraph{Demand sampling.}
+In Equation~\ref{eq:attraction}, the price slope varies with the calendar week $w_t$ as $\tilde\beta_{jt}=\beta_j+\beta^s_j\sin(2\pi w_t/52)+\beta^c_j\cos(2\pi w_t/52)$, and $\epsilon_{jt}$ is Gaussian with one fifth of the standard deviation of the fitted residual. The number of category purchases follows a binomial distribution with $N_t$ trials and probability $G_{ct}/(1+G_{ct})$, a multinomial draw with weights proportional to $A_{jt}$ assigns them to products, and sales are capped by sellable stock.
+
+\paragraph{Suppliers and feedback.}
+Quotes and quality scores follow supplier-specific cycles around the base cost of the product. The realized lead time of an order is uniform over its quoted range. The refund probability interpolates 0.30, 0.15, 0.10, 0.05, and 0.02 at quality 1 to 5, and refunds are paid at the retail price. Ratings are drawn from a J-shaped base distribution, the typical pattern of online reviews~\citep{reviewsdistribution}, reweighted so that their mean equals the supplier quality. News events that match a product, its category, or the whole market add up to $\rho^{\mathrm{news}}_{jt}$, and supply-side events scale procurement quotes.
+
+\section{Synthetic Data Generation}
+\label{appendix:generation}
+
+Reviews and news are generated offline, before any rollout, by DeepSeek-V3.2. All agents and seeds draw from the same two collections, and no text is generated during a run.
+
+\paragraph{Reviews.}
+Review prompts use Amazon Reviews 2023~\citep{hou2024bridging} as reference, and every entry is labeled with a product category, a sentiment level, and an aspect. The five sentiment levels, from strong negative to strong positive, correspond to one to five stars, and the aspect is price, quality, or other. Generation yields 93{,}727 comments. When a sold unit receives a review, its rating follows from the supplier quality, and a comment is drawn from the entries with the same category, rating, and aspect.
+
+\paragraph{News.}
+News prompts use financial news articles~\citep{ashraq2025financialNewsArticles} as reference. The collection contains 11{,}981 product-level items, 8{,}029 category-level items, 792 market-level items, and 8{,}541 unrelated items. Each business item also carries labels for its target, its direction, its strength, and whether it affects demand or supply. These labels drive the simulator and are hidden from agents. New items are drawn as 90\% unrelated, 5\% product-level, 3\% market-level, and 2\% category-level. Because business items stay visible for four to six days, unrelated items make up about 64\% of the news shown on a day.
+
+\paragraph{Prompts.}
+The first template below is for reviews and the second is for news. The braces stand for catalog entries, target attributes, and reference texts, and the model is asked to imitate the references under these attributes.
+
+\begin{PromptBox}
+You are a customer who bought the product below at a supermarket. Write {n} short reviews of it.
+
+Product
+- Category: {category}
+- Description: {description}
+
+Review attributes
+- Star rating: {star} out of 5
+- Sentiment: {sentiment}
+  (1 = Strong Negative, 2 = Negative, 3 = Neutral, 4 = Positive, 5 = Strong Positive)
+- Aspect: {aspect}  (price, quality, or other)
+
+Reference reviews
+{reference_reviews}
+
+Requirements
+1. Imitate the tone, length, and wording of the reference reviews, but do not copy their sentences.
+2. Match the star rating: the sentiment must be clear from the text alone.
+3. Discuss only the given aspect. For "other", write about points such as packaging, portion size, or convenience.
+4. Mention only details that are plausible for this category.
+5. Keep each review to one or two sentences and make the {n} reviews differ from each other.
+6. Do not state the star rating, the sentiment label, or the aspect name.
+
+Return one JSON object per line:
+{"STAR": {star}, "CATEGORY": "{category}", "EMOTION": "{sentiment}", "DIMENSION": "{aspect}", "COMMENTS": "..."}
+\end{PromptBox}
+
+\begin{PromptBox}
+You are a news reporter. Write one news item that matches the attributes below.
+
+News attributes
+- Scope: {scope}  (product, category, market, or unrelated)
+- Target: {target}  (product brand and description, category name, or all categories)
+- Affected side: {factor}  (need = customer demand, supply = procurement)
+- Direction: {direction}  (increase or decrease)
+- Strength: {strength}  (0 = no effect, 1 = very strong)
+- Duration: {duration} days
+- Topic: {topic}  (unrelated items only)
+
+Reference articles
+{reference_articles}
+
+Requirements
+1. Imitate the style and structure of the reference articles, but do not copy their sentences or facts.
+2. For a product, category, or market item, describe a plausible event that moves the affected side of the target in the given direction, and make the target clear from the text.
+3. Let the wording reflect the strength and duration, but do not state either value or any attribute label.
+4. For an unrelated item, write only about the given topic and do not mention retail, prices, products, or supply.
+5. Use a neutral reporting tone, a title of about 10 words, and a body of 90 to 160 words.
+
+Return one JSON object:
+{"TITLE": "...", "CONTENT": "..."}
+\end{PromptBox}

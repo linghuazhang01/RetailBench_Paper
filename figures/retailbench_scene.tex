@@ -1,0 +1,76 @@
+% Compile from the project root with pdflatex -output-directory=figures figures/retailbench_scene.tex
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{00283F}
+\definecolor{risk}{HTML}{B80E14}
+\newcommand{\asset}[4]{\includegraphics[viewport=#1 #2 #3 #4,clip,height=\assetheight]{figures/retailbench_overview.pdf}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0pt,text=navy,font=\fontsize{8.4}{9.5}\selectfont,flow/.style={draw=navy,line width=.85bp,-{Stealth[length=4.2bp,width=3.6bp]}},icon/.style={black,line width=1.03bp,line join=round,line cap=round}]
+\definecolor{ice}{HTML}{D5EFF5}
+\definecolor{gold}{HTML}{FFDB60}
+\definecolor{leaf}{HTML}{799C85}
+\path[use as bounding box] (0,0) rectangle (222,180);
+\begin{scope}[icon,line width=1.22bp]
+% Shop canopy
+\foreach \i in {0,...,8}{
+\pgfmathtruncatemacro{\parity}{mod(\i,2)}
+\ifnum\parity=0\def\stripe{ice}\else\def\stripe{white}\fi
+\draw[fill=\stripe] ({21+20*\i},2)--({41+20*\i},2)--({34+22*\i},14) .. controls + (0,10) and +(0,10) .. ({12+22*\i},14)--cycle;}
+\draw (12,14)--(210,14);
+% Stockout shelf
+\draw[fill=ice!35] (8,33) rectangle (61,92);
+\foreach \x in {15,30}{\draw[fill=white] (\x,52)--++(0,-10)--++(3,-3)--++(0,-3)--++(5,0)--++(0,3)--++(3,3)--++(0,10)--cycle;
+\draw[fill=ice] (\x,43) rectangle ++(11,5);}
+\foreach \y in {52,71,89}{\draw[fill=white] (8,\y) rectangle ++(53,3);}
+\foreach \x in {6,60}{\draw[fill=ice] (\x,31) rectangle ++(4,64);}
+\draw[risk,fill=white,line width=1.6bp] (35,60)--(24,79)--(46,79)--cycle;
+\draw[risk,line width=1.6bp] (35,67)--(35,72);
+\fill[risk] (35,75) circle(1);
+% Cash register
+\def\assetheight{37bp}
+\node at (101,44) {\asset{225}{33}{260}{70}};
+\draw[fill=ice] (124,44)--(145,44)--(142,56)--(121,56)--cycle;
+\draw (133,56)--(133,63) (127,62)--(139,62);
+\draw[fill=ice!45] (74,67) rectangle (148,95);
+\draw[fill=ice,rounded corners=1bp] (71,63) rectangle (151,68);
+\foreach \x/\n in {95/3,127/1}{
+\foreach \i in {0,...,\n}{
+\draw[fill=gold] (\x-7,{89-3.3*\i}) .. controls +(0,3) and +(0,3) .. (\x+7,{89-3.3*\i})--++(0,-3.3)--++(-14,0)--cycle;
+\draw[fill=gold] (\x,{85.7-3.3*\i}) ellipse (7 and 2);}}
+\draw[risk,line width=1.8bp,-{Stealth[length=5bp]}] (107,74)--(117,84);
+% Produce crates
+\foreach \y in {79,51}{
+\foreach \x in {169,187,205}{
+\draw[fill=gold!50] (\x,\y) circle(8);
+\draw (\x,\y-7) -- ++(2,-4);}
+\draw[fill=white] (158,\y) rectangle ++(58,16);
+\draw[fill=ice] (158,\y+5) rectangle ++(58,6);}
+\draw (187,44) .. controls (189,26) and (203,26) .. (206,36);
+\draw[fill=leaf!45] (206,35) .. controls (214,33) and (217,40) .. (216,47) .. controls (212,43) and (204,44) .. cycle;
+\draw[risk,line width=1.5bp] (181,61)--(193,49) (181,49)--(193,61);
+\draw (3,95)--(219,95);
+\end{scope}
+\foreach \x/\lab in {35/Stockouts,111/Losses,187/Spoilage}
+\node at (\x,105) {\textbf{\lab}};
+\draw[navy,densely dotted,line width=.65bp] (1,115)--(221,115);
+\def\assetheight{29bp}
+\node at (35,138) {\asset{326}{14}{347.5}{35.5}};
+\draw[flow] (57,138)--(89,138);
+\draw[flow,risk] (133,138)--(165,138);
+\begin{scope}[icon,shift={(97,125)},line width=1.3bp]
+\draw (0,5)--(5,0)--(21,0)--(26,5)--(26,23)--(0,23)--cycle (0,5)--(26,5) (10,0)--(9,5)--(9,11)--(17,11)--(17,5)--(16,0);
+\draw[risk,fill=white] (23,20) circle(7.4);
+\draw[risk,line width=1.6bp] (20,17)--(26,23) (20,23)--(26,17);
+\end{scope}
+\begin{scope}[icon,shift={(174,125)},line width=1.3bp]
+\draw (0,25)--(26,25);
+\foreach \x/\y in {2/7,11/13,20/18}{\draw (\x,22) rectangle +(4,-22+\y);}
+\draw[risk,line width=1.45bp] (2,0)--(11,7)--(16,4)--(25,12) (19,12)--(25,12)--(25,6);
+\end{scope}
+\node[align=center] at (35,167) {\textbf{Strong evidence}\\\textbf{collection}};
+\node[align=center,risk] at (111,167) {\textbf{Poor purchasing}\\\textbf{decisions}};
+\node[align=center,risk] at (187,167) {\textbf{Weak business}\\\textbf{outcomes}};
+\end{tikzpicture}
+\end{document}

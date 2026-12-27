@@ -1,0 +1,19 @@
+We presented RetailBench, a data-grounded supermarket management
+benchmark that links long-horizon store outcomes to the operational
+decisions behind them.
+By pairing a partially observable retail simulator with
+matched-information and privileged reference policies, RetailBench
+evaluates agent trajectories across product monitoring, evidence
+collection, decision quality, and anomaly response.
+Across 57 rollouts of seven LLMs, only six runs complete the 180-day
+horizon, and the strongest agent attains less than a quarter of the net
+worth achieved by an operations research policy under identical
+observations.
+Process-level diagnosis reveals that most agents retrieve relevant
+records effectively, yet favor low-cost suppliers, systematically
+under-order stock, and leave most actionable stockouts without an
+adequate reorder.
+Addressing this execution bottleneck calls for training agents on
+order-level simulator feedback and equipping them with explicit
+inventory calculations that map retrieved records to calibrated order
+quantities.

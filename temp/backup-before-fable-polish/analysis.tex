@@ -1,0 +1,142 @@
+Given that operational performance breaks down after evidence
+collection, we examine which specific decisions fail in
+Section~\ref{sec:component_results}, how agents react after actionable
+stockouts in Section~\ref{sec:recovery}, and whether process scores
+track store survival in Section~\ref{sec:association}.
+
+\subsection{Decision Components}
+\label{sec:component_results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/decision_components.pdf}
+\caption{\textbf{Components of decision quality.} Markers report mean
+scores per model or reference policy on supplier choice, pricing, and
+order quantity across seeds 41, 42, and 43. The dotted line indicates
+the 20\% score expected under uniform random supplier selection.}
+\label{fig:decision_components}
+\end{figure}
+
+Figure~\ref{fig:decision_components} decomposes Stage~3 decision quality
+into supplier choice, pricing, and order quantity.
+While every LLM performs strongest on pricing, supplier selection hovers
+near the 20\% random baseline for most models, and order-quantity
+accuracy varies most widely across backbones.
+
+\paragraph{Supplier choice.}
+In an average rollout, agents select the highest-quality supplier on
+only 20.9\% of order lines, near the 20\% random baseline.
+Pooled order lines reveal a strong preference for low upfront cost
+instead, as agents choose the cheapest quote on 55.7\% of lines compared
+with 11.8\% for OR-Composite.
+This low-cost sourcing incurs heavy downstream refunds and raises the
+mean agent return ratio to 10.0\%, compared with 4.3\% for OR-Composite.
+Agents thus optimize for visible unit quotes while overlooking delayed
+quality costs.
+Confirming the severity of this penalty, removing both quality signals
+from OR-Composite so that it likewise buys the cheapest quote reduces
+its final net worth by 94.0\% (Table~\ref{tab:channel_ablation} in
+Appendix~\ref{appendix:ablation}).
+
+\paragraph{Order quantity.}
+Across rollouts, agents size 41.3\% of their order lines adequately,
+compared with 92.7\% for OR-Composite.
+Replenishment errors across pooled order lines are strongly asymmetric,
+as 40.5\% of lines cover less than the supplier's longest quoted lead
+time whereas only 5.8\% exceed product shelf life.
+Both error types incur their expected operational penalties.
+Stockouts follow 44.5\% of under-ordered lines compared with 34.2\% of
+adequate orders, while product expiration follows 17.0\% of over-ordered
+lines compared with 2.5\% of adequate ones.
+Under-ordering therefore dominates replenishment mistakes and leaves
+shelves empty before incoming deliveries arrive.
+This diagnosis remains stable under alternative adequacy thresholds.
+Scaling the lower bound in Equation~\ref{eq:qty} by 0.8 or 1.2 shifts
+the pooled adequate share from 53.7\% to 62.4\% or 46.2\%, while
+preserving rollout rankings with a rank correlation of at least 0.97.
+
+\subsection{Anomaly Response}
+\label{sec:recovery}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{LLM agents} & \multicolumn{2}{c}{References} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Response & Share & Recovered & Share & Recovered \\
+\midrule
+Adequate order & 23.8 & 87.8 & 75.6 & 76.5 \\
+Inadequate order & 34.3 & 62.2 & 12.7 & 73.8 \\
+No order & 41.9 & 49.1 & 11.7 & 71.8 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Responses to actionable stockouts (\%).} Across 1{,}514
+agent events and 332 reference events, Share reports the percentage
+receiving each ordering response within 7 days, and Recovered reports
+the percentage followed by at least one day of in-stock sales within
+that window.}
+\label{tab:stockout_recovery}
+\end{table}
+
+Frequent under-ordering makes post-stockout recovery essential to
+sustained operation.
+To examine how agents react once a shelved product runs out,
+Table~\ref{tab:stockout_recovery} groups actionable stockouts by the
+ordering response over the following 7 days and tracks whether in-stock
+sales resume.
+LLM agents leave 41.9\% of actionable stockouts without any order and
+follow another 34.3\% with an inadequate quantity, whereas the reference
+policies place an adequate order in 75.6\% of cases.
+Ordering adequacy strongly shapes recovery for LLM agents, whose
+products resume in-stock sales after 87.8\% of adequate orders compared
+with 62.2\% of inadequate orders and 49.1\% of unaddressed events.
+For the reference policies, by contrast, recovery exceeds 70\% across
+all three response categories.
+Although adequately replenished items usually return to sale, LLM agents
+leave more than three quarters of actionable stockouts either ignored or
+under-replenished.
+
+\subsection{Survival Association}
+\label{sec:association}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Score & All rollouts [95\% CI] & Within & Seeds \\
+\midrule
+Monitoring $S_1$ & $+0.56$ [$+0.35$, $+0.70$] & $+0.18$ & $0.89$ \\
+Evidence $S_2$ & $+0.57$ [$+0.34$, $+0.74$] & $+0.16$ & $0.90$ \\
+Decision $S_3$ & \textbf{+0.68} [$+0.47$, $+0.82$] & \textbf{+0.73} & $0.92$ \\
+\quad Supplier & $+0.08$ [$-0.18$, $+0.34$] & $-0.26$ & $0.81$ \\
+\quad Pricing & $+0.29$ [$+0.03$, $+0.55$] & $+0.51$ & $0.91$ \\
+\quad Quantity & $+0.66$ [$+0.45$, $+0.81$] & $+0.67$ & $0.94$ \\
+Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Stage scores and store survival.} All rollouts reports
+Spearman rank correlation with survival days across 57 rollouts (55 for
+$S_4$) and 95\% bootstrap confidence intervals. Within subtracts each
+model mean across the six multi-scaffold models, and Seeds reports mean
+pairwise rank correlation of the 19 configurations across seeds (18 for
+$S_4$).}
+\label{tab:survival_association}
+\end{table}
+
+Finally, we test whether process-level scores track survival duration
+both across all rollouts and within individual models.
+In Table~\ref{tab:survival_association}, all four stage scores correlate
+positively with survival days across the full pool of rollouts, yet only
+the action stages retain this association once model differences are
+removed.
+Decision quality correlates with survival at $+0.68$ overall and $+0.73$
+within models, whereas evidence collection drops from $+0.57$ to
+$+0.16$.
+Among the three decision components, order quantity carries most of this
+signal ($+0.66$ overall and $+0.67$ within models).
+Configuration rankings also remain highly consistent across environment
+seeds, reaching a mean rank correlation of 0.92 for decision quality.
+Within a given model, longer survival aligns with stronger operational
+decisions rather than heavier record querying.

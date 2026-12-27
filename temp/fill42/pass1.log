@@ -1,0 +1,533 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./arxiv_main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size11.clo)) (./acl.sty
+Conference Style for ACL
+(/Users/linghuazhang/Library/texmf/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/Users/linghuazhang/Library/texmf/tex/latex/lineno/lineno.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/Users/linghuazhang/Library/texmf/tex/latex/caption/caption.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/Users/linghuazhang/Library/texmf/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty)) (/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+)))) (/Users/linghuazhang/Library/texmf/tex/latex/psnfss/times.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/latexsym.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/psnfss/t1ptm.fd))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/Users/linghuazhang/Library/texmf/tex/latex/placeins/placeins.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/multirow/multirow.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/colortbl/colortbl.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/enumitem/enumitem.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/psnfss/pifont.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/psnfss/upzd.fd)
+(/Users/linghuazhang/Library/texmf/tex/latex/psnfss/upsy.fd))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/float/float.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex)))
+(/Users/linghuazhang/Library/texmf/tex/latex/microtype/microtype.sty
+(/Users/linghuazhang/Library/texmf/tex/latex/microtype/microtype-pdftex.def)
+(/Users/linghuazhang/Library/texmf/tex/latex/microtype/microtype.cfg))
+(/Users/linghuazhang/Library/texmf/tex/latex/inconsolata/inconsolata.sty
+`inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/textcomp.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/xkeyval/xkeyval.sty
+(/Users/linghuazhang/Library/texmf/tex/generic/xkeyval/xkeyval.tex
+(/Users/linghuazhang/Library/texmf/tex/generic/xkeyval/xkvutils.tex))))
+(/Users/linghuazhang/Library/texmf/tex/latex/cleveref/cleveref.sty)
+==> First Aid for cleveref.sty applied!
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./arxiv_main.aux)
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/grfext/grfext.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(./arxiv_main.out) (./arxiv_main.out)
+(/Users/linghuazhang/Library/texmf/tex/latex/microtype/mt-ptm.cfg)
+(/Users/linghuazhang/Library/texmf/tex/latex/upquote/upquote.sty)
+(/Users/linghuazhang/Library/texmf/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/ulasy.fd)
+(./capter/abstract.tex
+Underfull \hbox (badness 1803) in paragraph at lines 1--15
+[]\T1/ptm/m/n/10 (+20) Large lan-guage model (LLM) agents are
+
+Underfull \hbox (badness 3514) in paragraph at lines 1--15
+\T1/ptm/m/n/10 (+20) in-creas-ingly stud-ied for long-horizon au-
+) (./capter/introduction.tex (./table/benchmark_comparison.tex
+
+Package natbib Warning: Citation `aimbenchevaluatingdecisionmakingbiases' on pa
+ge 1 undefined on input line 9.
+
+
+Package natbib Warning: Citation `baek2026aiagentsinventorycontrol' on page 1 u
+ndefined on input line 10.
+
+
+Package natbib Warning: Citation `deb2026stocktakemeasuringgapperception' on pa
+ge 1 undefined on input line 11.
+
+
+Package natbib Warning: Citation `backlund2025vendingbenchbenchmarklongtermcohe
+rence' on page 1 undefined on input line 12.
+
+
+Package natbib Warning: Citation `he2026ycbench' on page 1 undefined on input l
+ine 13.
+
+
+Package natbib Warning: Citation `han2026llmagentscfosbenchmarking' on page 1 u
+ndefined on input line 14.
+
+
+Package natbib Warning: Citation `chen2026ceobenchagentsplaylong' on page 1 und
+efined on input line 15.
+
+
+Package natbib Warning: Citation `sugiura2026coffeebenchbenchmarkinglonghorizon
+llm' on page 1 undefined on input line 16.
+
+
+Package natbib Warning: Citation `shi2026merchantbenchbenchmarkingllmagents' on
+ page 1 undefined on input line 17.
+
+)
+
+Package natbib Warning: Citation `he2026ycbench' on page 1 undefined on input l
+ine 12.
+
+
+Package natbib Warning: Citation `chen2026ceobenchagentsplaylong' on page 1 und
+efined on input line 12.
+
+
+Package natbib Warning: Citation `shi2026merchantbenchbenchmarkingllmagents' on
+ page 1 undefined on input line 12.
+
+
+Package natbib Warning: Citation `backlund2025vendingbenchbenchmarklongtermcohe
+rence' on page 1 undefined on input line 16.
+
+
+Package natbib Warning: Citation `he2026ycbench' on page 1 undefined on input l
+ine 16.
+
+
+Package natbib Warning: Citation `sugiura2026coffeebenchbenchmarkinglonghorizon
+llm' on page 1 undefined on input line 16.
+
+
+Package natbib Warning: Citation `fan2026ecommercebenchevaluatingllm' on page 1
+ undefined on input line 16.
+
+
+Package natbib Warning: Citation `han2026llmagentscfosbenchmarking' on page 1 u
+ndefined on input line 16.
+
+
+Package natbib Warning: Citation `backlund2025vendingbenchbenchmarklongtermcohe
+rence' on page 1 undefined on input line 24.
+
+
+Package natbib Warning: Citation `sugiura2026coffeebenchbenchmarkinglonghorizon
+llm' on page 1 undefined on input line 25.
+
+
+Package natbib Warning: Citation `he2026ycbench' on page 1 undefined on input l
+ine 30.
+
+
+Package natbib Warning: Citation `chen2026ceobenchagentsplaylong' on page 1 und
+efined on input line 31.
+
+
+Package natbib Warning: Citation `shi2026merchantbenchbenchmarkingllmagents' on
+ page 1 undefined on input line 32.
+
+
+Package natbib Warning: Citation `aimbenchevaluatingdecisionmakingbiases' on pa
+ge 1 undefined on input line 35.
+
+
+Package natbib Warning: Citation `baek2026aiagentsinventorycontrol' on page 1 u
+ndefined on input line 36.
+
+
+Package natbib Warning: Citation `deb2026stocktakemeasuringgapperception' on pa
+ge 1 undefined on input line 37.
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 44--59
+[]\T1/ptm/m/n/10.95 (+20) To ad-dress these lim-i-ta-tions, we in-tro-duce
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
+ocal/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc} <./figures/retailbenc
+h_figure1.pdf>] (/Users/linghuazhang/Library/texmf/tex/latex/psnfss/ts1ptm.fd)
+
+LaTeX Warning: Reference `sec:data' on page 1 undefined on input line 86.
+
+
+LaTeX Warning: Reference `sec:stage_results' on page 1 undefined on input line 
+94.
+
+) (./capter/related_work.tex
+
+Package natbib Warning: Citation `backlund2025vendingbenchbenchmarklongtermcohe
+rence' on page 2 undefined on input line 10.
+
+
+Package natbib Warning: Citation `he2026ycbench' on page 2 undefined on input l
+ine 10.
+
+
+Package natbib Warning: Citation `chen2026ceobenchagentsplaylong' on page 2 und
+efined on input line 10.
+
+
+Package natbib Warning: Citation `han2026llmagentscfosbenchmarking' on page 2 u
+ndefined on input line 10.
+
+
+Package natbib Warning: Citation `sugiura2026coffeebenchbenchmarkinglonghorizon
+llm' on page 2 undefined on input line 10.
+
+
+Package natbib Warning: Citation `shi2026merchantbenchbenchmarkingllmagents' on
+ page 2 undefined on input line 10.
+
+
+Package natbib Warning: Citation `pan2026businessarenabenchmarkingllm' on page 
+2 undefined on input line 10.
+
+
+Package natbib Warning: Citation `fan2026ecommercebenchevaluatingllm' on page 2
+ undefined on input line 10.
+
+
+Package natbib Warning: Citation `he2026ycbench' on page 2 undefined on input l
+ine 13.
+
+
+Package natbib Warning: Citation `han2026llmagentscfosbenchmarking' on page 2 u
+ndefined on input line 13.
+
+
+Package natbib Warning: Citation `pan2026businessarenabenchmarkingllm' on page 
+2 undefined on input line 15.
+
+
+Package natbib Warning: Citation `fan2026ecommercebenchevaluatingllm' on page 2
+ undefined on input line 15.
+
+[2]
+
+Package natbib Warning: Citation `aimbenchevaluatingdecisionmakingbiases' on pa
+ge 3 undefined on input line 25.
+
+
+Package natbib Warning: Citation `baek2026aiagentsinventorycontrol' on page 3 u
+ndefined on input line 25.
+
+
+Package natbib Warning: Citation `deb2026stocktakemeasuringgapperception' on pa
+ge 3 undefined on input line 27.
+
+)
+Underfull \hbox (badness 6775) in paragraph at lines 24--102
+ []\T1/ptm/b/n/10.95 (+20) Inventory de-ci-sion bench-marks.[] \T1/ptm/m/n/10.9
+5 (+20) In-ven-tory
+(./capter/environment_construction.tex
+
+LaTeX Warning: Reference `sec:data' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `mcfadden_conditional_1974' on page 3 undefine
+d on input line 32.
+
+
+Package natbib Warning: Citation `xia2023retailsynth' on page 3 undefined on in
+put line 32.
+
+
+Underfull \vbox (badness 1838) has occurred while \output is active
+Underfull \vbox (badness 1838) has occurred while \output is active [3 <./figur
+es/retailbench_overview.pdf>]
+
+LaTeX Warning: Reference `appendix:validation' on page 4 undefined on input lin
+e 87.
+
+
+Package natbib Warning: Citation `sahoo2016reviewreturns' on page 4 undefined o
+n input line 99.
+
+
+Package natbib Warning: Citation `Fedewa2021FiveStarGrowth' on page 4 undefined
+ on input line 112.
+
+(/Users/linghuazhang/Library/texmf/tex/latex/inconsolata/t1zi4.fd) [4{/Users/li
+nghuazhang/Library/texmf/fonts/enc/dvips/inconsolata/i4-t1-0.enc}] [5 <./figure
+s/retailbench_interaction.pdf>]) (./capter/evaluation_protocol.tex
+
+Package natbib Warning: Citation `yao2023react' on page 6 undefined on input li
+ne 18.
+
+
+Package natbib Warning: Citation `erdogan2025planandact' on page 6 undefined on
+ input line 22.
+
+
+Underfull \hbox (badness 2035) in paragraph at lines 34--42
+ []\T1/ptm/b/n/10.95 (+20) Reference poli-cies.[] \T1/ptm/m/n/10.95 (+20) Two r
+ule-based poli-cies
+[6]) (./capter/experiment.tex (./table/aggregate_main_results.tex)
+
+LaTeX Warning: Reference `tab:scaffold_comparison' on page 7 undefined on input
+ line 32.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active)
+(./capter/analysis.tex
+Underfull \vbox (badness 7649) has occurred while \output is active
+Underfull \vbox (badness 7649) has occurred while \output is active [7]
+[8 <./figures/four_stage_scores.pdf>] [9 <./figures/decision_components.pdf>])
+(./capter/conclusion.tex) (./capter/code_availability.tex)
+(./capter/limitations.tex) (./arxiv_main.bbl
+Underfull \hbox (badness 3158) in paragraph at lines 5--9
+[]\T1/ptm/m/n/10 (+20) ashraq. 2022.  financial-news-articles.  [][]$\T1/zi4/m/
+n/10 https :
+
+Underfull \hbox (badness 10000) in paragraph at lines 5--9
+\T1/zi4/m/n/10 / / huggingface . co / datasets / ashraq /
+
+Underfull \hbox (badness 1533) in paragraph at lines 5--9
+\T1/zi4/m/n/10 financial-[]news-[]articles$[][]\T1/ptm/m/n/10 (+20) .  Ac-cesse
+d: 2025-
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 91--97
+[][]$\T1/zi4/m/n/10 https : / / www . chicagobooth . edu / research /
+
+Underfull \hbox (badness 4072) in paragraph at lines 91--97
+\T1/zi4/m/n/10 kilts / research-[]data / dominicks$[][]\T1/ptm/m/n/10 (+20) .  
+Ac-cessed:
+) (./capter/appendix_a.tex
+
+Package natbib Warning: Citation `DominicksDataset' on page 11 undefined on inp
+ut line 29.
+
+
+Package natbib Warning: Citation `reviewsdistribution' on page 11 undefined on 
+input line 35.
+
+[11]
+
+Package natbib Warning: Citation `hou2024bridging' on page 12 undefined on inpu
+t line 67.
+
+
+Package natbib Warning: Citation `ashraq2025financialNewsArticles' on page 12 u
+ndefined on input line 67.
+
+) (./capter/appendix_b.tex
+Underfull \hbox (badness 1622) in paragraph at lines 5--6
+ []\T1/ptm/b/n/10.95 (+20) OR-Composite.[] \T1/ptm/m/n/10.95 (+20) OR-Composite
+ ob-serves the
+
+Package lineno Warning: Line number reference failed, re-run to get it right.
+
+) (./capter/appendix_c.tex [12]) (./capter/appendix_d.tex)
+
+Package natbib Warning: There were undefined citations.
+
+[13] (./arxiv_main.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</Users/linghuazhang/Librar
+y/texmf/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></usr/local/texlive
+/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/
+2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2
+026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/202
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy9.pfb></Users/linghuazhang/Library/texmf/fonts/type1
+/urw/helvetic/uhvb8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/urw/tim
+es/utmb8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/urw/times/utmr8a.p
+fb></Users/linghuazhang/Library/texmf/fonts/type1/urw/times/utmri8a.pfb></Users
+/linghuazhang/Library/texmf/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on arxiv_main.pdf (13 pages, 1494499 bytes).
+Transcript written on arxiv_main.log.

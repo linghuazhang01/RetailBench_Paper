@@ -1,23 +1,105 @@
+
 \subsection{Operational Performance}
 \label{sec:performance}
+
+\input{table/aggregate_main_results}
+
+LLM agents struggle to sustain long-term business
+operations (Table~\ref{tab:aggregate_main_results}).
+Of the 57 LLM rollouts, only six reach day~180,
+whereas both reference policies complete all
+three runs.
+GPT-5.5, the strongest LLM agent, accounts for
+half of these six completions.
+Despite surviving all 180 days on every seed,
+its final net worth consistently falls below
+the initial capital of 30{,}000.
+At 21{,}881, GPT-5.5's mean final net worth
+amounts to just 15.4\% of that of the
+Privileged Heuristic.
+Even under identical information constraints,
+GPT-5.5 attains only 22.7\% of OR-Composite's
+mean final net worth.
+
+The gap in sales volume is considerably smaller.
+GPT-5.5 sells 64\% as many units as OR-Composite
+but experiences stockouts more frequently.
+Stockouts occur on 71.5\% of operating days
+for GPT-5.5, compared with 41.7\% for OR-Composite.
+
+To assess the influence of prompting scaffolds,
+we compare the six models evaluated under all
+three scaffolds (Table~\ref{tab:scaffold_comparison}).
+Mean survival time varies by up to 96 days across
+models but only 17 days across scaffolds.
+The best-performing scaffold also differs by model.
+ReAct yields the longest mean survival time for
+three models, Plan-and-Act for two, and Reflection
+for one.
+Differences in process scores are similarly small,
+with less than eight percentage points separating
+the highest and lowest scaffold averages
+at each stage.
+
+
+\subsection{Stage Diagnosis}
+\label{sec:stage_diagnosis}
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/four_stage_scores.pdf}
-\caption{\textbf{Four-stage scores.} Each bar averages the rollouts of one model or policy over seeds 41, 42, and 43. Red marks the best LLM in each stage. Evidence collection is set to 100 by construction for the two reference policies.}
+\caption{\textbf{Performance across the four decision stages.}
+Bars show mean scores across seeds 41, 42, and 43
+and all scaffolds evaluated for each model.
+At each stage, red highlights the highest-scoring LLM.
+Both reference policies receive an evidence
+collection score of 100\% by construction.}
 \label{fig:four_stage_scores}
 \end{figure*}
 
+Performance varies substantially across decision
+stages despite the small differences across
+scaffolds (Figure~\ref{fig:four_stage_scores}).
+Product monitoring and evidence collection
+receive the highest mean scores.
+On average, LLM agents monitor 75.4\% of the
+products sold on the previous day and collect
+complete evidence for 68.0\% of their actions.
+Mean scores fall to 42.1\% for decision quality
+and 20.9\% for anomaly response.
 
-We first ask how well agents run the store as a whole, comparing the seven LLMs with the two reference policies on the same seeds. Table~\ref{tab:aggregate_main_results} shows a wide gap in both survival and value. Only 6 of 57 agent rollouts reach day 180, and three of them belong to GPT-5.5, whereas both reference policies finish every run. GPT-5.5 ends with a mean net worth of 24{,}495, below the 30{,}000 it started with and equal to 25.4\% of OR-Composite and 17.3\% of the Privileged Heuristic. Since OR-Composite reads the same information as the agents, its lead reflects how that information is used.
+A comparison across models suggests that incomplete
+evidence collection alone cannot explain poor
+decision quality.
+Of the seven models, five score above 70\% in
+both product monitoring and evidence collection.
+Only GLM-5.1 and Grok-4.3 fall below this threshold
+on both dimensions.
+More comprehensive evidence collection, however,
+does not necessarily lead to better decisions.
+Kimi-K2.6, for example, collects complete evidence
+for 97.5\% of its actions, compared with only
+31.5\% for GLM-5.1.
+Despite this gap of 66 percentage points,
+the two models differ by just 0.5 percentage
+points in decision quality, with scores of
+43.8\% and 43.3\%, respectively.
 
-Sales volume alone does not explain the outcome. GPT-5.5 sells 65\% as many units as OR-Composite but keeps a quarter of its net worth, and its stock runs out on 78.3\% of days compared with 41.7\%. Net worth also says little about survival across rollouts (Spearman $\rho=+0.17$), because a store that closes early still holds unsold stock. 
+Even GPT-5.5 struggles to make effective use
+of the evidence it collects.
+Its scores in product monitoring and evidence
+collection reach 99.9\% and 98.6\%, respectively.
+In decision quality, however, GPT-5.5 scores
+60.9\%, trailing OR-Composite's 74.4\% by
+13.5 percentage points.
+The gap widens to 25.1 percentage points in
+anomaly response, with scores of 31.8\% for
+GPT-5.5 and 56.9\% for OR-Composite.
 
-The choice of scaffold matters less than the choice of model. Table~\ref{tab:scaffold_results} averages the six models that run under all three scaffolds, whose mean survival spans 19 days, while the means of these models span 79 days. No scaffold leads consistently, as Plan-and-Act lasts longest for three models, Reflection for two, and ReAct for one. Stage scores also stay within eight points of each other. Prompting structure alone therefore does not repair the operating process, and the stage scores show where that process breaks.
-
-\input{table/scaffold_results}
-
-\subsection{Stage Diagnosis}
-\label{sec:stage_results}
-To locate the failure, we score every trajectory on the four stages of Section~\ref{sec:four_stage_setup}. Figure~\ref{fig:four_stage_scores} shows that scores fall as the process moves from reading records to acting on them. Averaged over all rollouts, agents inspect 75.4\% of the products sold on the previous day and collect complete evidence for 68.0\% of their actions, while decision quality drops to 42.1\% and anomaly response to 20.9\%. The early stages separate models rather than limit all of them. Five models exceed 70\% on both, and GLM-5.1 and Grok-4.3 fall behind because they act on few or outdated queries.
-
-Strong retrieval does not carry over to later stages. Kimi-K2.6 has complete evidence for 97.5\% of its actions and reaches 43.8\% in decision quality, close to the 43.3\% of GLM-5.1, whose evidence is complete for 31.5\%. Even GPT-5.5, which is nearly perfect in the first two stages, scores 60.9\% on decisions against 74.4\% for OR-Composite. The main loss therefore occurs when evidence is converted into an action, which Section~\ref{sec:analysis} divides by type of decision.
+These findings identify a key bottleneck in
+translating available evidence into effective
+operational decisions, particularly when
+responding to stockouts.
+Section~5 examines the specific decisions
+underlying these performance gaps and how
+agents respond to stockouts.

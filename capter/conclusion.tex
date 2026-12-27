@@ -1,1 +1,15 @@
-RetailBench connects the outcome of a long-running store to the decisions that produced it. Retail records define a partially observable supermarket, agents and reference policies operate it under identical conditions, and a four-stage diagnosis scores each trajectory against the hidden state. Across 57 rollouts of seven LLMs, six stores stay open for 180 days, and the strongest agent earns about a quarter of the net worth of a rule-based policy with the same information. Most agents query the records that matter, but they order too few days of stock and leave most stockouts without an adequate reorder. Two directions follow from this pattern, namely training agents on order-level feedback from the simulator and giving them explicit inventory calculations that turn retrieved records into order quantities.
+We present RetailBench, a supermarket management benchmark grounded in
+real-world sales data that links long-horizon store outcomes to the
+operational decisions behind them.
+By pairing a partially observable retail simulator with two reference
+policies, RetailBench evaluates agent trajectories across product
+monitoring, evidence collection, decision quality, and anomaly response.
+Across 57 rollouts of seven LLMs, only six reach day~180, and the
+strongest agent attains less than a quarter of the net worth of
+OR-Composite under identical information constraints.
+Process-level analysis shows that most agents retrieve the relevant
+records effectively, yet they favor the cheapest suppliers, order too
+little, and leave most actionable stockouts without an adequate order.
+Closing this gap between evidence and decisions, for example by training
+agents on order-level feedback from the simulator, is a promising
+direction for future work.

@@ -1,0 +1,21 @@
+On the environment side, RetailBench models a single store without human
+operator baselines.
+Its demand model is fitted to weekly retail records and underestimates
+their absolute sales volume (Section~\ref{sec:simulator}).
+In addition, supplier offer dynamics, rating feedback curves, and news
+shocks follow designed functional forms rather than empirically
+estimated parameters, while customer reviews and market news are
+generated offline by an LLM.
+
+On the evaluation side, our experiments cover seven LLMs across three
+environment seeds.
+Because process-level stage scores measure alignment with explicit
+operational rules, their associations with store survival are
+correlational rather than causal.
+In particular, the order-quantity and stockout-response criteria rely on
+the baseline demand estimate $\hat d_{jt}$, which excludes rating
+feedback and therefore exceeds realized sales once store ratings
+decline.
+Rescaling $\hat d_{jt}$ to realized sales raises the pooled agent
+anomaly-response rate from 23.8\% (Table~\ref{tab:stockout_recovery}) to
+roughly 35\%, which remains well below both reference policies.

@@ -93,7 +93,7 @@ Despite near-perfect scores in product monitoring and evidence
 collection, GPT-5.5 substantially trails OR-Composite in
 decision quality and anomaly response.
 Further analysis reveals two recurring weaknesses in agents'
-decisions, namely short-sightedness and poor quantitative judgment.
+decisions, namely short-horizon decision and poor quantitative calibration.
 The former is evident in supplier selection, where agents favor
 short-term cost savings at the expense of long-term product quality.
 The latter is reflected in their difficulty in determining
@@ -111,15 +111,14 @@ Our contributions are threefold.
     feedback
     (\cref{sec:simulator,sec:interaction}).
 
-    \item A four-stage evaluation framework, together with
-    two reference policies with different levels of information
-    access, helps identify where agents struggle in gathering
-    information and making decisions
-    (\cref{sec:four_stage_setup,sec:setup}).
+    \item A four-stage evaluation framework and two reference policies
+    with different levels of information access help pinpoint
+    where agents struggle in the decision-making process.
+    (\cref{sec:four_stage_setup}).
 
     \item Our evaluation of seven LLMs reveals a persistent
     gap between evidence collection and effective decision-making
-    and identifies short-sightedness and poor quantitative
-    judgment as two recurring weaknesses in business decisions
+    and identifies short-horizon decision and poor quantitative
+    calibration as two recurring weaknesses in business decisions
     (\cref{sec:performance,sec:stage_diagnosis,sec:component_results,sec:recovery}).
 \end{itemize}

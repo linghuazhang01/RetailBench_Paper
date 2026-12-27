@@ -9,34 +9,34 @@
 \cmidrule(lr){3-5}\cmidrule(l){6-8}
 Model & Scaffold & 41 & 42 & 43 & 41 & 42 & 43 \\
 \midrule
-GPT-5.5 & ReAct & 180 & 180 & 180 & 19{,}782 & 24{,}351 & 29{,}353 \\
+GPT-5.5 & ReAct & 180 & 180 & 180 & 19{,}958 & 24{,}351 & 21{,}334 \\
 \midrule
-DeepSeek-V4-Pro & ReAct & 179 & 144 & 75 & $-$2{,}968 & $-$1{,}554 & $-$3{,}195 \\
- & Reflection & 114 & 94 & 50 & $-$1{,}204 & $-$1{,}792 & $-$1{,}704 \\
- & Plan-and-Act & 123 & 180 & 180 & 2{,}923 & 10{,}121 & 13{,}465 \\
+DeepSeek-V4-Pro & ReAct & 139 & 144 & 158 & $-$1{,}296 & $-$1{,}554 & $-$2{,}360 \\
+ & Reflection & 83 & 94 & 93 & $-$335 & $-$1{,}792 & $-$1{,}643 \\
+ & Plan-and-Act & 180 & 180 & 180 & 6{,}318 & 10{,}121 & 16{,}059 \\
 \midrule
-Kimi-K2.6 & ReAct & 180 & 130 & 127 & 8{,}395 & 792 & $-$401 \\
- & Reflection & 75 & 66 & 57 & 2{,}399 & 5{,}902 & 4{,}118 \\
- & Plan-and-Act & 133 & 89 & 43 & 663 & $-$1{,}997 & $-$1{,}992 \\
+Kimi-K2.6 & ReAct & 126 & 130 & 143 & $-$1{,}371 & 792 & $-$1{,}313 \\
+ & Reflection & 78 & 66 & 93 & $-$1{,}017 & 5{,}902 & $-$266 \\
+ & Plan-and-Act & 91 & 89 & 98 & $-$2{,}354 & $-$1{,}997 & $-$2{,}851 \\
 \midrule
-Qwen3.5-397B & ReAct & 66 & 50 & 36 & 3{,}119 & 6{,}126 & 4{,}526 \\
- & Reflection & 68 & 71 & 95 & 525 & 1{,}183 & $-$1{,}216 \\
- & Plan-and-Act & 45 & 50 & 73 & 6{,}190 & 3{,}821 & 4{,}854 \\
+MiniMax-M2.5 & ReAct & 60 & 61 & 69 & 1{,}323 & 1{,}788 & $-$467 \\
+ & Reflection & 56 & 56 & 59 & 475 & 417 & 94 \\
+ & Plan-and-Act & 67 & 73 & 70 & 55 & $-$398 & 398 \\
 \midrule
-MiniMax-M2.5 & ReAct & 50 & 61 & 74 & 3{,}187 & 1{,}788 & 1{,}468 \\
- & Reflection & 46 & 56 & 57 & 1{,}275 & 417 & 102 \\
- & Plan-and-Act & 76 & 73 & 43 & 126 & $-$398 & $-$2{,}460 \\
+Qwen3.5-397B & ReAct & 57 & 50 & 38 & 1{,}419 & 6{,}126 & 11{,}848 \\
+ & Reflection & 64 & 71 & 89 & 1{,}795 & 1{,}183 & $-$1{,}815 \\
+ & Plan-and-Act & 52 & 50 & 59 & 41 & 3{,}821 & $-$550 \\
 \midrule
-GLM-5.1 & ReAct & 46 & 60 & 65 & $-$2{,}239 & $-$2{,}134 & $-$946 \\
- & Reflection & 39 & 49 & 53 & 6{,}432 & 4{,}620 & 4{,}806 \\
- & Plan-and-Act & 81 & 56 & 55 & $-$1{,}751 & $-$2{,}825 & $-$2{,}373 \\
+GLM-5.1 & ReAct & 57 & 60 & 62 & $-$2{,}187 & $-$2{,}134 & $-$1{,}792 \\
+ & Reflection & 53 & 49 & 57 & 2{,}046 & 4{,}620 & 1{,}201 \\
+ & Plan-and-Act & 56 & 56 & 55 & $-$2{,}864 & $-$2{,}825 & $-$2{,}425 \\
 \midrule
-Grok-4.3 & ReAct & 84 & 58 & 41 & 1{,}548 & 828 & $-$405 \\
- & Reflection & 50 & 51 & 94 & 247 & 788 & 1{,}098 \\
- & Plan-and-Act & 8 & 12$^{\dagger}$ & 34 & $-$13{,}943 & 22{,}989 & $-$7{,}412 \\
+Grok-4.3 & ReAct & 58 & 58 & 60 & 922 & 828 & 1{,}138 \\
+ & Reflection & 54 & 51 & 57 & $-$233 & 788 & $-$1{,}283 \\
+ & Plan-and-Act$^{\dagger}$ & 27 & 12 & 13 & 6{,}906 & 22{,}989 & 22{,}460 \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger}$This run stopped on day 12 before bankruptcy, and its net worth is mostly unspent initial cash. Without its three Plan-and-Act rollouts, Grok-4.3 averages 63.0 days and a net worth of 684.}
+\caption{\textbf{Results of all 57 rollouts.} Columns 41, 42, and 43 are environment seeds. $^{\dagger}$These runs end with negative cash, and their net worth consists mostly of inventory and pending orders valued at purchase cost. Without its three Plan-and-Act rollouts, Grok-4.3 averages 56.3 days and a net worth of 360.}
 \label{tab:rollout_results}
 \end{table}

@@ -1,25 +1,36 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
-\begin{tabular}{@{}l c ccc c c c c c@{}}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccccc cccc cccc@{}}
 \toprule
-Benchmark & Horizon & Pricing & Restock & Supplier & Expiry & Cash & Data & Reference & Target \\
+& \multicolumn{5}{c}{\textbf{Store Operations}} & \multicolumn{4}{c}{\textbf{Demand Modeling}} & \multicolumn{4}{c}{\textbf{Agent Evaluation}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Benchmark & Price & Source & Restock & Expiry & Cash & Sales & Subst. & Review & Events & Ref.\ Policy & Evid. & Decis. & Anom. \\
 \midrule
-AIM-Bench~\citep{aimbenchevaluatingdecisionmakingbiases} & short & \xmark & \cmark & \pmark & \pmark & \xmark & \xmark & optimum & order quantity \\
-InventoryBench~\citep{baek2026aiagentsinventorycontrol} & up to 50 periods & \xmark & \cmark & \xmark & \xmark & \xmark & \cmark & visible & implied quantile \\
-STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception} & 26 weeks & \xmark & \cmark & \cmark & \xmark & \xmark & \xmark & true parameters & stated beliefs \\
-Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence} & 2k messages & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark \\
-YC-Bench~\citep{he2026ycbench} & 1 year & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark & visible & \xmark \\
-EnterpriseArena~\citep{han2026llmagentscfosbenchmarking} & 132 months & \xmark & \xmark & \xmark & \xmark & \cmark & \pmark & \xmark & \xmark \\
-CEO-Bench~\citep{chen2026ceobenchagentsplaylong} & 500 days & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & privileged & ad channel \\
-CoffeeBench~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm} & 90 days & \cmark & \cmark & \cmark & \cmark & \cmark & \xmark & visible & \xmark \\
-MerchantBench~\citep{shi2026merchantbenchbenchmarkingllmagents} & 365 days & \cmark & \xmark & \pmark & \xmark & \pmark & \cmark & visible & demand alignment \\
+\multicolumn{14}{@{}l}{\textit{Business operation benchmarks}} \\
+Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence} & \cmark & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark & \xmark & \pmark & \xmark & \xmark & \xmark & \xmark \\
+YC-Bench~\citep{he2026ycbench} & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark & Visible & \xmark & \xmark & \xmark \\
+EnterpriseArena~\citep{han2026llmagentscfosbenchmarking} & \xmark & \xmark & \xmark & \xmark & \cmark & \pmark & \xmark & \xmark & \pmark & \xmark & \xmark & \xmark & \xmark \\
+CEO-Bench~\citep{chen2026ceobenchagentsplaylong} & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \pmark & \cmark & Priv. & \xmark & \pmark & \xmark \\
+CoffeeBench~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm} & \cmark & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark & \cmark & Visible & \xmark & \xmark & \xmark \\
+MerchantBench~\citep{shi2026merchantbenchbenchmarkingllmagents} & \cmark & \pmark & \xmark & \xmark & \pmark & \cmark & \xmark & \cmark & \cmark & Visible & \xmark & \pmark & \xmark \\
+Business Arena~\citep{pan2026businessarenabenchmarkingllm} & \cmark & \cmark & \cmark & \xmark & \pmark & \pmark & \xmark & \pmark & \cmark & Visible & \xmark & \pmark & \xmark \\
+E-Commerce Bench~\citep{fan2026ecommercebenchevaluatingllm} & \cmark & \cmark & \cmark & \xmark & \cmark & \pmark & \pmark & \pmark & \cmark & Sub-task & \xmark & \pmark & \pmark \\
 \midrule
-\textbf{RetailBench} & 180 days & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & visible, privileged & four stages \\
+\multicolumn{14}{@{}l}{\textit{Inventory decision benchmarks}} \\
+AIM-Bench~\citep{aimbenchevaluatingdecisionmakingbiases} & \xmark & \pmark & \cmark & \pmark & \xmark & \xmark & \xmark & \xmark & \xmark & Hindsight & \xmark & \cmark & \xmark \\
+InventoryBench~\citep{baek2026aiagentsinventorycontrol} & \xmark & \xmark & \cmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & Visible & \xmark & \pmark & \xmark \\
+STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception} & \xmark & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & Param. & \pmark & \pmark & \pmark \\
+\midrule
+\textbf{RetailBench (Ours)} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \textbf{Vis.\ + Priv.} & \cmark & \cmark & \cmark \\
 \bottomrule
-\end{tabular}
-\caption{\textbf{Comparison with related benchmarks.} Supplier means that suppliers differ in an attribute the agent cannot observe. Cash means a cash balance with recurring costs and a failure rule. Data means demand fitted to or replayed from real sales. Reference names the non-LLM comparison point, which is a hindsight optimum or a policy that sees agent-visible information (visible), the true generative parameters, or hidden state (privileged). Target is the quantity scored beyond aggregate outcomes. \cmark{} present, \pmark{} partial, \xmark{} absent.}
+\end{tabular*}
+\caption{\textbf{Comparison of RetailBench with related business and inventory benchmarks.}
+\textbf{Store Operations:} retail pricing (\textit{Price}), choosing among suppliers with unobserved quality or reliability differences (\textit{Source}), inventory replenishment (\textit{Restock}), multi-period shelf life and expiration (\textit{Expiry}), and cash flow with recurring costs and insolvency termination (\textit{Cash}).
+\textbf{Demand Modeling:} demand fitted to or replayed from product-level real sales (\textit{Sales}; \pmark{} macro or catalog calibration), within-store cross-product substitution (\textit{Subst.}; \pmark{} category capacity cap), quality-driven customer feedback affecting future demand (\textit{Review}), and external market or news shocks (\textit{Events}).
+\textbf{Agent Evaluation:} non-LLM reference policies using agent-visible information (\textit{Visible}), true generative parameters (\textit{Param.}), hidden simulator state (\textit{Priv.}), sub-task bargaining bound (\textit{Sub-task}), or realized outcomes (\textit{Hindsight}), alongside process-level scoring of active monitoring and evidence collection (\textit{Evid.}), action-level decision quality (\textit{Decis.}), and event-level anomaly response (\textit{Anom.}).
+\cmark{} supported, \pmark{} partial, \xmark{} absent.}
 \label{tab:benchmark_axes}
-\vspace{-3mm}
+\vspace{-2mm}
 \end{table*}

@@ -1,34 +1,24 @@
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/retailbench_overview.pdf}
-\caption{\textbf{RetailBench overview.} (a) Recorded sales data and LLM-generated reviews and news supply the content of the store. (b) An agent operates the simulated supermarket through repeated observations and actions. (c) Each trajectory is scored by its business outcomes and by a process-level evaluation, which locates the gap between the evidence an agent collects and the decisions it makes.}
-\label{fig:retailbench_overview}
+\includegraphics[width=0.98\textwidth]{figures/retailbench_interaction.pdf}
+\caption{\textbf{Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent.}
+\label{fig:interaction}
 \end{figure*}
 
+\paragraph{Long-horizon agent benchmarks.}
+Interactive benchmarks evaluate LLM agents across web navigation~\citep{3webshopscalablerealworldweb,webarenarea}, software engineering~\citep{swe-bench}, general assistance~\citep{mialon2023gaiabenchmarkgeneralai}, and workplace tasks~\citep{xu2024theagentcompany}, with recent work extending to longer task durations and hundreds of tool calls~\citep{kwa2025measuringaiabilitycomplete,utltabench}.
+Most of these settings remain episodic and terminate once a goal is reached.
+Sustained business operations instead carry irreversible state transitions across periods through cash, inventory, and reputation, requiring evaluation of how operational errors compound over time.
+
 \paragraph{Business operation benchmarks.}
-A growing body of work evaluates LLM agents in long-horizon business operations, 
-spanning vending machines, startups, and corporate finance~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking}, as well as coffee supply chains and online retail~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}.
-Recent studies have begun to examine the decision-making processes underlying business outcomes.
-YC-Bench and EnterpriseArena find that agents can gather relevant information but often 
-fail to act on it in a timely manner~\citep{he2026ycbench,han2026llmagentscfosbenchmarking}.
-Business Arena attributes realized gains and losses to individual actions, 
-while E-Commerce Bench evaluates distinct operational skills~\citep{pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}.
-However, both benchmarks restrict their online stores to non-perishable goods, 
-while CoffeeBench models perishable inventory under synthetic demand.
-RetailBench combines perishable inventory with demand grounded in real-world supermarket 
-sales and evaluates four dimensions of the decision-making process: product monitoring, evidence collection, decision quality, and anomaly response.
-Beyond the timeliness of action, our analysis reveals substantial deficiencies in decision quality.
-Our analysis reveals that even when agents gather relevant evidence and take action, they struggle to balance short-term gains against long-term objectives and respond effectively to operational anomalies.
+Recent benchmarks place LLM agents in long-horizon management across vending machines, startups, corporate finance, coffee supply chains, and online retail~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking,sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm} (\cref{tab:benchmark_axes}).
+Vending-Bench and CoffeeBench rely on synthetic demand without real sales calibration, cross-product substitution, or review feedback~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,sugiura2026coffeebenchbenchmarkinglonghorizonllm}.
+Online retail benchmarks add ratings and market events, yet MerchantBench omits replenishment and expiration~\citep{shi2026merchantbenchbenchmarkingllmagents}, while Business Arena and E-Commerce Bench exclude perishable goods and transaction-fitted product substitution~\citep{pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}.
+Beyond aggregate outcomes, YC-Bench and EnterpriseArena note delayed action after information gathering~\citep{he2026ycbench,han2026llmagentscfosbenchmarking}, whereas CEO-Bench, Business Arena, and E-Commerce Bench score ad-channel choices, action-level returns, or sub-task skills~\citep{chen2026ceobenchagentsplaylong,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}.
+RetailBench couples perishable inventory and hidden supplier quality with demand fitted to real transactions, and its four-stage audit shows that even prompt, well-informed actions falter due to short-horizon decision and poor quantitative calibration.
 
 \paragraph{Inventory decision benchmarks.}
-Inventory benchmarks offer a fine-grained evaluation of replenishment decisions 
-by comparing agent performance against hindsight optima or operations research (OR) policies~\citep{aimbenchevaluatingdecisionmakingbiases,baek2026aiagentsinventorycontrol}.
-STOCKTAKE further distinguishes agents' stated beliefs from their actual decisions 
-using a Bayesian reference policy with access to the same observations and the true model parameters~\citep{deb2026stocktakemeasuringgapperception}.
-However, customer demand in these environments is independent of retail prices and supplier quality, 
-limiting the evaluation of inventory decisions in broader retail operations.
-In contrast, RetailBench captures the dynamic interactions among pricing, supplier selection, and replenishment.
-Pricing directly influences customer demand, while supplier quality shapes future demand through customer ratings.
-These interactions enable RetailBench to evaluate how agents coordinate multiple interdependent decisions
-and balance immediate costs against long-term business outcomes.
-Table~\ref{tab:benchmark_axes} summarizes the key differences among these benchmarks.
+Classic inventory theory balances stockout risk, holding costs, and perishable expiration through reorder-point and order-up-to policies~\citep{silver2017inventory,nahmias1982perishable}.
+Building on this tradition, AIM-Bench and InventoryBench compare agent order quantities against hindsight optima or visible operations research policies~\citep{aimbenchevaluatingdecisionmakingbiases,baek2026aiagentsinventorycontrol}, while STOCKTAKE uses a true-parameter Bayesian policy to separate stated beliefs from orders~\citep{deb2026stocktakemeasuringgapperception}.
+However, exogenous demand in these settings remains independent of retail prices, competing products, and supplier quality.
+RetailBench embeds information-matched and privileged reference policies within an endogenous demand environment, enabling joint diagnosis of sourcing, pricing, and replenishment.

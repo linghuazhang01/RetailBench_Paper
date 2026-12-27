@@ -2,10 +2,51 @@
 \label{sec:setup}
 
 \paragraph{Configuration.}
-Every run uses the same store with 30{,}000 in initial cash, a daily rent of 600, room for 15{,}000 units in inventory, and 40 products on the shelf (Appendix~\ref{appendix:simulator}). Environment and news seeds are 41, 42, and 43 for agents and reference policies alike.
+Each rollout begins with 30{,}000 in cash, a storage
+capacity of 15{,}000 units, and 40 shelf slots.
+Daily rent is 600.
+Appendix~\ref{appendix:simulator} provides the full environment configuration.
+For consistent operating conditions, all LLM agents
+and reference policies share the same three seeds
+(41, 42, and 43) for both the environment and
+the news stream.
 
 \paragraph{Models and scaffolds.}
-We evaluate GPT-5.5, DeepSeek-V4-Pro, Kimi-K2.6, Qwen3.5-397B-A17B, MiniMax-M2.5, GLM-5.1, and Grok-4.3. Three prompting scaffolds wrap the same tools. ReAct interleaves reasoning with tool calls~\citep{yao2023react}, Reflection adds a daily self-critique~\citep{reflection}, and Plan-and-Act separates planning from execution~\citep{erdogan2025planandactimprovingplanningagents}. Six models run under all three scaffolds and GPT-5.5 under ReAct, which gives 19 configurations and 57 rollouts over the three seeds. Every scaffold has the same budget of 50 model turns per day.
+Our evaluation covers seven LLMs and three prompting
+scaffolds with a common tool interface.
+ReAct interleaves reasoning with tool
+calls~\citep{yao2023react}.
+Building on this approach, Reflection adds a daily
+self-critique in the spirit of
+Reflexion~\citep{reflection}.
+Plan-and-Act separates planning from
+execution~\citep{erdogan2025planandactimprovingplanningagents}.
+
+Six models run under all three scaffolds,
+including DeepSeek-V4-Pro, Kimi-K2.6,
+Qwen3.5-397B-A17B, MiniMax-M2.5, GLM-5.1,
+and Grok-4.3.
+For GPT-5.5, we use ReAct alone.
+Running each of the 19 combinations of models
+and scaffolds once per seed yields 57 LLM rollouts.
+Each agent has a budget of 50 model turns per day.
+
+\paragraph{Reference policies.}
+We evaluate the two rule-based reference policies defined in
+Section~\ref{sec:four_stage_setup}---OR-Composite under the same
+information constraints as LLM agents and the Privileged Heuristic
+with hidden-state access---on the same three environment seeds
+(Appendix~\ref{appendix:reference_policies}).
 
 \paragraph{Metrics.}
-Business outcomes are final net worth, survival days, units sold, the return ratio, the expired ratio, the stockout-day rate (share of days on which at least one product runs out), and tokens per day. The four stage scores follow Section~\ref{sec:four_stage_setup} and are averaged over rollouts (Appendix~\ref{appendix:evaluation}). Stage 2 is measured for LLM agents and set to 100 by construction for the two reference policies, because OR-Composite keeps its estimates in memory and the Privileged Heuristic reads hidden state, so neither queries evidence for each action.
+Operational performance is measured by days survived,
+final net worth, units sold, return ratio, expired
+ratio, and stockout-day rate.
+Among these metrics, the stockout-day rate captures
+the fraction of operating days with at least one
+stockout among shelved products.
+Beyond operational outcomes, we evaluate the
+decision-making process using the four scores
+$S_1$ through $S_4$ defined in Section~\ref{sec:four_stage_setup}.
+Each score is averaged across rollouts following
+the procedure in Appendix~\ref{appendix:evaluation}.

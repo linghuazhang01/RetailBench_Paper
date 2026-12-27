@@ -1,0 +1,58 @@
+% Compile from the project root with pdflatex -output-directory=figures figures/retailbench_motivation.tex
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{00283F}
+\definecolor{risk}{HTML}{B80E14}
+\newcommand{\asset}[4]{\includegraphics[viewport=#1 #2 #3 #4,clip,height=\assetheight]{figures/retailbench_overview.pdf}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0pt,text=navy,font=\fontsize{8.4}{9.5}\selectfont,flow/.style={draw=navy,line width=.85bp,-{Stealth[length=4.2bp,width=3.6bp]}},icon/.style={black,line width=1.03bp,line join=round,line cap=round}]
+\path[use as bounding box] (0,0) rectangle (222,161);
+\def\assetheight{30bp}
+\node at (29,18) {\asset{225}{33}{260}{70}};
+\node at (109,18) {\asset{129}{32}{174}{71}};
+\draw[flow] (50,18)--(84,18);
+\draw[flow,risk] (134,18)--(170,18);
+\begin{scope}[icon,shift={(177,6)}]
+\draw (0,25)--(26,25);
+\foreach \x/\y in {2/7,11/13,20/18}{\draw (\x,22) rectangle +(4,-22+\y);}
+\draw[risk,line width=1.35bp] (2,0)--(11,7)--(16,4)--(25,12) (19,12)--(25,12)--(25,6);
+\end{scope}
+\node at (29,43) {\textbf{LLM agent}};
+\node at (109,43) {\textbf{Supermarket}};
+\node[risk] at (190,43) {\textbf{Net loss}};
+\draw[navy,densely dotted,line width=.7bp] (1,54)--(221,54);
+\node at (109,65) {\textbf{Short-term savings}};
+\node[risk] at (190,65) {\textbf{Long-term costs}};
+\def\assetheight{24bp}
+\node at (26,105) {\asset{326}{14}{347.5}{35.5}};
+\node[align=center] at (26,130) {\textbf{Evidence}\\\textbf{gathered}};
+\foreach \h in {88,136}{
+\draw[flow] (42,112)--(47,112) .. controls (60,112) and (53,\h) .. (68,\h)--(87,\h);
+\draw[flow,risk] (130,\h)--(174,\h);}
+\begin{scope}[icon,shift={(98,77)}]
+\draw (0,0)--(10,0)--(23,13)--(13,23)--(0,10)--cycle;
+\draw (5,5) circle(1.5);
+\draw (10,14)--(16,14)--(16,8) (16,14)--(10,8);
+\end{scope}
+\begin{scope}[icon,shift={(180,78)}]
+\draw (0,6) rectangle (20,21) (0,6)--(4,0)--(16,0)--(20,6) (10,0)--(10,6);
+\draw (8,10)--(5,13)--(8,16) (5,13)--(13,13) arc(-90:90:2.5);
+\end{scope}
+\begin{scope}[icon,shift={(97,125)}]
+\draw (0,1)--(3,1)--(7,16)--(21,16)--(24,6)--(17,6) (5,6)--(8,6);
+\draw (9,21) circle(1.65) (19,21) circle(1.65);
+\draw (13,0)--(13,11) (9,7)--(13,11)--(17,7);
+\end{scope}
+\begin{scope}[icon,shift={(179,125)}]
+\draw (0,22)--(0,0)--(22,0)--(22,22) (0,19)--(22,19) (0,10)--(5,10) (17,10)--(22,10);
+\draw (11,4)--(5,16)--(17,16)--cycle (11,8.5)--(11,11.5);
+\fill (11,14) circle(.65);
+\end{scope}
+\node at (109,107) {Cheapest supplier};
+\node at (109,155) {Under-ordering};
+\node[risk] at (190,107) {More returns};
+\node[risk] at (190,155) {Stockouts};
+\end{tikzpicture}
+\end{document}

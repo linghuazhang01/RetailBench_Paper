@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="710" viewBox="0 0 800 710">
+<rect width="800" height="710" fill="white"/>
+<text x="12" y="37" fill="#192F50" font-family="Arial" font-size="34" font-weight="700" text-anchor="start">(a) Both stores survive 180 days</text>
+<text x="12" y="80" fill="#192F50" font-family="Arial" font-size="26" font-weight="400" text-anchor="start">Final net worth</text>
+<text x="213" y="121" fill="#192F50" font-family="Arial" font-size="27" font-weight="700" text-anchor="end">OR-Composite</text>
+<rect x="232" y="95" width="439.0" height="31" rx="2" fill="#192F50" stroke="none" stroke-width="4"/>
+<text x="684.0" y="121" fill="#192F50" font-family="Arial" font-size="28" font-weight="700" text-anchor="start">96,383</text>
+<text x="213" y="172" fill="#3464BD" font-family="Arial" font-size="27" font-weight="700" text-anchor="end">GPT-5.5</text>
+<rect x="232" y="146" width="99.66237822022556" height="31" rx="2" fill="#3464BD" stroke="none" stroke-width="4"/>
+<text x="344.66237822022555" y="172" fill="#3464BD" font-family="Arial" font-size="28" font-weight="700" text-anchor="start">21,881</text>
+<path d="M12 205H788" stroke="#B9CBE4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="12" y="251" fill="#192F50" font-family="Arial" font-size="34" font-weight="700" text-anchor="start">(b) Where does GPT-5.5 fall behind?</text>
+<path d="M400 282V697" stroke="#D5E0F1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="301" fill="#192F50" font-family="Arial" font-size="30" font-weight="700" text-anchor="middle">Evidence collection</text>
+<text x="600" y="301" fill="#192F50" font-family="Arial" font-size="30" font-weight="700" text-anchor="middle">Stockout response</text>
+<circle cx="194" cy="400" r="83" fill="#F0F5FD" stroke="none" stroke-width="4"/>
+<circle cx="594" cy="400" r="83" fill="#F0F5FD" stroke="none" stroke-width="4"/>
+<rect x="103" y="350" width="146" height="105" rx="8" fill="#D8E6FD" stroke="#192F50" stroke-width="4"/>
+<rect x="114" y="361" width="124" height="81" rx="4" fill="white" stroke="none" stroke-width="4"/>
+<rect x="125" y="408" width="16" height="24" rx="2" fill="#3464BD" stroke="none" stroke-width="4"/>
+<rect x="151" y="392" width="16" height="40" rx="2" fill="#3464BD" stroke="none" stroke-width="4"/>
+<rect x="177" y="402" width="16" height="30" rx="2" fill="#3464BD" stroke="none" stroke-width="4"/>
+<rect x="203" y="376" width="16" height="56" rx="2" fill="#3464BD" stroke="none" stroke-width="4"/>
+<path d="M95 455H257L247 468H105Z" stroke="#192F50" stroke-width="4" fill="#B5CFF9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="210" y="335" width="87" height="111" rx="8" fill="white" stroke="#192F50" stroke-width="4"/>
+<rect x="235" y="328" width="36" height="15" rx="4" fill="#FFCB87" stroke="#192F50" stroke-width="4"/>
+<path d="M222 361l6 6 11 -13" stroke="#3464BD" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 361h33" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M222 388l6 6 11 -13" stroke="#3464BD" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 388h33" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M222 415l6 6 11 -13" stroke="#3464BD" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 415h33" stroke="#192F50" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="283" cy="435" r="30" fill="#ECF4FF" stroke="#192F50" stroke-width="4"/>
+<path d="M306 458l18 18" stroke="#192F50" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M269 435l10 10 17 -21" stroke="#3464BD" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="501" y="341" width="169" height="119" rx="4" fill="#E1ECFD" stroke="#192F50" stroke-width="4"/>
+<path d="M516 397v-32l7 -12h17l4 12v32Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="519" y="370" width="22" height="17" rx="1" fill="#3464BD" stroke="none" stroke-width="4"/>
+<path d="M551 397v-32l7 -12h17l4 12v32Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="554" y="370" width="22" height="17" rx="1" fill="#3464BD" stroke="none" stroke-width="4"/>
+<path d="M586 397v-32l7 -12h17l4 12v32Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="589" y="370" width="22" height="17" rx="1" fill="#EDAB60" stroke="none" stroke-width="4"/>
+<path d="M621 397v-32l7 -12h17l4 12v32Z" stroke="#192F50" stroke-width="3" fill="white" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="624" y="370" width="22" height="17" rx="1" fill="#EDAB60" stroke="none" stroke-width="4"/>
+<path d="M501 398H670M501 452H670" stroke="#192F50" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="517" y="411" width="23" height="32" stroke="#B75C33" stroke-width="3" stroke-dasharray="5 5" fill="white"/>
+<rect x="552" y="411" width="23" height="32" stroke="#B75C33" stroke-width="3" stroke-dasharray="5 5" fill="white"/>
+<rect x="587" y="411" width="23" height="32" stroke="#B75C33" stroke-width="3" stroke-dasharray="5 5" fill="white"/>
+<path d="M510 462v8M660 462v8" stroke="#192F50" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="667" cy="438" r="40" fill="white" stroke="#192F50" stroke-width="4"/>
+<circle cx="667" cy="438" r="32" fill="#FFE5C1" stroke="none" stroke-width="4"/>
+<path d="M667 416v23l15 9" stroke="#AD4828" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="535" fill="#3464BD" font-family="Arial" font-size="55" font-weight="700" text-anchor="middle">98.6%</text>
+<text x="200" y="572" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">of actions met all</text>
+<text x="200" y="604" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">evidence requirements</text>
+<text x="200" y="636" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">before execution</text>
+<text x="200" y="687" fill="#192F50" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle">OR-Composite  100%</text>
+<text x="600" y="535" fill="#AD4828" font-family="Arial" font-size="55" font-weight="700" text-anchor="middle">31.8%</text>
+<text x="600" y="572" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">of actionable stockouts</text>
+<text x="600" y="604" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">received an adequate</text>
+<text x="600" y="636" fill="#192F50" font-family="Arial" font-size="27" font-weight="400" text-anchor="middle">order within 7 days</text>
+<text x="600" y="687" fill="#192F50" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle">OR-Composite  56.9%</text>
+</svg>

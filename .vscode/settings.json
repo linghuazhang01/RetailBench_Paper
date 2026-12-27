@@ -1,0 +1,4 @@
+{
+    // latexmk -pvc is the only builder; LaTeX Workshop only shows arxiv_main.pdf.
+    "latex-workshop.latex.autoBuild.run": "never"
+}
