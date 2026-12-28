@@ -1,0 +1,193 @@
+\section{Analysis}
+\label{sec:analysis}
+
+The performance gap between LLM agents and reference policies
+emerges primarily after evidence collection.
+We examine individual decision components
+(Section~\ref{sec:component_results}), stockout recovery
+(Section~\ref{sec:recovery}), and the relationship between
+process scores and business outcomes
+(Section~\ref{sec:association}).
+Intervention experiments further quantify the contribution
+of purchasing decisions to this gap
+(Section~\ref{sec:llm_intervention}).
+
+\subsection{Decision Components}
+\label{sec:component_results}
+
+Figure~\ref{fig:decision_components} in
+Appendix~\ref{appendix:evaluation} decomposes decision quality
+$S_3$ into supplier selection, pricing, and order quantity.
+Pricing consistently receives the highest scores across all
+seven LLMs, while supplier selection and order quantity
+reveal two recurring weaknesses.
+
+\paragraph{Supplier selection.}
+LLM agents frequently prioritize immediate procurement savings
+over product quality.
+The cheapest quote accounts for 55.7\% of their orders,
+compared with 11.8\% for OR-Composite.
+This preference coincides with a return rate more than twice
+that of OR-Composite (10.0\% versus 4.3\%).
+
+Supplier performance records further reveal a gap between
+evidence collection and purchasing decisions.
+Across 3{,}666 order lines with recently retrieved return
+rates differing by at least one percentage point across
+suppliers, agents overlook a supplier with a lower return
+rate in 44.0\% of cases.
+Switching to such a supplier would cost a median of just
+0.14\% of available cash.
+
+A controlled $2\times 2$ ablation on OR-Composite identifies
+customer ratings as the primary channel through which
+low-cost sourcing affects long-term profitability.
+Switching to the cheapest quote reduces final net worth
+by 89.0\%.
+Although procurement savings largely offset additional
+refunds, declining customer ratings depress subsequent
+demand, reducing gross sales from 377.2k to 206.9k.
+Removing the effect of ratings on demand eliminates this
+loss (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation}
+in Appendix~\ref{appendix:ablation}).
+
+\paragraph{Pricing.}
+LLM agents capture 64.0\% of the reference profit defined
+in Equation~\ref{eq:price}, compared with 79.7\% for
+OR-Composite and 84.9\% for the privileged heuristic.
+GLM-5.1 achieves the highest pricing score among LLMs at
+80.7\%, yet its order quantity score reaches only 15.8\%,
+and its mean survival is 56.1 days.
+This disparity illustrates how replenishment errors can
+undermine effective pricing.
+
+\paragraph{Order quantity.}
+LLM agents struggle to match replenishment quantities to
+anticipated demand, averaging 41.3\% on
+$S_3^{\mathrm{qty}}$ compared with 92.7\% for OR-Composite.
+Under-ordering accounts for 40.5\% of eligible order lines,
+far exceeding the 5.8\% attributed to over-ordering.
+
+These errors carry distinct operational costs.
+The stockout rate rises from 34.2\% for adequate orders
+to 44.5\% for undersized orders, while the expiration rate
+increases from 2.5\% to 17.0\% for oversized orders.
+
+\subsection{Stockout Response}
+\label{sec:recovery}
+
+Difficulties in calibrating replenishment quantities extend
+to stockout recovery.
+LLM agents average 20.9\% on $S_4$, compared with 56.9\%
+for OR-Composite and 85.8\% for the privileged heuristic.
+
+An analysis of 1{,}514 actionable stockouts reveals two
+recurring failures.
+LLM agents place incorrectly sized orders after 34.3\%
+of stockouts and place no new orders after another 41.9\%.
+Only 23.8\% of stockouts receive adequate replenishment.
+
+The consequences extend well beyond the initial stockout.
+Without a new order, sales recover primarily through
+previously scheduled deliveries, meeting only 12.6\% of
+estimated demand over the following seven days.
+An inadequate order raises this figure to 16.5\%, compared
+with 42.2\% following adequate replenishment
+(Table~\ref{tab:stockout_recovery} in
+Appendix~\ref{appendix:evaluation}).
+
+\subsection{Process Scores and Survival}
+\label{sec:association}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Score & All rollouts [95\% CI] & Within & Seeds \\
+\midrule
+Monitoring $S_1$ & $+0.56$ [$+0.35$, $+0.70$] & $+0.18$ & $0.89$ \\
+Evidence $S_2$ & $+0.57$ [$+0.34$, $+0.74$] & $+0.16$ & $0.90$ \\
+Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \\
+\quad Supplier & $+0.08$ [$-0.18$, $+0.34$] & $-0.26$ & $0.81$ \\
+\quad Pricing & $+0.29$ [$+0.03$, $+0.55$] & $+0.51$ & $0.91$ \\
+\quad Quantity & $+0.66$ [$+0.45$, $+0.81$] & $+0.67$ & $0.94$ \\
+Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Rank correlations between process scores and survival.}
+The All rollouts column reports Spearman's $\rho$ across
+57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
+intervals.
+Within reports correlations after subtracting model means
+for the six LLMs evaluated with multiple scaffolds.
+Seeds reports mean pairwise rank correlations across seeds.}
+\label{tab:survival_association}
+\end{table}
+
+Decision quality $S_3$ exhibits the strongest association
+with survival among the four process scores
+(Table~\ref{tab:survival_association}).
+After accounting for differences across models, its
+correlation rises to 0.73, while those of monitoring and
+evidence collection fall below 0.20.
+Among the three decision components, order quantity
+correlates most strongly with survival ($\rho=0.67$).
+For a given LLM, survival therefore tracks replenishment
+accuracy more closely than additional information gathering.
+
+Stockout response $S_4$ captures another aspect of inventory
+management, with a within-model correlation of 0.43.
+Timely replenishment can improve product availability while
+tying up substantial cash in unsold inventory.
+Of the 51 runs that end in bankruptcy, 26 retain positive
+net worth after accounting for inventory.
+Sustained operations therefore require agents to balance
+inventory availability with cash reserves.
+
+The contribution of supplier quality to business outcomes
+depends on replenishment levels.
+A $2\times 3$ ablation on OR-Composite reveals how these
+two decisions interact
+(Table~\ref{tab:t13_ablation} in
+Appendix~\ref{appendix:ablation}).
+Severe under-ordering leads to bankruptcy regardless of
+supplier quality.
+At intermediate replenishment levels, quality-based sourcing
+extends mean survival from 142 to 180 days.
+Once replenishment is sufficient, both sourcing policies
+survive for nearly 180 days, but choosing the cheapest
+supplier reduces final net worth by 91.7\%.
+Accurate replenishment thus helps sustain daily operations,
+while supplier quality becomes increasingly important for
+long-term profitability.
+
+\subsection{Interventions on LLM Ordering Decisions}
+\label{sec:llm_intervention}
+
+To quantify the individual and joint effects of these
+purchasing decisions, we conduct a $2\times 2$ intervention
+on DeepSeek-V4-Pro with ReAct across seeds 41--43
+(Table~\ref{tab:llm_intervention} in
+Appendix~\ref{appendix:llm_intervention}).
+The intervention adjusts order quantities, supplier selection,
+or both at the time of purchase.
+Information gathering, product assortment, pricing, and
+order timing remain under LLM control.
+
+Quantity calibration reduces the expiration rate from
+6.2\% to 1.6\% and extends mean survival from 147.0
+to 177.7 days.
+Improved supplier selection more than halves the return
+rate to 4.7\% and raises final net worth to 12{,}736.
+These improvements address complementary sources of
+operational losses.
+
+Combining both interventions enables all three runs to
+complete 180 days and raises mean final net worth to 52{,}418.
+The joint gain exceeds the sum of the individual gains
+by 26{,}463, indicating that accurate replenishment and
+better supplier selection reinforce each other.
+Together, these interventions close 55.2\% of the net worth
+gap between the original agent and OR-Composite.

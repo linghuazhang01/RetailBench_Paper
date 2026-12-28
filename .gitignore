@@ -1,0 +1,14 @@
+# LaTeX build artifacts (keep arxiv_main.bbl and figures/*.pdf)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.synctex*
+*.toc
+/arxiv_main.pdf
+build/
+.DS_Store
