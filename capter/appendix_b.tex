@@ -12,9 +12,11 @@ Every seven days, it estimates each supplier's return risk via the
 one-sided 95\% Jeffreys upper bound~\citep{brown2001interval} over the
 preceding 60 days of sold units $M_{jkt}$ and returns $R_{jkt}$:
 \begin{equation}
-\hat u_{jkt}=F^{-1}_{\operatorname{Beta}(R_{jkt}+\frac{1}{2},\,M_{jkt}-R_{jkt}+\frac{1}{2})}(0.95).
+\hat u_{jkt} = F^{-1}_{\operatorname{Beta}(a_{jkt},\,b_{jkt})}(0.95),
 \label{eq:jeffreys}
 \end{equation}
+where $a_{jkt}=R_{jkt}+\tfrac{1}{2}$ and
+$b_{jkt}=M_{jkt}-R_{jkt}+\tfrac{1}{2}$.
 If a SKU has no sold observations, $\hat u_{jkt}$ falls back to a
 hierarchical shrinkage estimate (pseudo-count $50$).
 Suppliers are ranked lexicographically by lowest $\hat u_{jkt}$, lowest
@@ -27,8 +29,9 @@ order up to $\bar S_j$ triggers whenever inventory position falls to
 $\min(s_j,\bar S_j)$:
 \begin{equation}
 \begin{aligned}
-s_j&=\lceil \mu_j H_j^{\mathrm{cov}}+z\sigma_j\sqrt{H_j^{\mathrm{cov}}}\,\rceil,\quad H_j^{\mathrm{cov}}=L_j+1+b,\\
-\bar S_j&=\min\bigl(\lceil s_j+\mu_j T_{\mathrm{cyc}}\rceil,\ \lceil\mu_j\ell_j\rceil\bigr),
+H_j^{\mathrm{cov}} &= L_j + 1 + b, \\
+s_j &= \bigl\lceil \mu_j H_j^{\mathrm{cov}} + z\sigma_j\sqrt{H_j^{\mathrm{cov}}}\,\bigr\rceil, \\
+\bar S_j &= \min\bigl(\lceil s_j + \mu_j T_{\mathrm{cyc}}\rceil,\ \lceil\mu_j\ell_j\rceil\bigr),
 \end{aligned}
 \label{eq:or_policy}
 \end{equation}
@@ -36,8 +39,10 @@ with safety factor $z=1.28$, buffer $b=2$ days, and cycle
 $T_{\mathrm{cyc}}=6$ days.
 Own-price elasticity $\hat\varepsilon_j$ is estimated from store sales
 and shrunk toward the category mean with weight $n/(n+30)$; retail
-prices follow the constant-elasticity markup
-$p_j=\frac{c_j}{1-\hat u_{jkt}}\cdot\frac{\hat\varepsilon_j}{\hat\varepsilon_j-1}$~\citep{phillips2021pricing}
+prices follow the constant-elasticity markup~\citep{phillips2021pricing}
+\[
+p_j = \frac{c_j}{1-\hat u_{jkt}}\cdot\frac{\hat\varepsilon_j}{\hat\varepsilon_j-1},
+\]
 clamped to historical bounds, falling back to the historical upper bound
 when $\hat\varepsilon_j\le 1.1$ and keeping current price if missing.
 Orders with non-positive expected margin are skipped, one day of rent

@@ -1,7 +1,12 @@
 \section{Environment Details and Demand Calibration}
 \label{appendix:simulator}
 
-\input{table/benchmark_comparison}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/retailbench_interaction.pdf}
+\caption{\textbf{Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent.}
+\label{fig:interaction}
+\end{figure*}
 
 \begin{table}[t]
 \centering
@@ -30,9 +35,9 @@ All agents and reference policies share these settings.
 \label{tab:env_setting}
 \end{table}
 
-Table~\ref{tab:benchmark_axes} compares RetailBench with related
-benchmarks, and Table~\ref{tab:env_setting} summarizes simulator
-parameters and provenance.
+Figure~\ref{fig:interaction} illustrates the agent--store interaction
+loop, and Table~\ref{tab:env_setting} summarizes simulator parameters
+and provenance.
 
 \subsection{Demand Estimation and Initialization}
 \label{appendix:estimation}
@@ -45,9 +50,9 @@ For each product $j$, store $s$, and calendar week $w$ (indexed from
 price terms:
 \begin{equation}
 \begin{aligned}
-\operatorname{logit}\!\Bigl(\frac{Y_{jsw}}{N_{sw}}\Bigr)
-&= \alpha_j + \xi_{jsw} \\
-&\quad + p_{jsw}\!\Bigl[\beta_j+\beta^s_j\sin\frac{2\pi w}{52}+\beta^c_j\cos\frac{2\pi w}{52}\Bigr],
+&\operatorname{logit}\!\Bigl(\frac{Y_{jsw}}{N_{sw}}\Bigr)
+= \alpha_j + \xi_{jsw} \\
+&\quad + p_{jsw}\!\Bigl[\beta_j+\beta^s_j\sin\tfrac{2\pi w}{52}+\beta^c_j\cos\tfrac{2\pi w}{52}\Bigr],
 \end{aligned}
 \label{eq:weekly_fit}
 \end{equation}
@@ -72,7 +77,7 @@ database.
 Because Dominick's records are weekly, we evaluate the weekly demand
 specification (Equations~\ref{eq:attraction}--\ref{eq:demand} without
 ratings, news, or $7\times$ scaling) on 38 held-out stores (M-set,
-84/96 SKUs with valid observations; Table~\ref{tab:t4_calibration}).
+84/96 SKUs with valid observations).
 Held-out replays closely match within-category shares (KS $=0.063$),
 week-to-week log changes (KS $=0.057\text{--}0.058$), centered
 distributional shapes (KS $=0.027\text{--}0.050$), and cross-product
@@ -81,16 +86,16 @@ own-price rank ordering under store splits ($\rho_s=0.738$).
 \subsection{Analytical Cross-Price Sensitivities}
 \label{appendix:cross_price}
 
-Let $w_{it}=A_{it}/\sum_{\ell\in V_{ct}}A_{\ell t}$ and
-$v_{it}=A_{it}^3/\sum_{\ell\in V_{ct}}A_{\ell t}^3$.
+Define $w_{it}=A_{it}/\sum_{\ell\in V_{ct}}A_{\ell t}$ and the cubic
+share $v_{it}=A_{it}^3/\sum_{\ell\in V_{ct}}A_{\ell t}^3$.
 For $i\ne j$ in $V_{ct}$, differentiating Equation~\ref{eq:demand}
 yields the analytical cross-price elasticity
 \begin{equation}
+\begin{aligned}
 \eta_{ji,t}
-=
-\frac{\partial\log\bar D_{jt}}{\partial\log p_{it}}
-=
-p_{it}\tilde\beta_{it}\!\left(\frac{v_{it}}{1+G_{ct}}-w_{it}\right).
+&= \frac{\partial\log\bar D_{jt}}{\partial\log p_{it}} \\
+&= p_{it}\tilde\beta_{it}\!\left(\frac{v_{it}}{1+G_{ct}}-w_{it}\right).
+\end{aligned}
 \label{eq:cross_elast}
 \end{equation}
 Since $\tilde\beta_{it}<0$, $\eta_{ji,t}>0$ (substitution) whenever
@@ -124,14 +129,16 @@ Each order locks in unit cost $c_b$ and batch quality
 $\theta_b=\theta_{j,k_b,t_b}$; multi-SKU orders arrive together after
 the maximum of independently uniform-sampled line lead times.
 Refund probability fits a degree-4 polynomial $P_4$ through
-$\{(1,0.30),(2,0.15),(3,0.10),(4,0.05),(5,0.02)\}$:
+$\{(1,0.30),\allowbreak(2,0.15),\allowbreak(3,0.10),\allowbreak(4,0.05),\allowbreak(5,0.02)\}$,
+giving
 $r_{\mathrm{ret}}(\theta_b)=\operatorname{clip}_{[0.02,0.30]}(P_4(\operatorname{clip}_{[1,5]}(\theta_b)))$
 (default $0.08$ if missing), paid at retail price without restocking.
 Independently, each sold unit generates a 1--5 star rating with
 probability $0.05$ from the exponentially tilted J-shaped distribution
 $P(R_b=m)\propto p_0(m)e^{\lambda_b m}$, where
-$p_0=(0.21,0.09,0.06,0.14,0.50)$ and $\lambda_b\in[-10,10]$ is found by
-bisection (50 steps, tol.\ $10^{-4}$) to approximate mean $\theta_b$.
+$p_0=(0.21,\allowbreak 0.09,\allowbreak 0.06,\allowbreak 0.14,\allowbreak 0.50)$
+and $\lambda_b\in[-10,10]$ is found by bisection (50 steps, tol.\
+$10^{-4}$) to approximate mean $\theta_b$.
 The category sales mapping $f_c^{\mathrm{rev}}$ in
 Equation~\ref{eq:review} is a degree-4 least-squares polynomial over
 $[0,5]$ (501 grid points) smoothing
@@ -162,7 +169,10 @@ At \texttt{end\_today}, settlement executes in order:
 (6) receive arriving orders (overflow enters waiting queue), deduct daily rent ($600$), compute net worth, and update the negative-cash counter.
 Net worth is
 \begin{equation}
-\mathrm{NW}_t=F_t+\sum_{b\in\mathcal{I}_t}c_b\max\!\Bigl(0,\,1-\frac{d_{bt}^{\mathrm{age}}}{\ell_b}\Bigr)+\sum_{o\in\mathcal{P}_t}C_o,
+\begin{aligned}
+\mathrm{NW}_t &= F_t + \sum_{b\in\mathcal{I}_t}c_b\max\!\Bigl(0,\,1-\frac{d_{bt}^{\mathrm{age}}}{\ell_b}\Bigr) \\
+&\quad + \sum_{o\in\mathcal{P}_t}C_o,
+\end{aligned}
 \label{eq:net_worth}
 \end{equation}
 summing cash $F_t$, linearly depreciated on-hand and waiting units
@@ -184,7 +194,7 @@ the 21 agent tools.
 \begin{figure*}[t]
 \centering
 \fbox{\begin{minipage}[t]{0.47\textwidth}
-\scriptsize\ttfamily
+\scriptsize\ttfamily\raggedright
 \textbf{Customer Review Synthesis Prompt}\\[3pt]
 You are a customer who bought the product below at a supermarket. Write \{n\} short reviews of it.\\[2pt]
 Product\\
@@ -207,7 +217,7 @@ Return one JSON object per line:\\
 \{"STAR": \{star\}, "CATEGORY": "\{category\}", "EMOTION": "\{sentiment\}", "DIMENSION": "\{aspect\}", "COMMENTS": "..."\}
 \end{minipage}}\hfill
 \fbox{\begin{minipage}[t]{0.47\textwidth}
-\scriptsize\ttfamily
+\scriptsize\ttfamily\raggedright
 \textbf{Market News Synthesis Prompt}\\[3pt]
 You are a news reporter. Write one news item that matches the attributes below.\\[2pt]
 News attributes\\

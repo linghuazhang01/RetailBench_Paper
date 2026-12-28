@@ -1,5 +1,5 @@
 RetailBench models supermarket management as a finite-horizon partially
-observable decision process (Figure~\ref{fig:interaction}).
+observable decision process (Figure~\ref{fig:interaction}, Appendix~\ref{appendix:simulator}).
 An agent manages 96 perishable stock-keeping units (SKUs) across 19
 categories for up to 180 trading days, aiming to grow net worth while
 keeping the store solvent.
@@ -211,8 +211,7 @@ L^{\max}_{jkt}
 \label{eq:qty}
 \end{equation}
 Coverage below $L^{\max}_{jkt}$ risks stockouts while exceeding
-$\ell_j$ risks expiration (e.g., at $\hat d_{jt}=10$,
-$\mathrm{IP}^{\mathrm{pre}}_a=20$, $L^{\max}_{jkt}=5$, and $\ell_j=30$.
+$\ell_j$ risks expiration.
 
 
 \paragraph{Stockout response ($S_4$).}

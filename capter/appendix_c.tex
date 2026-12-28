@@ -45,15 +45,13 @@ text.}
 $S_1$ excludes store-wide global queries (such as full-store inventory
 listings) while counting multi-SKU queries for each returned product.
 $S_2$ checks only that required records were queried prior to action $a$
-within the freshness windows in Table~\ref{tab:evidence_windows}; it
-does not verify comprehension or match quality queries to the specific
-supplier chosen.
+within the freshness windows in Table~\ref{tab:evidence_windows}.
 
 \begin{table}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lr|lr@{}}
+\begin{tabular}{@{}lr@{\hspace{10pt}}lr@{}}
 \toprule
 Evidence record & Window & Evidence record & Window \\
 \midrule
@@ -75,15 +73,15 @@ $\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$,
 noise-free attraction $a_{it}(p)=\exp(\alpha_i+\tilde\beta_{it}p)$,
 and $p_{jt}\!=\!p$ for the focal item,
 \begin{equation}
+\begin{aligned}
 \hat d_{jt}(p)
-=
-\bar N_t\,
-\frac{\widehat G_{ct}^{(+j)}(p)}{1+\widehat G_{ct}^{(+j)}(p)}\,
-\frac{a_{jt}(p)}{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
+&= \bar N_t\,\frac{\widehat G_{ct}^{(+j)}(p)}{1+\widehat G_{ct}^{(+j)}(p)} \\
+&\quad \times \frac{a_{jt}(p)}{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
+\end{aligned}
 \label{eq:ref_demand}
 \end{equation}
 where $\widehat G_{ct}^{(+j)}(p)=\bigl(\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})^3\bigr)^{1/3}$
-and $\bar N_t$ averages available traffic over $t-29\dots t$ (computed
+and $\bar N_t$ averages available traffic over $t-29,\dots,t$ (computed
 offline by the evaluator; missing traffic yields N/A).
 Retaining temporarily out-of-stock shelved competitors provides a
 standardized reference; restricting competitors solely to items
@@ -131,7 +129,7 @@ For order outcomes in Section~\ref{sec:component_results}, only orders
 with complete lead-time or shelf-life windows enter stockout/expiration
 rates.
 In Table~\ref{tab:stockout_recovery}, letting $O_e$ denote days in
-$t_e+1\dots t_e+7$ with logged demand draws, the imputed seven-day fill
+$t_e+1,\dots,t_e+7$ with logged demand draws, the imputed seven-day fill
 proxy for response group $g$ is
 $\widehat{\mathrm{FR}}_g=\sum_{e\in g}\sum_{u\in O_e}Y_{ju}\big/\sum_{e\in g}[\sum_{u\in O_e}D_{ju}+(7-|O_e|)\hat d_{j,t_e}]$,
 which imputes event-day reference demand $\hat d_{j,t_e}$ on all

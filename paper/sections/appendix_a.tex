@@ -83,6 +83,17 @@ The daily simulation introduces independent Gaussian
 noise $\epsilon_{jt}\sim\mathcal{N}(0,\sigma_j^2/25)$
 and uses historical daily customer traffic from Store~12,
 scaled by a factor of seven.
+Because Equation~\ref{eq:weekly_fit} estimates per-customer purchase
+probabilities from weekly totals, unscaled daily traffic yields a
+median of only 2 units sold per SKU per day, a regime where integer
+discretization and binomial sampling noise obscure demand shifts.
+Scaling daily Store~12 traffic by $7\times$ maps demand volume to a
+daily operating scale where median daily item sales rise from 2 to 16
+units, making day-to-day volume fluctuations from pricing,
+seasonality, ratings, and news clearly observable.
+In Equation~\ref{eq:demand}, $N_t$ enters expected demand strictly as a
+multiplicative factor, so this scaling leaves within-category sales
+shares, own-price elasticities, and cross-price elasticities unchanged.
 Each rollout starts on September 7, 1991, with empty
 inventory and shelves, retail prices sampled uniformly
 within historical bounds, and three months of historical

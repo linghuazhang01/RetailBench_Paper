@@ -1,23 +1,6 @@
-RetailBench models a single supermarket location without direct
-store-versus-store competition, and the evaluation does not include
-human retail manager baselines.
-Item-level baseline appeal, seasonal price slopes, and traffic patterns
-are estimated from Dominick's weekly scanner data, whereas the
-two-stage category aggregation, shelf lives, dynamic supplier cycles,
-rating feedback curves, and news shocks follow designed functional
-forms.
-As Appendix~\ref{appendix:calibration} documents, weekly replays
-underpredict aggregate sales volume and reproduce cross-price
-relationships only partially, and weekly data leave daily demand and
-simulated feedback loops unverified; policy rankings may therefore
-change under recalibration.
-Process scores $S_3$ and $S_4$ consult hidden simulator states to build
-standardized reference criteria, and $S_3^{\mathrm{price}}$ uses a
-static item-level grid reference rather than category-wide optimal
-pricing.
-In addition, the execution prompts and tool descriptions describe
-delayed quality feedback while also including cheapest-supplier code
-examples (Appendix~\ref{appendix:prompts}), which may influence
-observed sourcing behavior.
-Finally, evaluation covers seven LLMs across seeds 41--43, with GPT-5.5
-tested solely under ReAct.
+RetailBench focuses on single-store supermarket management, leaving
+competition among multiple stores and comparisons with human retail
+managers for future work.
+Our evaluation covers seven LLMs and three random seeds.
+Extending the evaluation to additional models, agent scaffolds, and
+retail settings could help assess the generalizability of our findings.

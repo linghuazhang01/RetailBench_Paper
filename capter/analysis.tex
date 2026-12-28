@@ -1,88 +1,143 @@
-The gap between LLM agents and reference policies opens primarily after
-evidence collection.
-We next analyze the three components of decision quality
-(Section~\ref{sec:component_results}), post-stockout recovery
-(Section~\ref{sec:recovery}), and how process scores associate with
-store survival and profitability (Section~\ref{sec:association}).
+The performance gap between LLM agents and reference policies
+emerges primarily after evidence collection.
+To understand how this gap develops, we examine individual
+decision components (Section~\ref{sec:component_results}) and
+agents' responses to stockouts (Section~\ref{sec:recovery}).
+We then relate these behaviors to survival
+(Section~\ref{sec:association}) and evaluate the effects of
+directly intervening in LLM purchasing decisions
+(Section~\ref{sec:llm_intervention}).
 
 \subsection{Decision Components}
 \label{sec:component_results}
 
-Figure~\ref{fig:decision_components} in Appendix~\ref{appendix:evaluation}
-decomposes $S_3$ into supplier selection, pricing, and replenishment
-quantity.
-Pricing ranks strongest across all seven LLMs, supplier selection
-clusters near the 20\% random baseline for most models, and order
-quantity exhibits the widest cross-model spread.
+Figure~\ref{fig:decision_components} in
+Appendix~\ref{appendix:evaluation} breaks down decision quality
+$S_3$ into supplier selection, pricing, and order quantity.
+Pricing receives the highest scores across all seven LLMs,
+while supplier selection remains close to the 20\% random
+baseline.
+Order quantity exhibits the largest variation across models.
 
 \paragraph{Supplier selection.}
-LLM agents place only 20.9\% of order lines with a top-quality supplier
-(20.0\% uniform-random baseline), and 16 of 19 archived trajectories
-score below random on continuous normalized quality (44.7\% versus
-55.7\%).
-Agents choose the cheapest quote on 55.7\% of lines versus 11.8\% for
-OR-Composite, coinciding with higher returns (10.0\% versus 4.3\%).
-Auditing all 5{,}172 logged order lines rules out cash distress and
-missing records: cheapest-quote sourcing holds at 51.1\% with
-$\ge$20{,}000 cash (56.2\% at 10{,}000--20{,}000), and across the
-70.9\% of lines (3{,}666/5{,}172) where the agent retrieved fresh
-return rates for $\ge$2 suppliers differing by $\ge$1\,pp, it still
-picks the cheapest quote on 56.5\% and overrides a strictly
-lower-return retrieved supplier on 44.0\% (GPT-5.5: 31.3\%, DeepSeek
-Plan-and-Act: 41.6\%, Kimi ReAct: 63.6\%), even though upgrading costs
-a median of 14.10 (0.14\% of cash; $<$1\% on 88.3\% of lines).
-In a controlled $2\times 2$ ablation on OR-Composite across seeds
-41--43 (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation},
-Appendix~\ref{appendix:ablation}), swapping only supplier selection to
-cheapest-quote cuts net worth by 89.0\% (94{,}333 to 10{,}334) while
-all seeds still reach day~180; severing the rating-to-demand link
-eliminates the loss (108{,}008 versus 106{,}177; interaction
-$+85{,}830$, 3/3 seeds), as wholesale savings ($-$37.5k) offset extra
-refunds ($+$35.1k) and rating-mediated demand erosion (gross sales
-377.2k to 206.9k) drives the collapse.
+LLM agents select a supplier offering the highest quality on
+only 20.9\% of order lines, close to the 20.0\% expected under
+uniform random selection.
+Their mean normalized supplier quality falls below the random
+baseline at 44.7\% versus 55.7\%.
+A preference for low prices accompanies this gap.
+Agents choose the cheapest quote on 55.7\% of order lines,
+compared with 11.8\% for OR-Composite, and record a return rate
+of 10.0\%, more than twice that of OR-Composite at 4.3\%.
+
+An analysis of 5{,}172 order lines shows that this preference
+persists even when agents have ample cash and access to supplier
+performance records.
+The cheapest quote accounts for 51.1\% of orders when cash
+reserves exceed or equal 20{,}000 and 56.2\% when reserves
+range from 10{,}000 to 20{,}000.
+Recent return rates were available to agents on 3{,}666 order
+lines (70.9\%) for which they had retrieved records from at
+least two suppliers whose return rates differed by at least
+one percentage point.
+Among these orders, agents still select the cheapest quote
+in 56.5\% of cases and pass over a supplier with a strictly
+lower observed return rate in 44.0\%.
+The latter proportion ranges from 31.3\% for GPT-5.5 to
+41.6\% for DeepSeek-V4-Pro with Plan-and-Act and 63.6\% for
+Kimi-K2.6 with ReAct.
+Switching to a supplier with a lower return rate costs a
+median of 14.10, equivalent to 0.14\% of available cash.
+The additional cost remains below 1\% of cash on 88.3\% of
+order lines.
+
+A controlled $2\times 2$ ablation on OR-Composite isolates
+the long-term cost of this sourcing preference across seeds
+41--43 (Tables~\ref{tab:channel_ablation}
+and~\ref{tab:t11_ablation} in
+Appendix~\ref{appendix:ablation}).
+Replacing its supplier selection rule with the cheapest
+quote reduces mean final net worth by 89.0\%, from 94{,}333
+to 10{,}334, although all three runs reach day~180.
+Lower procurement costs save 37.5k and largely offset the
+additional 35.1k in refunds.
+The larger loss arises as lower customer ratings depress
+subsequent demand, reducing gross sales from 377.2k to 206.9k.
+Removing the effect of ratings on demand eliminates the net
+worth penalty, with the cheapest-quote policy attaining
+108{,}008 compared with 106{,}177 for the original policy.
+The interaction effect averages $+85{,}830$ and remains
+positive across all three seeds.
 
 \paragraph{Pricing.}
-LLM agents capture 64.0\% of grid-selected reference profit on average
-under Equation~\ref{eq:price}, trailing OR-Composite (79.7\%) and the
-privileged heuristic (84.9\%).
-Across 3{,}341 price updates, 8.1\% price below refund-adjusted unit
-cost $\kappa_a$, and strong pricing cannot offset poor ordering:
-top-pricer GLM-5.1 (80.7\% pricing, 15.8\% quantity) survives just
-56.1 days.
+LLM agents capture 64.0\% of the reference profit defined in
+Equation~\ref{eq:price}, compared with 79.7\% for OR-Composite
+and 84.9\% for the privileged heuristic.
+Of the 3{,}341 price updates, 8.1\% set prices below the
+refund-adjusted unit cost $\kappa_a$.
+Even strong pricing performance offers limited protection
+against poor replenishment decisions.
+GLM-5.1 achieves the highest pricing score among LLMs at
+80.7\%, yet its order quantity score reaches only 15.8\%
+and its mean survival is 56.1 days.
 
 \paragraph{Order quantity.}
-Across eligible lines, 53.7\% satisfy Equation~\ref{eq:qty} (41.3\%
-rollout average versus 92.7\% for OR-Composite), while 40.5\%
-under-order below maximum lead time and 5.8\% exceed shelf life.
-Under-ordering is not merely a by-product of insolvency: it reaches
-59.6\% at $\ge$20{,}000 cash (34.1\% at 10{,}000--20{,}000) and
-persists in both cash-unconstrained 180-day LLM runs (23.7\% for
-GPT-5.5, min cash 9{,}832; 27.6\% for DeepSeek Plan-and-Act, min cash
-5{,}599).
-Under-ordered lines incur 44.5\% stockouts versus 34.2\% for adequate
-orders, whereas over-ordered lines incur 17.0\% expiration versus
-2.5\%.
+Across all eligible order lines, 53.7\% satisfy the quantity
+criterion in Equation~\ref{eq:qty}.
+Averaging over rollouts yields a score of 41.3\% for LLM
+agents, compared with 92.7\% for OR-Composite.
+Under-ordering accounts for most quantity errors.
+Orders covering less than the maximum delivery lead time
+constitute 40.5\% of eligible lines, while only 5.8\% exceed
+the product's shelf life.
+
+Under-ordering persists even when cash reserves are high.
+Its frequency reaches 59.6\% when agents hold at least
+20{,}000 in cash and 34.1\% when they hold between
+10{,}000 and 20{,}000.
+The two LLM runs that complete 180 days with ample cash
+throughout exhibit a similar pattern.
+GPT-5.5 under-orders on 23.7\% of eligible lines despite a
+minimum cash balance of 9{,}832.
+DeepSeek-V4-Pro with Plan-and-Act records an under-ordering
+rate of 27.6\% and a minimum balance of 5{,}599.
+
+These quantity errors carry distinct operational costs.
+Stockout rates rise from 34.2\% for adequate orders to
+44.5\% for undersized orders, while expiration rates increase
+from 2.5\% to 17.0\% for oversized orders.
 
 \subsection{Stockout Response}
 \label{sec:recovery}
 
-Across seeds 41--43, rollout-level $S_4$ averages 20.9\% for LLM agents
-versus 56.9\% for OR-Composite and 85.8\% for the privileged heuristic.
-To examine post-stockout consequences, Table~\ref{tab:stockout_recovery}
-in Appendix~\ref{appendix:evaluation} breaks down seven-day follow-up
-actions across 1{,}514 actionable events in the archived LLM
-trajectories alongside both reference policies across seeds 41--43.
-Adequate orders follow 23.8\% of these LLM stockouts versus 55.7\% for
-OR-Composite and 86.2\% for the privileged heuristic, while 34.3\%
-receive miscalibrated orders and 41.9\% receive no new order.
-Although 49.1\% of no-order events briefly resume sales (94.5\% via
-pre-stockout shipments), the imputed seven-day fill proxy reaches only
-12.6\% for no-order events and 16.5\% for inadequate orders versus
-42.2\% after adequate orders.
+The difficulty of calibrating order quantities extends to
+stockout recovery.
+Across seeds 41--43, LLM agents attain a mean rollout-level
+response score $S_4$ of 20.9\%, compared with 56.9\% for
+OR-Composite and 85.8\% for the privileged heuristic.
 
+Table~\ref{tab:stockout_recovery} in
+Appendix~\ref{appendix:evaluation} tracks the seven days
+following 1{,}514 actionable stockouts across LLM agents
+and both reference policies.
+LLM agents place adequate replenishment orders after only
+23.8\% of stockouts, well below the 55.7\% achieved by
+OR-Composite and 86.2\% by the privileged heuristic.
+Of the remaining events, 34.3\% of all stockouts receive
+orders with inadequate quantities and 41.9\% receive no
+new order.
+
+Sales briefly resume after 49.1\% of stockouts with no new
+order, largely because shipments placed before the stockout
+arrive in 94.5\% of these recoveries.
+Such recoveries meet only a small share of subsequent demand.
+The estimated seven-day fill rate averages 12.6\% without
+a new order and 16.5\% following an inadequate order,
+compared with 42.2\% following an adequate order.
 
 \subsection{Process Scores and Survival}
 \label{sec:association}
+
 \begin{table}[t]
 \centering
 \small
@@ -100,50 +155,137 @@ Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \
 Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Rank correlations between stage scores and survival.}
-All rollouts reports Spearman $\rho$ with survival days across 57
-rollouts (55 for $S_4$) and 95\% bootstrap confidence intervals.
-Within subtracts model means across the six multi-scaffold models, and
-Seeds reports mean pairwise rank correlation across seeds.}
+\caption{\textbf{Rank correlations between process scores and survival.}
+All rollouts reports Spearman's $\rho$ across 57 rollouts
+(55 for $S_4$) with 95\% bootstrap confidence intervals.
+Within reports correlations after subtracting the respective
+model means for the six LLMs evaluated with multiple scaffolds.
+Seeds reports the mean rank correlation across seed pairs.}
 \label{tab:survival_association}
 \end{table}
 
-Table~\ref{tab:survival_association} reports Spearman rank correlations
-between the four process scores and survival days across seeds 41--43.
-All four stage scores associate positively with survival with high
-cross-seed stability (0.74 to 0.94), led by decision quality $S_3$
-($\rho=0.68$).
-After subtracting model means to separate general model strength from
-action-level execution, correlations drop to 0.18 for $S_1$ and 0.16
-for $S_2$ while strengthening to $\rho=0.73$ for $S_3$, driven by order
-quantity ($\rho=0.67$).
-Within a given LLM, survival tracks routine order-quantity calibration
-far more closely than additional record retrieval.
+Table~\ref{tab:survival_association} examines how each stage
+of the decision process relates to survival.
+All four stage scores correlate positively with survival,
+and their rankings remain consistent across seeds, with
+cross-seed correlations ranging from 0.74 to 0.94.
+Decision quality $S_3$ exhibits the strongest association
+with survival ($\rho=0.68$).
 
-The near-zero overall ($+0.08$) and negative within-model ($-0.26$)
-association for $S_3^{\mathrm{sup}}$ reflects floor compression and
-solvency priority rather than irrelevance of sourcing quality.
-First, 42 of 57 LLM rollouts cluster in 12\%--24\% (and continuous
-quality shows equally weak survival association), leaving little
-variance among LLMs to rank survival.
-Second, a $2\times 3$ sourcing $\times$ order-sizing ablation on
-OR-Composite (seeds 41--43; Table~\ref{tab:t13_ablation},
-Appendix~\ref{appendix:ablation}) directly reproduces this pattern: at
-$0.25\times$ $(s,S)$ targets (severe under-ordering), quality sourcing
-cannot prevent bankruptcy (0/3 complete; 89.0 versus 83.7 days; net
-worth $-$2{,}017 versus $-$1{,}759, lower on 3/3 seeds); at
-$0.45\times$, it lifts survival from 142.0 (0/3) to 180.0 days (3/3)
-and net worth from $-$878 to 41{,}517; and at $1.00\times$, both
-survive (180.0 versus 179.7 days) while cheapest-quote sourcing erases
-91.7\% of net worth (96{,}007 to 8{,}014).
-Descriptively, mean $S_3^{\mathrm{sup}}$ and net worth rise together
-across the four 180-day policies (DeepSeek Plan-and-Act: 20.5\% /
-10.8k; GPT-5.5: 35.8\% / 21.9k; OR-Composite: 50.6\% / 96.4k;
-privileged heuristic: 100.0\% / 141.9k).
+Accounting for differences across models further separates
+decision quality from information gathering.
+Subtracting model means reduces the correlations for
+monitoring $S_1$ and evidence collection $S_2$ to 0.18
+and 0.16, respectively.
+The correlation for $S_3$ rises to 0.73, with order quantity
+showing the strongest association among its components
+($\rho=0.67$).
+For a given LLM, differences in survival therefore track
+the accuracy of routine replenishment decisions more closely
+than the extent of information gathering.
 
-Stockout response $S_4$ associates moderately with survival
-($\rho=0.41$ overall, $\rho=0.43$ within models) because insolvency
-stems from cash exhaustion, allowing aggressive ordering within shelf
-life to raise $S_4$ while trapping cash in unsold stock (26 of 51
-bankrupt runs end with positive inventory net worth); the six 180-day
-completions average 34.3\% on $S_4$ versus 19.2\% for incomplete runs.
+Supplier selection exhibits a different pattern.
+Its correlation with survival is close to zero across
+rollouts ($\rho=0.08$) and negative within models
+($\rho=-0.26$).
+Limited variation in sourcing quality contributes to this
+weak association.
+Of the 57 LLM rollouts, 42 achieve supplier selection scores
+between 12\% and 24\%, with a similar concentration in
+continuous quality scores.
+
+The effect of supplier selection on survival also depends
+on order quantity.
+A $2\times 3$ ablation on OR-Composite varies the sourcing
+policy and replenishment targets across seeds 41--43
+(Table~\ref{tab:t13_ablation} in
+Appendix~\ref{appendix:ablation}).
+At $0.25\times$ the original $(s,S)$ targets, severe
+under-ordering leads to bankruptcy in all runs.
+Quality-based sourcing extends mean survival from 83.7 to
+89.0 days, while final net worth remains negative under
+both policies at $-1{,}759$ and $-2{,}017$, respectively.
+
+At $0.45\times$ the original targets, supplier quality
+becomes critical to survival.
+Switching from the cheapest quote to quality-based sourcing
+raises mean survival from 142.0 to 180.0 days and final net
+worth from $-878$ to 41{,}517.
+All three runs complete the full horizon under quality-based
+sourcing, compared with none under cheapest-quote sourcing.
+At the original replenishment targets, both policies survive
+for nearly 180 days on average (180.0 versus 179.7).
+The difference shifts to profitability, as choosing the
+cheapest quote reduces final net worth by 91.7\%, from
+96{,}007 to 8{,}014.
+
+The four policies represented among 180-day completions
+show a similar relationship between sourcing quality and
+final net worth.
+DeepSeek-V4-Pro with Plan-and-Act and GPT-5.5 achieve mean
+supplier selection scores of 20.5\% and 35.8\%, with final
+net worth of 10.8k and 21.9k, respectively.
+OR-Composite and the privileged heuristic score 50.6\%
+and 100.0\%, with corresponding net worth of 96.4k
+and 141.9k.
+
+Stockout response $S_4$ shows a more moderate association
+with survival, with correlations of 0.41 overall and
+0.43 within models.
+A timely replenishment order can improve $S_4$ while
+committing substantial cash to inventory that remains unsold.
+Among the 51 runs that end in bankruptcy, 26 retain positive
+net worth after accounting for inventory.
+Maintaining sufficient cash reserves therefore remains
+essential even when agents respond promptly to stockouts.
+The six runs that complete 180 days average 34.3\% on
+$S_4$, compared with 19.2\% for incomplete runs.
+
+\subsection{Interventions in LLM Purchasing Decisions}
+\label{sec:llm_intervention}
+
+The preceding analyses suggest that order quantity and
+supplier selection affect complementary aspects of retail
+performance.
+To measure their individual and joint effects, we conduct
+a $2\times 2$ intervention on DeepSeek-V4-Pro with ReAct
+across seeds 41--43 (Table~\ref{tab:llm_intervention} in
+Appendix~\ref{appendix:llm_intervention}).
+A wrapper around \texttt{place\_order} adjusts order quantities
+using $(s_j,\bar S_j)$, selects suppliers using
+$\hat u_{jkt}$, or applies both adjustments.
+The LLM retains control over information gathering, product
+assortment, pricing, and order timing.
+
+Adjusting order quantities alone raises
+$S_3^{\mathrm{qty}}$ from 61.5\% to 89.4\% while
+$S_3^{\mathrm{sup}}$ remains at 19.3\%.
+The expiration rate falls from 6.2\% to 1.6\%, and mean
+survival increases from 147.0 to 177.7 days.
+Two of the three runs complete the full horizon, compared
+with none before the intervention.
+Final net worth rises from $-1{,}737$ to 11{,}482,
+although the return rate remains high at 9.9\%.
+
+Adjusting supplier selection alone produces a complementary
+improvement.
+The supplier selection score rises from 18.7\% to 49.2\%,
+and the return rate falls by more than half to 4.7\%.
+Order quantity accuracy changes little at 63.1\%, leaving
+the expiration rate at 5.8\%.
+Only one of the three runs reaches day~180, with mean
+survival of 165.3 days and final net worth of 12{,}736.
+
+Combining both adjustments enables all three runs to
+complete 180 days and raises mean sales volume to 178.6k
+units.
+Final net worth reaches 52{,}418, an improvement of
+54{,}155 over the original agent and 2.4 times the net
+worth of GPT-5.5.
+The joint improvement exceeds the sum of the individual
+gains by 26{,}463, indicating that better sourcing and
+more accurate replenishment reinforce each other.
+Together, the two interventions close 55.2\% of the gap
+to OR-Composite, whose mean final net worth is 96{,}383.
+The remaining 44.8\% of the gap persists under
+LLM-controlled assortment, pricing, and order timing.

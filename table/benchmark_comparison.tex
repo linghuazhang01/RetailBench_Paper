@@ -27,9 +27,9 @@ STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception} & \xmark & \cmark & \cm
 \bottomrule
 \end{tabular*}
 \caption{\textbf{Comparison of RetailBench with related business and inventory benchmarks.}
-Store Operations covers retail pricing (Price), sourcing under unobserved supplier quality or reliability (Source), replenishment (Restock), multi-period expiration (Expiry), and cash-flow solvency (Cash).
-Demand Modeling covers product-level real-sales calibration (Sales; \pmark{} macro or catalog calibration), whether changing one product's price can affect another item's demand in the same store (Cross-price; \pmark{} shared category capacity cap), quality-driven rating feedback affecting demand (Review), and external shocks (Events).
-Agent Evaluation lists non-LLM reference policies (Visible uses observable records, Param.\ uses generative parameters, Priv.\ uses hidden state, Sub-task uses bargaining bounds, Hindsight uses realized outcomes) and process metrics for evidence gathering (Evid.), action decisions (Decis.), and stockout response (Stock.).
+\emph{Store Operations} covers pricing, sourcing under unobserved supplier quality/reliability (Source), replenishment, expiration, and cash-flow solvency.
+\emph{Demand Modeling} covers product-level real-sales calibration (Sales; \pmark{} macro/catalog), within-store cross-price effects (\pmark{} shared category cap), quality-driven rating feedback (Review), and external shocks.
+\emph{Agent Evaluation} lists non-LLM reference policies (Vis.: observable records; Param.: generative parameters; Priv.: hidden state; Sub-task: bargaining bounds; Hindsight: realized outcomes) and process metrics for evidence, decisions, and stockout response.
 Symbols: \cmark{} supported, \pmark{} partial, \xmark{} absent.}
 \label{tab:benchmark_axes}
 \vspace{-2mm}
