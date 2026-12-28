@@ -1,1554 +1,1486 @@
 # RetailBench 独立审稿报告
 
-**Reviewer**　Codex 6.3 Astra  
-**Round**　iter-01 · 首轮全面审稿  
-**Target**　ACL Long Paper · Benchmarks, Environments & Evaluation
+**Reviewer**：Codex 6.3 Astra  
+**Round**：`iter-01`，首轮全面审稿  
+**Venue**：ACL Rolling Review，Long Paper，Benchmark / Environments & Evaluation
 
-| 评分维度 | 当前评分 | 判断 |
+## 一、总体评价
+
+| 评分维度 | 当前评分 | ACL Main 目标 |
+|---|---:|---:|
+| Soundness | 2.5 / 5 | 4 |
+| Excitement | 3.5 / 5 | 4 |
+| Presentation | 3 / 5 | 4 |
+| Reproducibility | 2.5 / 5 | 4 |
+| **Overall** | **2.5 / 5** | **4** |
+| Confidence | 4 / 5 | — |
+
+**当前档位为 Borderline Findings，收敛状态为 `NEEDS_REVISION`。**
+
+RetailBench 研究了一个有价值的问题。长期经营任务中的失败，究竟发生在信息获取、决策制定，还是后续纠错阶段？这比单独报告 Agent 能否经营一家商店更有研究价值。
+
+本文已经具备一篇有竞争力的 Benchmark 论文的基本构件，包括真实交易数据拟合、具有延迟反馈的模拟环境、可执行的参考策略、细粒度轨迹指标，以及针对供应商选择和补货策略的干预实验。特别是 Appendix D 中关闭 rating-to-demand channel 的实验，有潜力成为全文最有解释力的科学发现。
+
+目前影响录用的核心问题有三个。
+
+1. **四阶段指标尚不能支撑全文最重要的诊断结论。** 四个分数使用不同分母、不同难度的判据和不同信息集合，分数逐级降低不能证明信息向决策的转化失败。
+2. **LLM 轨迹上的相关性与 OR-Composite 上的干预结果被合并为同一个因果结论。** 现有证据能够分别支持行为描述和模拟器机制分析，尚不足以确定 LLM 破产的原因。
+3. **环境的交易数据拟合与实际经营实验之间仍有显著距离。** 特别是模拟销量仅达到真实销量的 42%–45%，正式实验又使用七倍客流，直接影响租金压力、库存周转和生存难度。
+
+本轮我检查了审稿包中的 `paper.txt`、全部章节和表格 LaTeX 源码，并核对了公开论文全文。遵守只读和双盲约束，没有访问匿名代码链接、作者项目或审稿包外的本地文件。图表审查依据编译稿的文字层与 LaTeX 排版信息，未对配图 PDF 进行额外图像渲染，因此涉及字号、颜色和实际视觉重叠的判断保留这一限制。
+
+未发现 `\tbd{}` 或其他待填实验结果占位符。
+
+---
+
+# 二、值得保留的贡献
+
+### 1. 联合经营环境具有明确的研究价值
+
+`tex/sections/environment_construction.tex:L14-104`
+
+本文把价格、同品类需求竞争、库存、供应商动态质量、退款、评分和后续需求连接起来。这个组合允许研究单个决策如何通过库存和顾客反馈影响数周后的经营结果。
+
+例如，低价采购可能提高即时现金余额，同时通过商品质量降低未来销售。这种跨时间的权衡适合检验长期 Agent 能力。
+
+### 2. 将普通参考策略与特权参考策略分开是正确方向
+
+`tex/sections/appendix_b.tex:L4-133`
+
+OR-Composite 使用历史退货信息、需求估计和补货规则，privileged heuristic 可以读取当前隐藏质量。二者能够帮助研究者区分可观测信息条件下的经营表现和额外状态信息所能带来的收益。
+
+目前需要进一步证明信息公平性，并控制两者同时改变的策略组件。
+
+### 3. Rating feedback 消融比主文强调的相关性更有说服力
+
+`tex/sections/appendix_d.tex:L68-107,L168-198`
+
+在 OR-Composite 中开启评分反馈时，质量优先策略的净资产为 94,333，最低报价策略为 10,334。关闭该反馈后，两者分别为 106,177 和 108,008。
+
+这个实验提供了明确的机制对照。十个环境种子的扩展结果也增强了证据。
+
+建议把这一结果提升到正文核心位置，减少对其他未经干预验证的因果解释的依赖。
+
+---
+
+# 三、相关工作与新意核查
+
+## 3.1 最接近的已有工作
+
+以下文献均已打开论文全文并阅读有关环境、方法、指标或实验的段落。
+
+| 工作 | 已经覆盖的内容 | RetailBench 的实际增量 |
+|---|---|---|
+| [AI Agents for Inventory Control: Human-LLM-OR Complementarity](https://arxiv.org/pdf/2602.12631)，arXiv 2026，首次公开 2026-02-13 | 多周期库存控制、真实与合成需求、OR 对照、LLM 与 OR 分工实验 | 多 SKU、内生价格需求、供应商质量、现金生存和易腐库存的联合控制 |
+| [CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies](https://arxiv.org/pdf/2606.16613)，arXiv 2026，首次公开 2026-06-15 | 易腐库存、供应差异、价格弹性、天气事件、顾客忠诚度、经营约束和规则策略 | 同一商店内部的商品需求交互、交易拟合的价格响应、批次质量和评分反馈 |
+| [STOCKTAKE: Measuring the Gap Between Perception and Action in LLM Agents with a Fair Oracle](https://arxiv.org/pdf/2607.13618)，arXiv 2026，首次公开 2026-07-15 | 隐状态库存控制、可观测证据、诊断与行动的区分、Bayes-filter reference、正确诊断条件下的缺货率 | 多产品定价、信息获取日志、供应商选择和补货行为的联合审计 |
+| [MerchantBench: Benchmarking LLM Agents for Long-Term Coherence in E-Commerce Operations](https://arxiv.org/pdf/2607.28956)，arXiv 2026，首次公开 2026-07-31 | 真实商品需求记录、供应商异常、价格控制、资金管理、延迟订单结果和评分影响未来需求 | 预先持有库存、主动补货、易腐损耗及店内商品竞争 |
+
+四篇均为 `full_text`。没有发现一篇已核查工作完整覆盖本文全部设计，因此我不判定存在 `subsumes_ours`。
+
+但本文关于过程诊断、真实数据经营、供应商反馈的多个单独贡献，已经分别存在非常直接的近邻。当前最值得主张的新意是这些机制的联合设计，以及联合设计允许开展哪些既有 Benchmark 难以开展的实验。
+
+## 3.2 顶会锚点选择
+
+### Anchor A — Market-Bench，ACL 2026 Main
+
+[Market-Bench: Benchmarking Large Language Models on Economic and Trade Competition](https://aclanthology.org/2026.acl-long.1853/)  
+[论文全文](https://aclanthology.org/2026.acl-long.1853.pdf) · [官方 Main 录用名单](https://2026.aclweb.org/program/accepted_papers/)
+
+该文首次于 [2026-04-07 公开](https://arxiv.org/abs/2604.05523)，与本文直接共享零售采购、定价、资金限制、经营轨迹和多维评价问题。
+
+- Introduction 明确提出语言行为和数值决策如何共同影响销售。
+- §3.1–3.6 分别定义采购、购买、信息结构、策略目标和轨迹。
+- §4.1–4.3 提供环境初始化、重复实验和经营指标分析。
+- Appendix C–D 解释指标定义及替换不稳定传统指标的原因。
+
+该工作也存在局限，例如主实验环境配置比较单一，对部分模型差异的解释偏强。因此不应作为满分样板。
+
+### Anchor B — INVESTORBENCH，ACL 2025 Main
+
+[INVESTORBENCH: A Benchmark for Financial Decision-Making Tasks with LLM-based Agent](https://aclanthology.org/2025.acl-long.126/)  
+[论文全文](https://aclanthology.org/2025.acl-long.126.pdf) · [官方 Main 录用名单](https://2025.aclweb.org/program/main_papers/)
+
+该文同样研究真实数据驱动、部分可观测、具有持续状态的 Agent 经济决策。
+
+- §2.1–2.2 区分观察、记忆、行动和评价目标。
+- §3.2–3.3 交代数据来源、时间划分与评价指标。
+- §4.1 给出模型版本、重复实验和结果选择规则。
+- Appendix A、G 展示记忆参数与具体决策实例。
+
+其经营环境的内生反馈弱于 RetailBench，适合作为实验协议清晰度与任务形式化的锚点。
+
+| 论文 | Soundness | Excitement | Presentation | Reproducibility | Overall |
+|---|---:|---:|---:|---:|---:|
+| Market-Bench | 3.5 | 4 | 3.5 | 4 | 4 |
+| INVESTORBENCH | 3.5 | 3.5 | 3.5 | 4 | 4 |
+| **RetailBench** | **2.5** | **3.5** | **3** | **2.5** | **2.5** |
+
+以上为我使用 ARR 尺度给出的独立锚点评分。官方来源确认了两篇均为 Main Conference 长文，未核实到具体公开审稿分数或 oral / poster 分类，因此不推断这些信息。
+
+---
+
+# 四、CRITICAL 问题
+
+## C1 · CRITICAL [CONTENT] 四个阶段的分数差异不能证明信息到行动的转化失败
+
+**位置**
+
+- `tex/sections/environment_construction.tex:L130-240`
+- `tex/sections/experiment.tex:L40-68`
+- `tex/sections/abstract.tex:L13-23`
+- `tex/sections/analysis.tex:L1-6`
+- `tex/sections/conclusion.tex:L7-9`
+
+**根因**
+
+全文最重要的经验结论来自以下分数序列。
+
+| 指标 | LLM 均值 | 实际统计单位 |
 |---|---:|---|
-| Soundness | 2.5 / 5 | 核心实验有价值，但诊断结论和因果归因超出证据 |
-| Excitement | 3.5 / 5 | 环境机制组合有新意，部分诊断思想已有直接近邻 |
-| Presentation | 3.0 / 5 | 主线清楚，分析过密，图表和措辞存在实质性问题 |
-| Reproducibility | 2.5 / 5 | 附录较丰富，但随机性、样本来源和关键机制尚无法充分复核 |
-| **Overall** | **2.5 / 5** | **Borderline Findings** |
-| Confidence | 4 / 5 | 对主要证据缺口和评分判断有较高把握 |
-| 收敛状态 | **NEEDS_REVISION** | 建议继续实质性修改 |
+| \(S_1\) | 75.4% | 前一日售出商品的次日查询覆盖率 |
+| \(S_2\) | 68.0% | 已执行订单或价格更新的记录检索合规率 |
+| \(S_3\) | 42.1% | 三种异质决策评分的等权平均 |
+| \(S_4\) | 20.9% | 满足筛选条件的缺货事件中的合规补货率 |
 
-本轮共识别 **3 个 CRITICAL、13 个 MAJOR、12 个 MINOR** 问题。最重要的修改集中在诊断指标的有效性、实验样本口径和从参考策略向 LLM 行为的因果外推。
+这四个分数具有不同的：
 
-审稿仅使用审稿包内的论文材料及公开学术文献。没有访问论文所链接的代码、项目主页或额外实验记录，没有修改任何文件。正文严格结束于 PDF 第 8 页，Limitations 从第 9 页开始，符合给定篇幅限制。未发现 `\tbd{}` 待填结果。
+- 统计对象；
+- 条件事件；
+- 评分难度；
+- 随机基线；
+- 可用信息；
+- 缺失值处理方式。
 
----
+因此，不能把 75.4% 到 20.9% 的变化解释为同一条决策链上逐步流失的能力。
 
-# 一、总体评价
+例如，一个 Agent 可以查询所有商品并取得很高的 \(S_1\)，而供应商选择评分要求其命中无法直接观察的最高实时质量。即使 Agent 合理使用全部可见信息，两个分数也可能存在很大差距。
 
-## 1. 我认为论文真正有价值的贡献
+这里尤其需要对照 STOCKTAKE。其 §4、Equation (2) 和 §5 的分析直接计算正确识别风险条件下仍然缺货的概率，并讨论风险严重程度带来的混淆。[STOCKTAKE 全文](https://arxiv.org/pdf/2607.13618)
 
-RetailBench 试图回答一个比普通长周期 Agent Benchmark 更具体的问题。
+本文目前缺少同样关键的条件化分析。
 
-> 当 Agent 已经获得经营所需的数据，为什么仍然无法持续经营？
+**修改建议**
 
-论文构建了一个具备 96 个 SKU、19 个类别、180 日经营周期的部分可观察环境，并把需求、采购、客户评价、退货、库存损耗和现金流联系起来。这种设计有三个值得保留的特点。
+优先使用已有完整轨迹进行联合统计。
 
-1. **经营决策具有内生反馈。** 供应商质量影响退货和评价，评价进一步影响销售。采购决策因此具有跨期后果。
-2. **有经济意义明确的非 LLM 参考策略。** OR-Composite 提供了比单纯比较 LLM 排名更有解释力的参照。
-3. **已经进行了相当有价值的机制干预。** Appendix D 的 sourcing × rating feedback 和 sourcing × order sizing 两组 factorial experiments，特别是扩展到 10 个环境种子的 rating-feedback interaction，是全文最有说服力的证据之一。
+对同时满足 \(S_2\) 和某一 \(S_3\) 组件评价条件的动作，分别报告：
 
-目前最值得发表的发现，是**在本文设计的经营环境中，补货水平会改变供应商质量的经济价值，而评价反馈显著放大低价采购的长期损失**。
+\[
+\Pr(Q_a=1\mid E_a=1),\qquad
+\Pr(Q_a=1\mid E_a=0),
+\]
 
-这一发现比“当前 LLM 很难完成长周期经营”更有研究价值。
+其中 \(E_a\) 表示动作前检索了所有必要信息，\(Q_a\) 表示该动作满足对应决策判据。
 
-## 2. 当前版本的核心问题
+价格组件使用条件均值：
 
-论文希望建立下面这条完整的证据链。
+\[
+\mathbb E[S_{3,a}^{\mathrm{price}}\mid E_a=1].
+\]
 
-| 推理环节 | 当前证据 | 审稿判断 |
-|---|---|---|
-| 真实交易拟合能够提供有意义的经营环境 | Weekly replay、KS、价格系数比较 | 部分支持 |
-| Agent 确实取得了决策需要的信息 | \(S_1,S_2\) 查询记录 | 支持记录访问，无法证明信息理解与实际使用 |
-| Agent 的主要困难发生在决策执行阶段 | \(S_1\) 至 \(S_4\) 均值比较 | 指标不可直接跨阶段比较 |
-| 补货数量错误决定早期存活 | 生存相关性、OR 策略缩放实验 | 支持关联和环境机制，无法识别 LLM 层面的因果效应 |
-| 低价采购通过评价造成长期损失 | OR 的 \(2\times2\) 干预 | 对 OR 干预有较强支持 |
-| 上述诊断能够稳定解释不同模型和 scaffold 的失败 | 57 条 rollout、19 条完整存档 | 样本来源、预算和统计依赖关系尚未解决 |
+至少按模型、动作类型、库存压力和现金区间分层，并报告有效动作数和 rollout 聚类的不确定性。
 
-换句话说，**环境论文的基础已经具备，诊断论文的证据链仍存在断点**。这是当前版本距离 ACL Main 最主要的差距。
+若有条件，再增加信息直接提供实验，衡量绕过检索后决策质量的变化。**[NEED-NEW-EXPERIMENT]**
 
----
+在补齐分析前，建议将核心结论改为：
 
-# 二、公开文献核查与新意定位
+> Several agents retrieved most required records but achieved substantially lower scores on sourcing and replenishment. These scores measure different aspects of agent behavior and motivate an action-level analysis of how agents use retrieved information.
 
-以下文献均实际打开全文，并阅读与本文对应的方法、实验和分析部分。文献定位及访问类型也统一记录在文末评分卡中。
-
-## 2.1 最直接的已有工作
-
-| 近邻工作 | 已经覆盖的能力 | RetailBench 的实际增量 |
-|---|---|---|
-| [STOCKTAKE](https://arxiv.org/pdf/2607.13618)，arXiv 2026-07-15，§§3–5，full_text | 26 周库存经营、隐藏供应商状态、异常识别、同观测参考策略、knowing-doing gap | 多 SKU 定价、评价反馈、内生需求、直接基于工具轨迹的证据审计 |
-| [AutoVend](https://arxiv.org/pdf/2610.36980)，arXiv 2026-10-27，§§3–5，full_text | 180 日经营、真实销售校准、产品竞争、库存过期、规则补货基线、经营过程诊断 | SKU 季节性价格斜率、动态供应商质量、评价影响未来需求、四类轨迹指标 |
-| [E-Commerce Bench](https://arxiv.org/pdf/2608.30730)，arXiv 2026-08-31，§§3.4–3.7，full_text | 商品采购、价格、品类容量竞争、供应商缺陷、退货、商店声誉影响需求 | 商品级评价反馈、交易拟合的季节性价格响应、易腐库存、基于隐藏状态的执行审计 |
-| [AI Agents for Inventory Control: Human-LLM-OR Complementarity](https://arxiv.org/pdf/2602.12631)，arXiv 2026-02-13，§§3–4，full_text | InventoryBench、真实销售实例、随机交货期、OR 基线及 OR 与 LLM 协作 | 多商品内生需求、采购与零售价格联合控制、评价与现金流反馈 |
-
-**没有发现一篇已经完整覆盖本文核心机制组合的工作。** 我不会给出 `subsumes_ours` 判断。
-
-但是，论文目前对若干单项贡献的表述过于宽泛，尤其是 process-level diagnosis 和 data-grounded long-horizon retail management。
-
-### 2.2 STOCKTAKE 对新意定位的影响最大
-
-STOCKTAKE 的 §4 明确构造了两个参考策略，并记录 Agent 对隐藏经营压力的判断。在 §5 中，它进一步分析 Agent 已识别风险却仍发生缺货的情况，同时讨论异常严重程度对该指标的混淆。
-
-因此，以下思想已有非常直接的先例。
-
-- 经营结果不足以定位失败原因。
-- Agent 识别问题和 Agent 采取正确行动是两个不同的问题。
-- 通过同一信息约束下的参考策略衡量决策差距。
-- 在库存控制任务中分析识别能力与执行结果的分离。
-
-RetailBench 相对它更有价值的差异是**通过工具访问记录和多个经营决策的结构化审计，在内生需求环境中研究执行偏差**。
-
-需要特别注意，STOCKTAKE 使用显式 rationale 作为认知证据，而当前论文主要使用工具访问记录。两者测量的对象不同，本文不宜直接把工具访问解释为更完整的认知诊断。
-
-### 2.3 AutoVend 是必须讨论的直接近邻
-
-AutoVend 的 §3.2–3.3 已经包含真实销售校准的吸引力模型、商品之间的份额竞争、库存效应和价格响应。其 §5 还讨论定价表现、缺货暴露、长期经营变化及执行成本。
-
-更值得借鉴的是，该工作在需求验证中同时比较了 naive 和 persistence references，并开展模型组件消融。
-
-RetailBench 的需求拟合具有更细的季节性价格结构和供应商质量反馈。论文应突出这些具体差异，同时解释为什么新的结构有助于测量 Agent 能力。
-
-### 2.4 已引用工作的描述也需要修正
-
-[CoffeeBench](https://arxiv.org/pdf/2606.16613) 在 §3.4 明确将消费者需求分配给两个零售商，分配受到价格和品牌忠诚度影响。某个零售商缺货时，消费者会转向另一个零售商。
-
-因此，本文可以说该工作没有建模同一商店内基于交易拟合的商品间价格效应，但不能让读者理解成其需求完全独立、仅由单一价格决定。
-
-E-Commerce Bench 的 §3.4.3–3.4.5 同样已经包含品类竞争和退货影响声誉、声誉影响后续需求的闭环。
-
-**建议把论文的 novelty statement 收紧到具体机制和测量对象上。**
-
-可直接改写为：
-
-> RetailBench combines transaction-estimated seasonal price responses with within-category demand interactions and supplier-dependent rating feedback. Its trajectory metrics relate record access and individual operating decisions to subsequent inventory and financial outcomes.
+同时将 *four-stage* 在不涉及实际流程顺序的地方改为 *four process metrics*，避免暗示四个条件概率能够直接串联。
 
 ---
 
-# 三、CRITICAL 问题
-
-## C1　[CONTENT] 核心因果结论超出了 LLM 实验能够识别的范围
+## C2 · CRITICAL [CONTENT] 将 OR 策略干预结果外推为 LLM 破产与盈利的因果解释
 
 **位置**
 
 - `tex/sections/abstract.tex:L19-23`
 - `tex/sections/introduction.tex:L95-101,L117-122`
-- `tex/sections/analysis.tex:L119-145`
-- `tex/sections/appendix_d.tex:L116-132`
-- `tex/sections/conclusion.tex:L8-12`
+- `tex/sections/analysis.tex:L25-46,L61-68,L114-152`
+- `tex/sections/appendix_d.tex:L168-231`
 
-### 问题根因
+**根因**
 
-论文反复使用了下列强因果表述。
+摘要和 Introduction 使用了非常强的因果动词：
 
 > miscalibrated order quantities govern early survival
 
 > Order-sizing errors determine whether agents stay solvent
 
-然而，本文真正拥有的证据分为两类。
+现有证据分别是：
 
-第一类是 LLM 的观察性数据。Table 2 表明，订单数量合规率与存活天数的整体 Spearman 相关系数为 0.66，去除模型均值后的相关系数为 0.67。
+1. LLM 轨迹中订单数量评分与生存天数相关，整体 \(\rho=0.66\)，模型内 \(\rho=0.67\)。
+2. 使用 OR-Composite 的 \(2\times3\) 干预实验，同时缩放 reorder point 和 order-up-to target。
+3. 使用 OR-Composite 的 \(2\times2\) 干预实验，改变供应商规则和评分反馈。
 
-第二类是对 OR-Composite 的策略干预。Table 12 证明修改该参考策略的补货目标可以改变其存活情况。
+这些结果能够证明模拟器内某些 OR 策略对补货阈值和采购规则敏感。
 
-二者共同支持补货决策在环境中很重要，但没有证明 LLM 的早期失败由补货数量错误主导。
+尚未证明 LLM 的早期破产主要由补货数量错误造成。
 
-尤其存在以下混淆因素。
+LLM 的失败还可能来自：
 
-- 现金减少可能同时引起补货量下降和未来破产。
-- 经营时间越长，Agent 能够积累越多历史信息。
-- 较强模型可能同时在多个未测量能力上占优。
-- \(S_3^{\mathrm{qty}}\) 使用整条轨迹，而被解释变量直接决定了轨迹有多长。
-- OR 的目标缩放会改变后续销量、订单频率、现金和信息状态，其干预与真实 LLM 的错误分布并不等价。
+- 商品选择和货架利用率；
+- 低销量商品长期占用资本；
+- 价格导致的需求不足；
+- 过度采购导致的现金不足；
+- 无效工具调用和错过营业日；
+- 初期销售不足与固定租金的交互。
 
-Appendix D 最后已经承认干预对象为 OR。摘要、Introduction 和 Conclusion 却将其扩展成 LLM 层面的因果结论。
+此外，\(0.25\times\) 和 \(0.45\times\) 实验同时改变补货触发时间和补货数量。因而当前消融甚至无法在 OR 内部完全区分这两个机制。
 
-### 修改建议
+**修改建议**
 
-**可立即实施的版本**
+提供一个最小的 Agent 干预实验。
 
-统一修改摘要、贡献点和结论，把关联性证据与参考策略干预分开陈述。
+| 条件 | 保留的 LLM 决策 | 替换的部分 |
+|---|---|---|
+| Original | 全部 | 无 |
+| Quantity correction | 商品、价格、采购时点、供应商 | 合规且可负担的订单数量 |
+| Supplier correction | 商品、价格、时点、数量 | 基于可见退货记录的供应商 |
+| Both corrections | 其他决策 | 数量与供应商 |
 
-> Order-quantity compliance shows the strongest association with survival among the three decision components. Controlled interventions on the operations research policy further show that low replenishment targets can lead to early insolvency.
-
-关于采购结论建议改为：
-
-> Replacing quality-based sourcing with the cheapest available quote substantially reduces the reference policy’s final net worth when customer ratings affect demand.
+所有条件匹配模型、scaffold、初始环境与外生随机过程，并继续让 Agent 根据变化后的经营状态交互。
 
 **[NEED-NEW-EXPERIMENT]**
 
-若坚持目前的核心因果 Claim，建议对相同 LLM 和 scaffold 进行配对干预。
+若暂时无法增加实验，必须区分两个层次的结论。
 
-| 实验条件 | 改变的决策 |
-|---|---|
-| Original | 保留原始策略 |
-| Quantity correction | 仅修正采购数量 |
-| Supplier correction | 仅修正供应商选择 |
-| Joint correction | 同时修正两者 |
+> Order-quantity compliance correlates strongly with survival across LLM rollouts. In controlled experiments with OR-Composite, reducing replenishment targets leads to earlier bankruptcy, while the effect of supplier selection on net worth depends on customer rating feedback.
 
-在相同的外生随机场景下重新运行，并允许 Agent 根据干预后的经营状态继续决策。不能仅回放与新状态不相容的原始后续动作。
-
-同时报告早期现金轨迹、破产率、存活天数和终点净资产。
-
-**这是本轮影响 Overall 最大的问题。**
+该改写能够完整保留已有实证价值。
 
 ---
 
-## C2　[CONTENT] 四阶段指标不能直接支持“主要瓶颈发生在证据收集之后”
+# 五、MAJOR 问题
 
-**位置**
-
-- `tex/sections/environment_construction.tex:L127-240`
-- `tex/sections/experiment.tex:L40-68`
-- `tex/sections/analysis.tex:L1-6`
-- `tex/sections/appendix_c.tex:L44-50,L94-120`
-- PDF 第 7 页 Figure 3，审稿行 454–474 对应的分析
-
-### 问题根因
-
-论文将四个分数排列成如下递减关系。
-
-\[
-75.4\%\rightarrow68.0\%\rightarrow42.1\%\rightarrow20.9\%.
-\]
-
-并据此认为从信息收集到执行出现明显能力下降。
-
-但这些指标具有不同的样本空间、难度、机会基线和评价对象。
-
-| 指标 | 实际分母 | 实际测量对象 |
-|---|---|---|
-| \(S_1\) | 前一天有销售的 SKU-day | 查询覆盖 |
-| \(S_2\) | 已执行的订单与价格更新 | 指定记录访问 |
-| \(S_3\) | 三类满足各自资格条件的动作 | 参考规则一致性及相对利润 |
-| \(S_4\) | 有完整后续窗口的特定缺货事件 | 后续是否出现合规补货 |
-
-至少存在四个根本问题。
-
-1. 四个百分数不具有统一的难度尺度。
-2. \(S_3\) 的供应商指标具有约 20% 的名义随机基线，其他组件的机会基线完全不同。
-3. \(S_4\) 采用了 \(S_3^{\mathrm{qty}}\) 的判定规则，因此二者并非独立的决策能力。
-4. 两个参考策略的 \(S_1,S_2\) 被直接设为 100%，无法证明其实际执行了与 Agent 同等的记录访问过程。
-
-特别是 Figure 3 中，Kimi-K2.6 的 \(S_2\) 为 97.5%，GLM-5.1 为 31.5%，两者 \(S_3\) 接近。这确实构成有趣的跨模型现象，但不能证明相同个体在获得有效信息之后仍经常采取错误决策。
-
-### 修改建议
-
-首先放弃跨指标均值的直接能力比较。将四个 score 定位为四种互补的 diagnostic measures。
-
-最关键的是补充**同一决策上的条件分析**。
-
-例如，对订单动作 \(a\) 定义：
-
-\[
-E_a=\prod_{e\in\mathcal R(a)}v_{ae},
-\qquad
-Q_a=\mathbf 1\{\text{order }a\text{ satisfies Eq. 8}\}.
-\]
-
-报告：
-
-\[
-P(Q_a=1\mid E_a=1),\qquad
-P(Q_a=1\mid E_a=0).
-\]
-
-对供应商和定价分别建立对应的条件结果，按模型、经营阶段和库存状态分层。
-
-建议新增以下表格结构，数值必须来自实际分析。
-
-| Action | Evidence available | Eligible actions | Reference agreement | Subsequent outcome |
-|---|---|---:|---:|---:|
-| Ordering | Yes / No | 实测 | 实测 | 实测 |
-| Sourcing | Yes / No | 实测 | 实测 | 实测 |
-| Pricing | Yes / No | 实测 | 实测 | 实测 |
-
-如果现有轨迹能够提供这些信息，可以进行离线重评。
-
-**[NEED-NEW-EXPERIMENT]** 若要进一步主张信息提供不能有效改善执行，则需要在同一 Agent 上随机提供结构化 evidence，比较行为变化。
-
-当前正文建议改成：
-
-> Five models retrieve the required records for most evaluated actions. Their agreement with the sourcing, pricing, and replenishment references varies substantially, motivating an action-level analysis of how retrieved records relate to decisions.
-
----
-
-## C3　[CONTENT] 主实验、行为审计与消融实验的样本来源不统一，配对证据无法充分复核
-
-**位置**
-
-- `tex/sections/evaluation_protocol.tex:L8-24`
-- `tex/tables/aggregate_main_results.tex:L9-21`
-- `tex/sections/analysis.tex:L19-42,L57-85`
-- `tex/sections/appendix_c.tex:L32-40,L102-109,L134-142`
-- `tex/sections/appendix_d.tex:L13-27,L55-67,L79-93,L112-114`
-- `tex/sections/appendix_e.tex:L27,L48-55`
-
-### 问题根因一：同名种子对应不同的原始参考策略结果
-
-全文至少出现四组 OR-Composite 原始条件的净资产。
-
-| 来源 | OR-Composite 原始净资产 | 标注的种子 |
-|---|---:|---|
-| Table 1 | 96,383 | 41–43 |
-| Table 10 | 98,154 | 41–43 |
-| Table 11 | 94,333 | 41–43 |
-| Table 12 | 96,007 | 41–43 |
-
-Privileged Heuristic 同样出现 141,928 和 136,854 两种结果。
-
-Table 10 已注明独立消融批次，Appendix E 也说明部分随机过程无法保证逐位复现。因此，这些差异不能直接认定为数据错误。
-
-真正的问题在于，论文没有解释 Table 11、Table 12 内部各干预条件究竟共享了哪些随机变量，因而读者无法判断所谓 paired effects 的控制程度。
-
-### 问题根因二：57 条 rollout 和 19 条完整存档之间缺少明确映射
-
-论文主要实验包含 57 条 LLM rollout，但以下分析依赖 19 条完整存档或口径不够清楚。
-
-- 5,172 条采购记录。
-- 3,341 次价格更新。
-- 1,514 个 actionable stockout。
-- 连续供应商质量分析。
-- Prompt 的重建。
-- 部分订单结果与现金分层分析。
-
-没有说明这 19 条轨迹对应哪些 seed，是否每个 configuration 一条，是否存在存档可用性带来的选择偏差，以及其总体经营表现与另外 38 条是否相近。
-
-目前无法将这些行为频率直接推广至全部 57 条 rollout。
-
-### 问题根因三：额外 10 个种子的统计协议不足
-
-Appendix D 报告 41–50 的 interaction 为 \(+91{,}055\)，95% CI 为 \([78{,}546,104{,}216]\)。
-
-这是重要证据，但没有说明 CI 的计算方法、重采样单位、所有条件的原始结果，以及其与三种子批次的关系。
-
-### 修改建议
-
-增加一张 Experiment provenance 表。
-
-| Experiment | Batch | Configurations | Seeds | Runs | Full traces | Randomness shared | Estimand |
-|---|---|---:|---|---:|---:|---|---|
-| Main evaluation | 明确批次 | 19 | 41–43 | 57 | 实际数量 | 明确 | Rollout mean |
-| Action audit | 明确批次 | 实际数量 | 明确 | 19 | 19 | 明确 | Action / rollout mean |
-| Signal ablation | 明确批次 | 明确 | 41–43 | 明确 | 明确 | 明确 | Paired difference |
-| Rating factorial | 明确批次 | 4 conditions | 41–50 | 明确 | 明确 | 明确 | Interaction |
-| Quantity factorial | 明确批次 | 6 conditions | 41–43 | 明确 | 明确 | 明确 | Interaction |
-
-进一步明确下列随机过程的来源。
-
-- 初始价格和历史记录。
-- 商品吸引力噪声。
-- 顾客购买与商品分配。
-- 退货和评价。
-- 供应商质量、报价和到货。
-- 新闻事件。
-- 模型生成随机性。
-
-**[NEED-NEW-EXPERIMENT]** 如果干预条件内部也没有可复现的共享随机机制，应重新运行关键参考策略消融。优先使用按日期、商品、事件类型索引的独立随机流，避免动作次数变化造成后续随机序列偏移。
-
-该问题直接影响 Benchmark 的可复现性和消融的内部有效性。
-
----
-
-# 四、MAJOR 问题
-
-## M1　[CONTENT] Weekly calibration 对实际 daily simulator 的支持仍然有限
+## M1 · MAJOR [CONTENT] 真实交易拟合与实际模拟环境之间缺少关键验证
 
 **位置**
 
 - `tex/sections/environment_construction.tex:L14-18,L45-66`
-- `tex/sections/appendix_a.tex:L40-71,L82-133`
+- `tex/sections/appendix_a.tex:L51-89,L140-177`
 - `tex/sections/limitations.tex:L4-13`
 
-### 问题根因
+**根因**
 
-Table 5 中并非所有需求诊断结果都令人满意。
+正文报告销量仅达到真实销量的 42%–45%。这一重要数字在其引用的 Appendix A.2 和 Table 5 中没有直接对应的统计行、计算定义或分割结果。
 
-| 统计量 | Store split | Time split |
+Table 5 实际还显示出显著的绝对尺度误差。
+
+| 统计量 | Store split，S–R | Temporal split，S–R |
 |---|---:|---:|
-| Within-category share KS | 0.063 | 0.063 |
+| Log weekly units KS | 0.227 | 0.198 |
+| Log units per customer KS | 0.216 | 0.233 |
 | SKU mean log units KS | 0.547 | 0.529 |
-| Cross-price coefficient correlation | 0.242 | 0.401 |
-| Total units ratio | 0.421 | 0.449 |
-| Level-free C2ST AUC | 0.663 | 0.669 |
+| Within-category share KS | 0.063 | 0.063 |
+| Own-price coefficient Spearman | 0.738 | 0.542 |
 
-论文值得肯定的一点是已经披露这些结果。
+这些结果支持相对份额分布有一定拟合效果，但对绝对销量、单品规模与跨时间价格敏感度的支持明显较弱。
 
-但这一组结果支持的结论主要是条件份额及部分分布形状得到拟合。商品绝对销量、商品间价格效应和实际运营尺度仍有明显差异。
+尤其值得关注的是，正式模拟将 Store 12 客流乘以七倍，而验证实验关闭了这一缩放。固定日租金 600、现金 30,000 和仓储容量 15,000 均以绝对尺度发挥作用。
 
-此外：
+因此客流缩放直接改变 benchmark difficulty。
 
-- 96 个商品中只有 84 个进入验证。
-- Weekly replay 排除了实际环境中的 \(7\times\) traffic scaling。
-- Daily noise 使用 \(\sigma_j/5\)，缺少频率转换依据。
-- 周销售比例直接用于日需求，缺少对单位转换及日内独立性的解释。
-- 当前训练、选品、验证的先后关系不明确。
+**修改建议**
 
-### 修改建议
+1. Table 5 增加 simulated-to-observed volume ratio，列出两个划分及其计算方法。
+2. 明确七倍客流来自何种经营难度设定，解释 2 单位提升到 16 单位的统计口径。
+3. 区分历史交易形状拟合、模拟器经营尺度校准和 benchmark 难度设计。
+4. 在不同客流与租金组合下检验主要策略排序、存活率及采购规则效应。**[NEED-NEW-EXPERIMENT]**
 
-明确区分三层数据来源。
-
-1. Estimated parameters。
-2. Designed simulator transformations。
-3. Synthetic feedback mechanisms。
-
-正文中应说明 weekly replay 的验证边界。
-
-> Weekly replays reproduce the distribution of within-category sales shares, with a KS distance of 0.063 on both splits. They recover 42% to 45% of observed volume. The daily simulator scales traffic separately to set the operating volume.
-
-**[NEED-NEW-EXPERIMENT]** 建议至少补充以下两项中的一项。
-
-- 对比 persistence、历史份额或独立商品需求参考模型。
-- 在不同需求尺度和 category exponent 下测试参考策略排名及核心结论的变化。
-
-AutoVend §3.3 的验证设计提供了直接可迁移的参照，尤其是其对简单参考模型和需求机制消融的使用。
+若没有稳健性实验，将 *data-grounded simulator* 的具体含义限定为交易拟合的价格响应和历史客流模式。
 
 ---
 
-## M2　[CONTENT] 从单商品 logit 拟合到品类联合需求的转换缺少理论和经验解释
+## M2 · MAJOR [CONTENT] 从单品 weekly logit 到联合需求模型的参数迁移缺乏论证
 
 **位置**
 
-- `tex/sections/appendix_a.tex:L40-63,L120-127,L135-165`
-- `tex/sections/environment_construction.tex:L23-62`
+- `tex/sections/appendix_a.tex:L51-85,L155-175,L182-218`
+- `tex/sections/environment_construction.tex:L23-58`
 
-### 问题根因
+**根因**
 
-论文先拟合
+Equation (11) 单独拟合每个商品的购买比例：
 
 \[
 \operatorname{logit}(Y_{jsw}/N_{sw})
-=\alpha_j+p_{jsw}\beta_j(w)+\xi_{jsw},
+=\alpha_j+\tilde\beta_{jw}p_{jsw}+\xi_{jsw}.
 \]
 
-随后将结果作为联合吸引力模型的输入。
-
-这两个模型的概率解释并不一致。
-
-考虑品类中有 \(m\) 个吸引力相同的商品，各自吸引力均为 \(a\)。忽略噪声、评价和新闻时，单商品 logit 对应的购买概率为
+但模拟器实际使用：
 
 \[
-P_{\mathrm{single}}=\frac{a}{1+a}.
+\frac{\bar D_{jt}}{N_t}
+=
+\frac{G_{ct}}{1+G_{ct}}
+\frac{A_{jt}}{\sum_i A_{it}}.
 \]
 
-本文联合需求模型给出的单商品购买概率为
+当一个品类中包含多个商品时，两个模型对应的购买概率一般不同。
+
+取两个吸引力相等的商品，令各自的吸引力为 \(A\)。联合模型下每个商品的购买概率为：
 
 \[
-P_{\mathrm{joint}}
-=\frac{m^{1/3}a}{1+m^{1/3}a}\frac1m.
+\frac{2^{1/3}A}{2(1+2^{1/3}A)}.
 \]
 
-两者之比为
+单独 logit 模型给出的概率为：
 
 \[
-\frac{P_{\mathrm{joint}}}{P_{\mathrm{single}}}
-=m^{-2/3}\frac{1+a}{1+m^{1/3}a}.
+\frac{A}{1+A}.
 \]
 
-当 \(a\) 较小时，该比例接近 \(m^{-2/3}\)。例如 \(m=4\) 时约为 0.397。
+在低吸引力区域，前者约为后者的 \(2^{-2/3}\)，即约 63%。
 
-这说明由独立商品概率转换至联合模型本身就可能导致显著的销量压缩。该例不能直接解释 Table 5 中的全部观测误差，但揭示了一个需要验证的结构性来源。
+这说明结构转换本身就可能系统性降低销量。若品类中存在更多接近的商品，该效应还会变化。
 
-此外：
+另外，作者只保留正销售记录，可能引入截断选择偏差。论文也没有说明多件购买导致 \(Y/N\geq1\) 时如何处理，或者是否实际存在这种观测。
 
-- 只保留正销量会移除零销售观察。
-- 未说明如何处理 \(Y_{jsw}\ge N_{sw}\) 时的 logit 定义域。
-- 未说明销量是购买顾客数还是销售件数。
-- 未解释为何 exponent 取 3。
-- 未说明残差缩放与指数变换后的期望偏移。
+**修改建议**
 
-### 修改建议
+- 给出从单品 logit 参数构造联合模型的理论或经验依据。
+- 说明估计器、权重、零销量处理、极端比例处理和 SKU 筛选阈值。
+- 明确 SKU 选择及历史价格上下界是否完全来自每个训练划分。
+- 比较单品模型与联合模型在相同 held-out 输入上的销量和价格响应。
+- 如需主张联合模型改善真实性，增加 aggregation exponent 与品类截距校准实验。**[NEED-NEW-EXPERIMENT]**
 
-增加一段专门说明独立拟合与竞争模型之间的转换关系。
-
-**[NEED-NEW-EXPERIMENT]** 对 exponent、截距再校准和残差尺度开展简短分解实验，至少报告聚合销量、商品份额和价格效应的变化。
-
-如果维持现有模型，建议删除 Appendix A 中对销量低估原因过于确定的表述。
-
-> The joint attraction model changes the sales levels implied by independently fitted item probabilities. Weekly replays quantify the resulting discrepancy in aggregate volume.
+另需肯定，Equation (12) 的 cross-price elasticity 微分在固定可售集合和其他状态的条件下与 Equations (2)–(3) 一致。主要问题在于经验拟合和验证。
 
 ---
 
-## M3　[CONTENT] 供应商、评价反馈和新闻机制缺少复现核心结果所需的参数
+## M3 · MAJOR [CONTENT] Cross-price interaction 的数学存在性与真实市场验证被混淆
 
 **位置**
 
-- `tex/sections/environment_construction.tex:L68-104`
-- `tex/sections/appendix_a.tex:L170-209,L226-236`
+- `tex/sections/environment_construction.tex:L55-66`
+- `tex/sections/appendix_a.tex:L179-218`
+- `tex/sections/limitations.tex:L9-13`
 
-### 问题根因
+**根因**
 
-附录对退货概率多项式、评分分布和新闻聚合提供了较好说明，但仍缺少以下内容。
+Appendix A.3 证明该模型允许正负交叉价格弹性，并在两个参考策略的模拟轨迹上观察到这些符号。
 
-| 机制 | 缺失信息 |
-|---|---|
-| 供应商质量 | 周期函数、振幅、相位、商品与供应商之间的参数关系 |
-| 采购报价 | 成本生成过程、报价与质量之间的相关结构 |
-| Lead time | 每条报价的上下界如何确定，是否随时间或质量变化 |
-| Rating feedback | 19 个类别各自的 \(r_c^\star,X_c\) |
-| Initial ratings | \(\bar r_{j0}\) 如何从历史或生成数据获得 |
-| News | 强度、方向、持续时间和目标的生成分布 |
-| Review corpus | 93,727 条文本在评价不可见时对实际经营机制的作用 |
+这只能支持模型具备产生该现象的能力。
 
-这些缺口尤其影响论文对低价采购的解释。如果报价与质量预先通过特定关系生成，选择最低价导致质量下降的程度将部分取决于该建模选择。
+Limitations 中的：
 
-### 修改建议
+> reproduce cross-price relationships only partially
 
-在附录加入供应商和反馈参数表，给出报价与质量的总体相关性、最低价供应商成为最高质量供应商的频率、分品类评价响应范围及极端情况。
+则暗示进行了真实交易数据上的交叉价格关系验证。Table 5 没有相关指标，Appendix A.3 也没有展示真实交叉弹性与模拟交叉弹性的比较。
 
-还应明确说明评价文本是否参与任何数值计算或 Agent 观察。若其完全不影响任务，则将生成流程压缩，优先留下影响决策和结果的参数。
+正负两种弹性同时出现，与真实商品对是否具有合理的符号及幅度，是两个不同的问题。
+
+**修改建议**
+
+若要保留经验真实性主张，应在 held-out 交易数据上报告稳定商品对的交叉价格系数符号、相对排序和不确定性。**[NEED-NEW-EXPERIMENT]**
+
+否则直接写：
+
+> The attraction model permits both substitution and category expansion. The weekly validation evaluates sales distributions and own-price responses. Empirical validation of cross-price effects remains open.
 
 ---
 
-## M4　[CONTENT] OR-Composite 的同信息约束尚未得到可审计的证明
+## M4 · MAJOR [CONTENT] 供应、评分、新闻与库存机制未达到可独立重建的程度
+
+**位置**
+
+- `tex/sections/appendix_a.tex:L223-269`
+- `tex/sections/environment_construction.tex:L68-104`
+- `tex/sections/appendix_b.tex:L103-133`
+
+**根因**
+
+Appendix A.4 有较充分的退款概率和星级生成描述，但以下参数仍然决定整个环境的行为。
+
+| 机制 | 论文仍缺少的信息 |
+|---|---|
+| Supplier cycles | 采购成本与质量的周期函数、幅度、相位、相关性和采样方法 |
+| Supplier quality | 低报价与低质量关联有多强，是否由生成机制预先规定 |
+| Rating feedback | 各品类 \(r_c^\star,X_c\) 的具体值及选择依据 |
+| News | 事件方向、强度、持续时间和目标商品的联合采样规则 |
+| Historical records | 预模拟三个月中的订单、供应商、评分和退货记录如何生成 |
+| Shelf life | 96 个 SKU 的保质期分配、生产日与到货日的关系 |
+| Waiting queue | 仓库溢出时的接收顺序、老化与过期判定 |
+
+这些内容中最关键的是采购价与质量之间的相关程度。如果便宜的商品在模拟器中通常具有较差质量，并且评分曲线很陡，那么最低报价规则表现差在一定程度上由环境生成过程决定。
+
+**修改建议**
+
+增加明确的参数表和 supplier generator 伪代码，报告：
+
+\[
+\operatorname{corr}(c_{jkt},\theta_{jkt}),
+\]
+
+以及同一 SKU、同一日期内最低报价供应商的质量分布。
+
+进一步改变报价与质量关联以及评分曲线强度，报告采购策略差距是否稳定。**[NEED-NEW-EXPERIMENT]**
+
+另需解释 Equation (18) 为什么将 supply-side news multiplier 直接乘入需求预测，而 Appendix A.4 中供给新闻实际改变的是采购报价。该策略属于启发式设计，需要给出经济直觉。
+
+---
+
+## M5 · MAJOR [CONTENT] OR-Composite 的信息公平性尚未得到充分证明
 
 **位置**
 
 - `tex/sections/environment_construction.tex:L242-250`
-- `tex/sections/appendix_a.tex:L291-305`
-- `tex/sections/appendix_b.tex:L5-45`
-- `tex/sections/experiment.tex:L13-16`
+- `tex/sections/appendix_a.tex:L346-360`
+- `tex/sections/appendix_b.tex:L7-41,L69-99`
+- `tex/sections/experiment.tex:L13-16,L40-45`
+- `tex/sections/appendix_e.tex:L31-57`
 
-### 问题根因
+**根因**
 
-OR-Composite 依赖下列输入。
+OR-Composite 需要以下信息：
 
-- SKU 与供应商对应的销售单位数 \(M_{jkt}\)。
-- 退款数 \(R_{jkt}\)。
-- 无缺货的最近 30 个有效观察。
-- 价格重标定后的需求均值和标准差。
-- 历史利润贡献。
-- 价格弹性估计。
+- SKU–supplier 层面的销售量 \(M_{jkt}\)；
+- 同一层面的退货数量 \(R_{jkt}\)；
+- 过去未断货的 30 条销售观察；
+- 成本、历史价格范围和历史 contribution。
 
-Table 6 只列出工具名称。诸如 `view_supplier_returns_avg_rate` 是否能返回构造 Jeffreys upper bound 所需的分子和分母，没有得到说明。
+Table 6 提供工具名称，例如 `view_supplier_returns_avg_rate`，但并未说明工具是否返回计算 Jeffreys upper bound 所需的分子、分母及时间窗口。
 
-若 LLM 只能取得平均退货率，而 OR 能直接取得精确的退货数和销量，二者实际拥有的信息不同。
+只拿到退货率，无法恢复二项分布的后验不确定性。
 
-另一个问题是 OR 在第 1 天之前已经完成上架，LLM 从空货架开始操作。其是否受到相同的可操作时间和数据访问预算，也不清楚。
+执行工具返回的信息是否足以识别历史断货，也没有明确说明。
 
-### 修改建议
+另外，Figure 3 中两个参考策略的 \(S_1,S_2\) 均为人为设定的 100%。参考策略无需执行检索操作，LLM 则受到调用、上下文和记忆限制。
 
-增加 observable-input audit 表。
+**修改建议**
 
-| OR variable | Agent tool | Returned fields | Lookback | Available before action |
-|---|---|---|---|---|
-| \(M_{jkt},R_{jkt}\) | 明确工具 | 明确字段 | 60 days | Yes / No |
-| Stockout indicator | 明确工具 | 明确字段 | 明确 | Yes / No |
-| Historical sales | 明确工具 | 明确字段 | 30 observations | Yes / No |
-| Contribution | 明确工具 | 明确计算方式 | 60 days | Yes / No |
+增加一张信息访问矩阵。
 
-最好通过同一套只读接口执行 OR 的数据读取，并报告每日记录访问量。
+| 字段 | LLM 工具与返回字段 | OR-Composite 输入 | Privileged 输入 |
+|---|---|---|---|
+| Supplier sold count | 明确字段 | 明确来源 | 明确来源 |
+| Supplier returned count | 明确字段 | 明确来源 | 明确来源 |
+| Historical stockout | 明确字段 | 明确来源 | 明确来源 |
+| Current quality | 不可见 | 不可见 | 可见 |
 
-若无法验证完全一致的信息访问，建议修改为：
+若无法证明字段完全一致，将 *identical information access* 收缩为经过验证的具体信息范围。
 
-> OR-Composite estimates demand and supplier risk from historical store records. Appendix B lists the observations and derived statistics used by the policy.
+建议将 Figure 3 中参考策略的检索指标标为 `N/A`，或者单独标明为结构性参考值，并增加一个真正通过相同工具接口执行的 OR 策略。**[NEED-NEW-EXPERIMENT]**
 
----
-
-## M5　[CONTENT] \(S_3^{\mathrm{price}}\) 的指标构造可能显著改变模型排序
-
-**位置**
-
-- `tex/sections/environment_construction.tex:L175-197`
-- `tex/sections/appendix_c.tex:L102-120`
-- `tex/sections/analysis.tex:L48-55`
-
-### 问题根因
-
-Appendix C 中一个非常重要的事实是，OR-Composite 的 pricing score 在负利润截断前后发生大幅变化。
-
-\[
-46.6\%\rightarrow79.7\%.
-\]
-
-相差 **33.1 个百分点**，已经超过正文所强调的许多模型间距。
-
-这意味着定价结论可能高度依赖评分转换。
-
-具体问题包括：
-
-1. 轻微亏损和严重亏损都被截断为 0。
-2. Reference profit 接近零时，归一化可能产生极端值。
-3. 未选择的定价动作不进入评价。
-4. FIFO 重建在偏移 0 或 1 中事后选择吻合度更高的版本。
-5. 91.5%–97.1% 的匹配率仅明确报告了参考策略。
-6. 缺货时的成本回退规则没有进行退款调整。
-7. 评分忽略新闻、评价变化、跨商品利润和库存可用性。
-
-因此，“Pricing ranks strongest”只在当前指标定义下成立。
-
-### 修改建议
-
-对全部 LLM 和两种参考策略同时报告：
-
-- Clipped pricing score。
-- Unclipped pricing score。
-- Negative-margin action rate。
-- 实际参照利润的分布或近零分母比例。
-- 重建匹配率和成本回退占比。
-
-另可报告基于总量的静态利润缺口作为敏感性分析。
-
-\[
-R_{\mathrm{price}}
-=
-\frac{\sum_a[\Pi_a(p_a^\star)-\Pi_a(p_a)]}
-{\sum_a\Pi_a(p_a^\star)}.
-\]
-
-该指标应明确称为静态、商品级 reference regret，并保留其适用边界。
+最后，privileged heuristic 同时改变货架选择、价格策略、补货和供应商选择，不能将二者净资产差解释为隐藏信息的纯收益。它也没有经过最优性证明，应继续称为 privileged reference，避免称为严格 upper bound。
 
 ---
 
-## M6　[CONTENT] 订单数量合规区间与真实库存风险存在系统性偏离
+## M6 · MAJOR [CONTENT] \(S_3\) 混合了隐藏状态命中率、静态价格代理和库存区间合规率
 
 **位置**
 
-- `tex/sections/environment_construction.tex:L198-215`
-- `tex/sections/appendix_a.tex:L177-179,L210-216`
-- `tex/sections/appendix_c.tex:L127-142`
-- `tex/sections/analysis.tex:L57-68`
+- `tex/sections/environment_construction.tex:L165-215`
+- `tex/sections/appendix_c.tex:L92-210`
+- `tex/sections/analysis.tex:L11-68`
 
-### 问题根因
+### 供应商评分
 
-Equation 8 使用
+当前供应商评分要求命中实时隐藏质量最高的供应商，忽略成本、交付时间和可用预算。
+
+假设质量最高者的采购价格使预期利润为负，Agent 选择次优质量供应商可能是正确经营行为，却只能得到零分。
+
+与此同时，只要存在质量并列或并非五个有效报价，随机基线便不是固定的 20%。
+
+正确的动作级随机命中概率为：
 
 \[
-L^{\max}_{jkt}
-\le
-\frac{\mathrm{IP}^{\mathrm{pre}}_a+q_a}{\hat d_{jt}}
-\le \ell_j.
+b_a=
+\frac{|\arg\max_{k\in K_a}\theta_{j_akt_a}|}{|K_a|}.
 \]
 
-正文示例允许 \(q_a\) 从 30 到 280 均合规，跨度超过九倍。
+应报告实际 \(b_a\) 的平均值，并定义当前仅在正文出现的 continuous normalized quality。
 
-该指标适合检查大幅偏离基本覆盖区间的动作，但不足以直接称为 calibrated order quantity。
+### 价格评分
 
-尤其有以下问题。
+Equation (21) 定义的退款调整成本为：
 
-- 尚未到货的库存与可以立即销售的库存被相加。
-- 未计入已有库存的剩余保质期。
-- 已经存在过量在途库存时，正确行为可能是不下单。
-- 订单的实际到货时间取多商品订单中最长的随机交货时间，评分却使用单个商品对应供应商的 \(L^{\max}_{jkt}\)。
-- 两个同日拆单可能分别得到不同的评分，即便最终库存位置相同。
-- 真实需求的评价和新闻效应在参考需求中被移除。
+\[
+\kappa_a=
+\frac{\sum_b n_b c_b/(1-r_b)}{\sum_b n_b}.
+\]
 
-### 修改建议
+对于单批商品，忽略库存约束时，预期单位利润为：
 
-将该组件更准确地命名为 **inventory coverage compliance**。
+\[
+(1-r_b)p-c_b.
+\]
 
-明确其为一个必要性有限的规则诊断，分别报告短缺、合规和过量三类比例。
+单批条件下，两种目标相差一个与价格无关的比例因子。但在多批次库存和 FIFO 销售下，实际售出批次的构成取决于销售量，进而可能依赖价格。
 
-增加以下离线敏感性分析。
+因此，Equation (22) 不能一般性地解释为真实预期利润。
 
-1. 按 SKU-day 聚合订单。
-2. 使用整张订单的交货期上界。
-3. 考虑已知到货日期和剩余寿命。
-4. 比较不同覆盖边界下的模型排序。
+Equation (23) 还只有下界截断。Agent 的价格未必属于搜索网格，理论上存在分数超过 1 的可能。
 
-同时给出完整资格订单数，以及进入后续 stockout、expiration 检查的有效样本数。
+### 补货评分
+
+Equation (8) 的可接受区间可能极宽。
+
+正文自己的例子中，30 单位和 280 单位均为满分，尽管两者现金消耗相差九倍以上。
+
+此外，当前库存位置包含 waiting、pending 和 on-hand，但没有区分到达日期与剩余寿命。多 SKU 订单实际按最大交付时间共同到达，而评分使用单条订单的 lead time。
+
+**修改建议**
+
+- 将三项明确命名为 sourcing quality hit rate、reference pricing score、inventory coverage compliance。
+- 报告每个组件的零分、满分和随机策略分布。
+- 价格评分的参考集合加入 Agent 实际价格，并明确价格合法区间。
+- 补货评价增加到货前库存覆盖、现金风险和剩余寿命指标。
+- 提供不同组件权重下的排序稳定性分析。
+- 给出无合格价格更新、无订单等情况下 \(S_3\) 的缺失值规则。
+
+在完成 construct validation 前，避免将三者的平均值描述为全面的经营决策质量。
 
 ---
 
-## M7　[CONTENT] Stockout response 的事件选择和恢复结果存在明显选择偏差
+## M7 · MAJOR [CONTENT] 断货指标系统性遗漏持续无货状态，恢复分析存在选择偏差
 
 **位置**
 
-- `tex/sections/environment_construction.tex:L217-240`
+- `tex/sections/environment_construction.tex:L42-44,L217-240`
 - `tex/sections/evaluation_protocol.tex:L26-34`
+- `tex/sections/appendix_c.tex:L19-48,L212-279`
 - `tex/sections/analysis.tex:L70-85`
-- `tex/sections/appendix_c.tex:L17-40,L122-148`
 
-### 问题根因
+**根因**
 
-记录缺货事件需要
+当前断货事件要求：
 
 \[
-I_{jt}^{\mathrm{sell}}>0,\qquad D_{jt}>I_{jt}^{\mathrm{sell}}.
+I^{\mathrm{sell}}_{jt}>0,\qquad
+D_{jt}>I^{\mathrm{sell}}_{jt}.
 \]
 
-因此，连续零库存的商品不会持续产生事件；完全停止经营某商品的 Agent 也可能减少被评价的缺货次数。
+商品已经完全无库存时，模型不会为其生成正常需求，因而无法记录新的断货事件。
 
-这会引入经营活跃度造成的选择偏差。
+这会产生不符合常规直觉的结果。一个 Agent 让商品持续无货，可能比另一个努力维持供货、偶尔售罄的 Agent 获得更低的 recorded stockout-day rate。
 
-此外：
+Table 1 已出现值得解释的实例：
 
-- 破产前最后七天缺少完整观察窗口。
-- 无有效事件的两个 rollout 被排除。
-- 允许同一张订单同时满足多个重叠事件。
-- 七日内销售恢复可能先于新订单的实际到货。
-- No-order 组的销售恢复有 94.5% 来自缺货发生前的运输。
-- Fill proxy 在缺失需求日使用事件日参考需求填充，包含主动下架的商品。
+- GLM-5.1 销售仅 5.3k，断货日率 29.8%。
+- Privileged heuristic 销售 262.6k，断货日率 70.7%。
 
-由此不能把 adequate order 组的 42.2% fill proxy 与 no-order 组的 12.6% 直接解释成补货行为的因果收益。
+此外，\(S_4\) 还要求未来七天完整可观察，因此破产前的缺货事件被系统性排除。
 
-### 修改建议
+最后，Appendix C 允许一笔补货同时解决多个重叠窗口。事件并非独立观察，不能把 1,514 个事件解释为 1,514 个独立证据。
 
-补充至少四类指标。
+**修改建议**
 
-| 建议指标 | 用途 |
-|---|---|
-| Zero-stock shelf-day rate | 描述持续空货架风险 |
-| Event eligibility funnel | 说明每个模型从原始缺货到有效事件的筛选比例 |
-| Time to first replenishment arrival | 区分发出订单和实际恢复供应 |
-| Recovery before / after new arrival | 区分历史在途订单与当前反应的贡献 |
+1. 将现有指标明确命名为 demand-truncation day rate。
+2. 同时报告上架商品无货日占比和 demand-weighted availability。
+3. 将连续缺货合并为 episode，补充 episode-level recovery。
+4. 报告由于终止、需求阈值、库存位置过滤而被排除的事件数。
+5. 对 fill proxy 的事件日需求插补进行敏感性分析。
+6. 使用 rollout 聚类的置信区间。
 
-建议按事件发生时的在途库存、现金、需求规模和剩余经营时间分层。
-
-使用 rollout 聚类的不确定性估计，避免将 1,514 个相关事件视为独立样本。
-
-正文应改为：
-
-> Events followed by coverage-compliant orders have a higher seven-day fill proxy. Existing shipments account for most sales resumptions in the no-order group.
+若要声称合规补货导致恢复改善，应对相同缺货状态施加不同补货干预。**[NEED-NEW-EXPERIMENT]**
 
 ---
 
-## M8　[CONTENT] Table 2 的相关性和置信区间尚未充分控制重复测量与生存截断
+## M8 · MAJOR [CONTENT] 57 条主实验轨迹与 19 条完整轨迹之间的数据覆盖关系不透明
 
 **位置**
 
-- `tex/sections/analysis.tex:L87-152`
+- `tex/sections/evaluation_protocol.tex:L19-24`
+- `tex/sections/analysis.tex:L19-33,L52-68,L73-85`
+- `tex/sections/appendix_c.tex:L35-46`
+- `tex/sections/appendix_e.tex:L23-27,L51-57`
 
-### 问题根因
+**根因**
 
-57 条 rollout 并非 57 个独立的模型样本，而是由模型、scaffold、seed 交叉产生的重复观测。
+论文中存在多个不同的分析总体：
 
-目前缺少以下说明。
+| 分析 | 样本数量 |
+|---|---:|
+| 主实验 | 57 rollouts |
+| \(S_4\) | 55 rollouts |
+| 完整行为日志 | 19 trajectories |
+| 供应商行为审计 | 5,172 order lines |
+| 定价行为审计 | 3,341 price updates |
+| 缺货恢复 | 1,514 events |
 
-- Bootstrap 按 rollout、配置、模型还是种子重采样。
-- Bootstrap 次数、区间类型和随机种子。
-- Within 是先对原始数值去均值再计算秩，还是先转秩再去均值。
-- Seeds 列是对配置、模型或其他观察单位进行排序。
-- \(S_4\) 缺失事件如何进入跨种子排名。
-- 是否正式检验不同相关系数之间的差异。
+19 恰好等于 19 个模型与 scaffold 配置，但论文没有明确说明是否每个配置只有一个完整种子，或这 19 条轨迹通过其他规则获得。
 
-此外，180 日完成的 rollout 实际上是右删失的经营时间。可以直接分析观测到的 \(H_\tau\)，但不宜将其无条件解释成完整潜在存活时长。
+也没有说明 57 条轨迹如何计算需要详细查询日志的 \(S_1,S_2\)，而只有 19 条轨迹被称为 fully archived。
 
-还有直接的时间方向问题。使用整条轨迹计算 \(S_3\)，然后解释早期存活，会混入结果发生之后才可能取得的信息。
+另一个明显影响解释的差异是：
 
-### 修改建议
+- 53.7% 的合格订单满足数量条件；
+- rollout 平均仅为 41.3%。
 
-优先补充下列分析。
+长轨迹和高频订货策略在第一种口径中会获得更大的权重。
 
-1. 采用统一的前缀窗口，例如前 10 日或前 20 日，预测之后的经营表现。
-2. 对前缀窗口之前已结束的 rollout 单独报告，明确 landmark 样本。
-3. 给出 leave-one-model-out 和逐模型相关性。
-4. 使用尊重配置与种子结构的配对或分层重采样，并说明模型数量较少造成的不确定性。
-5. 对 \(S_3\) 与 \(S_2\) 的相关差异直接构造区间，避免仅根据点估计作比较。
+**修改建议**
 
-如果无法稳定估计，则把 Table 2 定位为描述性结果。
+增加一张数据覆盖表，列出每项指标的：
 
-> Across the observed rollouts, order-quantity compliance has the largest rank correlation with survival among the three decision components.
+- 原始轨迹数；
+- 模型和 scaffold 覆盖；
+- 种子；
+- 选择规则；
+- 排除条件；
+- 动作数；
+- 聚合单位。
+
+对于 19 条完整轨迹，比较其生存天数、净资产和四项指标与其他 38 条轨迹的分布。
+
+如果无法证明子集代表性，将行为统计限定在该子集，并避免直接推广至全部 57 条轨迹。
 
 ---
 
-## M9　[CONTENT] Scaffold 比较不能证明失败主要来自 base model
+## M9 · MAJOR [CONTENT] 生存相关性存在时间依赖、重复测量和方向性混淆
+
+**位置**
+
+- `tex/sections/analysis.tex:L89-152`
+- `tex/sections/appendix_d.tex:L207-215`
+
+**根因**
+
+Table 2 存在四个统计问题。
+
+**第一，解释变量使用完整轨迹。**
+
+生存 180 天的 Agent 有更多机会积累记录、改善策略和调整订单。生存天数本身也决定了指标的观测长度。
+
+因此，完整轨迹上的 \(S_3\) 与生存的相关性不能识别早期指标对后续生存的预测能力。
+
+**第二，模型内中心化不等价于完全控制模型质量。**
+
+六个模型分别在三个 scaffold 和三个种子上运行。同一模型、相同配置和相同环境种子的结果可能相关。
+
+先减去模型均值再计算 Spearman correlation，也需要明确处理顺序。先 rank 后 residualize 与先 residualize 后 rank 并不等价。
+
+**第三，bootstrap 未说明重采样单位。**
+
+如果直接将 57 条轨迹作为独立同分布样本重采样，置信区间可能低估依赖性。
+
+**第四，Seeds 列含义不充分。**
+
+0.74–0.94 看起来衡量跨种子的指标排名稳定性，但正文容易让读者理解为四个分数与生存之间的关联在不同种子上均稳定。
+
+另外，Appendix D:L212-215 将相关性描述为 *among bankrupt LLM trajectories*，而 Table 2 实际统计的是所有 LLM 轨迹。
+
+**修改建议**
+
+- 定义一个固定早期窗口，例如前 14 或 30 天。
+- 使用窗口内指标关联后续生存，并明确窗口前已破产的处理方法。
+- 报告每个模型和每个种子的结果及 leave-one-model-out 分析。
+- 说明 bootstrap 单位、重复次数、置信区间算法和 ties 的处理。
+- 在表注中明确 Seeds 对哪些配置进行排名。
+- 将 \(H=180\) 的完成轨迹视为达到评价上限，避免解释为已知的最终破产时间。
+
+若没有足够重复运行支持可靠推断，应保留描述性排名结果，并相应收缩统计结论。
+
+---
+
+## M10 · MAJOR [CONTENT] Scaffold 实验不足以证明模型能力是主要瓶颈
 
 **位置**
 
 - `tex/sections/evaluation_protocol.tex:L13-24`
 - `tex/sections/experiment.tex:L24-32`
-- `tex/tables/scaffold_results.tex:L9-17`
-- `tex/sections/appendix_e.tex:L31-45,L51-62`
+- `tex/tables/scaffold_results.tex:L7-17`
+- `tex/sections/appendix_e.tex:L31-45`
 
-### 问题根因
+**根因**
 
-论文比较了模型均值的极差 95.7 天和 scaffold 均值的极差 17.1 天，随后得出：
+正文比较六个模型的均值极差 95.7 天，与三个 scaffold 的均值极差 17.1 天，然后得出：
 
 > confirming that bottlenecks lie in base model decisions rather than scaffolding.
 
-该推论缺少统计基础。
+这个推断没有得到实验设计支持。
 
-- 六个模型和三个 scaffold 的极差本身不可直接比较。
-- 跨模型取平均可能抵消异质的 scaffold 效应。
-- Reflection 和 Plan-and-Act 存在额外调用。
-- Plan-and-Act 提供特定低价采购示例。
-- GPT-5.5 只运行 ReAct。
-- GPT-5.5 的生成参数与其余模型不同。
+六组极差与三组极差并非可直接比较的效应量。不同模型可能对 scaffold 有相反的响应，汇总均值会抵消这些差异。
 
-Table 7 中 Plan-and-Act 的平均净资产为 4,050，ReAct 为 651，虽然波动较大，也说明单纯以生存均值极差判断 scaffold 不重要并不充分。
+Table 7 中 Plan-and-Act 的平均净资产为 4,050，ReAct 为 651，差距值得进一步分析。
 
-此外，DeepSeek Plan-and-Act 属于完成全部 180 日的配置，这本身值得进一步解释。
+此外：
 
-### 修改建议
+- GPT-5.5 只有 ReAct；
+- Reflection 和 Plan-and-Act 有额外调用；
+- 模型实际 Token 消耗差异显著；
+- 最多 50 execution turns 并没有统一总推理预算。
 
-正文增加六模型乘三 scaffold 的结果矩阵，至少报告存活、净资产和 \(S_3\)。
+**修改建议**
 
-利用相同模型和种子的配对差异，分析 scaffold 主效应及模型交互。
+报告完整的 \(6\times3\) 模型与 scaffold 结果矩阵，给出同模型、同环境种子下的配对差异。
 
-同时报告 planning、reflection 和 execution 的实际调用数及 token 开销。
+补充一个模型、scaffold 和交互项的效应分解，并将 GPT-5.5 的跨模型比较限制在统一的 ReAct 子集。
 
-推荐改写：
+如要证明严格预算公平性，增加 matched-token 或 matched-call 实验。**[NEED-NEW-EXPERIMENT]**
 
-> Mean survival ranges from 67.9 to 85.0 days across the three scaffolds. The variation across model averages is larger, although individual models may respond differently to each scaffold.
+当前可接受的表述为：
 
-[EnterpriseBench §4.2](https://aclanthology.org/2026.findings-emnlp.932.pdf) 对 Beer Game 的分析明确展示了不同 backbone 下方法排名的变化，是这部分实验组织的直接参考。
+> Mean survival varied more across the six models than across the three scaffolds. The aggregate comparison leaves open how individual models respond to each scaffold.
 
 ---
 
-## M10　[CONTENT] 最低价采购示例构成直接的实验提示混淆
+## M11 · MAJOR [CONTENT] 最低报价行为可能受到 Prompt 与工具示例诱导
 
 **位置**
 
-- `tex/sections/appendix_e.tex:L23-27,L51-62`
-- `tex/sections/analysis.tex:L23-46`
+- `tex/sections/analysis.tex:L25-46`
+- `tex/sections/appendix_e.tex:L8-27,L51-57`
 - `tex/sections/limitations.tex:L18-21`
 
-### 问题根因
+**根因**
 
-工具描述提供：
+主文指出 Prompt 和工具示例同时包含质量提醒与最低报价代码。
 
-> Find cheapest supplier for target SKUs
+然而 Figure 6 展示的系统 Prompt 未给出该代码示例，完整 JSON schema 也未出现在论文中。
 
-Plan-and-Act 的执行提示还明确提供最低价供应商选择的编程示例。
+这直接影响论文最重要的行为诊断之一。
 
-论文却把 cheapest-quote sourcing 作为 Agent 短期决策偏好的关键发现。
+如果 Agent 复制了工具说明中展示的最低报价逻辑，那么观察到的 55.7% 最低报价率可能部分来自示例遵循。
 
-这有多种可行解释。
+同样，现金充足和检索过退货率也不足以证明 Agent 已正确识别质量差异及其未来价值。退货率具有观测误差和滞后性，而供应商质量本身随时间变化。
 
-- 模型根据经济判断偏好低价。
-- 模型模仿给定的标准操作示例。
-- 模型采用更容易实现的代码模板。
-- 模型无法将不同来源的质量数据对应到具体供应商。
+**修改建议**
 
-仅在 Limitations 中披露该问题，仍不足以消除它对主结论的影响。
+- 在 Appendix E 原样展示涉及供应商选择的示例和可见字段。
+- 明确示例适用的模型、scaffold 和种子范围。
+- 报告实际使用该示例对应操作模式的统计。
+- 对比原始示例、中立示例和质量感知示例。**[NEED-NEW-EXPERIMENT]**
 
-### 修改建议
-
-**[NEED-NEW-EXPERIMENT]** 建议采用最小 prompt sensitivity experiment。
-
-| 条件 | 示例内容 |
-|---|---|
-| Original | 原始最低价示例 |
-| Neutral | 查询并列出候选供应商，不提供选择规则 |
-| Quality-aware | 展示如何联合读取质量与报价 |
-
-优先覆盖 GPT-5.5、DeepSeek-V4-Pro 和一个典型低价采购模型。
-
-若本轮无法补做，统一删除 `short-horizon sourcing`、`short-term cost bias` 等认知归因，仅保留可观察到的行为。
-
-> Under the evaluated prompts, agents frequently select the lowest quoted price even when recent supplier return records are available.
+在此之前，保留 *cheapest-quote selection frequency* 作为行为发现，删除推断 Agent 具有短视偏好或明确忽视已有证据的强表述。
 
 ---
 
-## M11　[CONTENT] 信号消融同时改变信息、估计量与策略，尚不足以区分机制贡献
+## M12 · MAJOR [CONTENT] 消融实验的配对关系、随机性和信息来源存在缺口
 
 **位置**
 
-- `tex/sections/appendix_b.tex:L47-63`
-- `tex/sections/appendix_d.tex:L13-45,L61-67,L97-114`
-- `tex/sections/analysis.tex:L34-46`
+- `tex/sections/appendix_d.tex:L13-64,L77-105,L119-164,L194-198`
+- `tex/sections/appendix_e.tex:L48-49`
+- `tex/sections/analysis.tex:L34-42,L132-145`
+- `tex/tables/aggregate_main_results.tex:L17-21`
 
-### 问题根因
+**根因**
 
-Table 10 中的 supplier-rating proxy 依赖内部按供应商分组的评价记录。此信息与 LLM 可见的 SKU 平均评分不同。
+同一 OR-Composite 参考策略在相同标称种子下出现以下不同净资产均值。
 
-同时，OR 的 proxy 使用 low-star share，privileged heuristic 使用 shrinkage 后的平均评分。替换分别改变了观测变量和估计方法。
+| 来源 | OR-Composite 净资产 |
+|---|---:|
+| Table 1 | 96,383 |
+| Table 10 | 98,154 |
+| Table 11 | 94,333 |
+| Table 12 | 96,007 |
 
-因此：
+独立实验批次产生差异本身可以接受。Table 10 也明确指出使用独立批次中的匹配对照。
 
-- Table 10 不能直接识别 Agent 可见信息的价值。
-- Privileged heuristic 与 OR 的差额不能视为纯信息价值。
-- 两种方法的差额也不能作为理论最优上界。
+问题是 Appendix E 同时披露 NumPy 随机数无法保证跨批次复现。当前尚不清楚不同策略是否真正共享了相同的外生随机过程。
 
-Appendix B 最后一点已经说明了这个限制，应在正文首次介绍 reference policy 时说明。
+如果供应商选择改变订单数量，随后改变随机数调用顺序，则相同标称种子并不能保证政策间的一一配对。
 
-Table 11 的 factorial 设计更好，但仍需要明确改变供应商时，定价公式使用原先供应商的成本和退货估计，还是实际执行供应商的成本和估计。
+另外存在两项具体问题：
 
-### 修改建议
+1. Table 10 的 supplier-rating proxy 使用供应商聚合评分，而 Table 6 只明确列出 SKU 平均评分与供应商退货率。该 proxy 是否需要额外特权信息尚未说明。
+2. `analysis.tex:L139-141` 称两个策略均存活，但 Table 12 的最低报价策略仅有 2/3 完成，均值为 179.7 天。
 
-将两组实验明确分开。
+**修改建议**
 
-- Table 10 称作 sourcing-rule sensitivity。
-- Table 11 称作 sourcing-by-rating-feedback interaction。
+- 报告每组实验的独立批次和随机过程控制方式。
+- 区分供应商、新闻、需求、交付、退款和评级随机流。
+- 给出十种子 interaction effect 的置信区间估计方法。
+- 定义 supplier-rating proxy 的可见性、阈值、平滑与空样本处理。
+- 若目前未实现稳定配对，采用独立重复实验分析，或重新运行受控参考策略消融。**[NEED-NEW-EXPERIMENT]**
 
-显式写出：
+Table 12 对应的正文应直接改为：
 
-\[
-\Delta_{\mathrm{int}}
-=
-(W_{\mathrm{quality,on}}-W_{\mathrm{cheap,on}})
--
-(W_{\mathrm{quality,off}}-W_{\mathrm{cheap,off}}).
-\]
-
-根据 Table 11 的均值：
-
-\[
-(94{,}333-10{,}334)-(106{,}177-108{,}008)
-=85{,}830.
-\]
-
-这个计算是正确的，也值得在正文突出。
-
-**[NEED-NEW-EXPERIMENT]** 如果要估计隐藏质量信息本身的价值，应在同一采购、定价和补货算法内，只替换质量估计器。
+> At the original replenishment targets, all three quality-first runs and two of the three cheapest-quote runs completed 180 days.
 
 ---
 
-## M12　[CONTENT] Related Work 和 Figure 1 对邻近工作的能力刻画过粗
+## M13 · MAJOR [CONTENT] Related Work 对最近邻工作的区分不足，遗漏直接相关的 ACL Main 工作
 
 **位置**
 
-- `tex/sections/introduction.tex:L4-7,L29-54`
+- `tex/sections/introduction.tex:L29-54`
 - `tex/sections/related_work.tex:L8-19`
 - `tex/tables/benchmark_comparison.tex:L12-33`
 
-### 问题根因
+**根因**
 
-Figure 1 给出的 prior benchmark 抽象为：
+Related Work 目前使用三段概括大量工作。虽然 Table 3 包含较丰富的横向维度，但正文没有充分解释几个最容易被审稿人质疑的新意边界。
 
-- Price only。
-- Simplified demand。
-- Final outcome only。
+### 应补引 Market-Bench
 
-这些表述对于说明假想的简化环境是成立的，但不足以代表当前最接近的公开文献。
+[Market-Bench，ACL 2026 Main](https://aclanthology.org/2026.acl-long.1853.pdf)，首次公开 2026-04-07，`full_text`。
 
-尤其：
+其 §3.2–3.6 已经耦合零售商采购、定价、库存、有限资金、竞争和经营轨迹，并在 §4.3 分析采购成功、供货率、利润之间的关系。
 
-- STOCKTAKE 已有诊断与行动分离。
-- AutoVend 已有真实数据、复杂需求、规则基线和运营过程指标。
-- E-Commerce Bench 已有品类竞争和经营声誉反馈。
-- CoffeeBench 已有零售商之间需求互动及消费者忠诚度。
-- [Market-Bench，ACL 2026](https://aclanthology.org/2026.acl-long.1853/) 已使用采购、定价、经营轨迹与多类经济指标。
-- [EnterpriseBench，Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.932/) 已覆盖部分可观察的库存决策和延迟反馈。
+RetailBench 的差别在于长期单店经营、拟合的同店商品需求、易腐库存和供应商质量反馈。应在正文和 Table 3 中定位。
 
-Table 3 的完整比较有价值，但二元或半支持标记容易掩盖参数拟合、合成需求、规则干预及行为诊断之间的区别。
+### STOCKTAKE 应从罗列式引用提升为重点对比
 
-### 修改建议
+[STOCKTAKE，arXiv 2026](https://arxiv.org/pdf/2607.13618)，首次公开 2026-07-15，`full_text`。
 
-增加 AutoVend 和 Market-Bench，进一步解释 STOCKTAKE 与本文的诊断对象之差。
+其 §3–5 已经直接研究 perception–action gap，且使用基于 rationale 的状态识别和条件缺货指标。
 
-在表中至少拆分下列维度。
+本文的差别在于观察实际工具检索行为，以及同时评价价格和供应商选择。应明确检索记录与正确理解隐状态之间的区别。
 
-- Real-sales calibration。
-- Estimated price response。
-- Product-level rating feedback。
-- Evidence access audit。
-- Belief elicitation。
-- Action-level reference comparison。
-- Post-stockout follow-up。
+### MerchantBench 已经包含真实需求与评分反馈
 
-建议 Related Work 改写：
+[MerchantBench，arXiv 2026](https://arxiv.org/pdf/2607.28956)，首次公开 2026-07-31，`full_text`。
 
-> AutoVend calibrates product demand from vending transactions and evaluates inventory allocation across sites. E-Commerce Bench models category capacity and links returns to store reputation. STOCKTAKE measures whether agents recognize disruptions and respond effectively. RetailBench connects supplier quality to item-level ratings and audits record retrieval, sourcing, pricing, and replenishment within the same operating trajectory.
+其 Equation (3) 明确将商品需求记录、价格弹性、商店评分和商品曝光耦合。论文随后说明 dropshipping 商家无需预先持有库存。
 
----
+因此本文更独特的部分是预先补货、库存老化与供应商质量反馈共同产生的决策问题。
 
-## M13　[WRITING] 正文的叙事空间分配失衡，关键实验被挤在第 7–8 页
+### CoffeeBench 的需求机制应更精确地表述
 
-**位置**
+[CoffeeBench，arXiv 2026](https://arxiv.org/pdf/2606.16613)，首次公开 2026-06-15，`full_text`。
 
-- `tex/sections/introduction.tex:L56-123`
-- `tex/sections/related_work.tex:L1-19`
-- `tex/sections/environment_construction.tex:L127-250`
-- `tex/sections/analysis.tex:L18-85,L114-152`
-- PDF 第 2–8 页
+其 §3.4 与 Appendix D.2 已经包含价格、品牌忠诚、天气、节庆、两家零售商之间的销售分配，以及缺货后的需求转移。
 
-### 问题根因
+本文可以准确强调其缺少同店 SKU 间的交易拟合竞争模型。Figure 1 中的泛化标签 *Price only* 容易遮蔽这些细节。
 
-当前正文节奏大致如下。
+**修改建议**
 
-| 页面 | 主要内容 | 审稿观察 |
-|---|---|---|
-| 1–2 | Abstract、Introduction、Figure 1 | 结果和贡献重复 |
-| 3 | Introduction 尾段、Related Work、环境开头 | 背景较分散 |
-| 4–5 | 环境、交互、指标和参考策略 | 定义密集，直觉不足 |
-| 6 | Setup、主实验文字、Analysis 开头 | 主表与正文分离 |
-| 7 | Table 1、Figure 3、行为分析 | 多个关键统计量集中在极小空间 |
-| 8 | Table 2、缺货恢复、相关性、消融、Conclusion | 关键因果证据主要依靠文字罗列 |
+将 Related Work 的核心段落重写为按机制对比：
 
-最有说服力的 Table 11 和 Table 12 位于第 17 页，而 Introduction 的概念图和方法分类图各占据较多正文空间。
-
-Figure 5 的决策组件正是全文诊断的核心，也被安排在附录。
-
-### 修改建议
-
-建议重新分配正文。
-
-| 章节 | 建议篇幅 |
-|---|---:|
-| Abstract + Introduction | 1.35 页 |
-| Related Work | 0.55 页 |
-| Environment | 1.40 页 |
-| Evaluation and References | 1.30 页 |
-| Experimental Setup | 0.65 页 |
-| Main Results | 1.05 页 |
-| Analysis | 1.45 页 |
-| Conclusion | 0.25 页 |
-| 合计 | 8.00 页 |
-
-优先将 Table 11 的精简版本、Table 12 的 interaction 图和 Figure 5 的核心信息移入正文。
-
-Analysis 开头可直接改成：
-
-> The three decision components differ substantially across models. Order coverage varies most, while supplier selection remains close to the uniform-choice reference for several models. We examine how these decisions relate to stock availability, returns, and survival.
+> CoffeeBench models price-sensitive competition between retailers, while MerchantBench links store ratings and listing exposure to order arrivals. Market-Bench evaluates procurement and pricing under competitive supply constraints. RetailBench studies how replenishment, supplier quality, and pricing interact within a store that holds perishable inventory. STOCKTAKE evaluates whether agents act on correctly identified disruptions. Our evaluation instead records which information agents retrieve before individual retail actions.
 
 ---
 
-# 五、MINOR 问题与逐句写作审查
-
-## m1　[CONTENT] Table 12 与正文对完成率的描述不一致
-
-**位置**
-
-- `tex/sections/analysis.tex:L132-141`
-- `tex/sections/appendix_d.tex:L85-93,L125-129`
-
-Table 12 中 \(1.00\times\) cheapest-quote 的完成率为 2/3，平均天数为 179.7。
-
-正文和附录均称 `both survive`，这与表格不完全一致。
-
-此外，`All paired deltas hold in sign on 3/3 seeds` 需要区分净资产差额、严格正的存活差额和存活时间相等的情况。OR 的三个种子均为 180 日，另一策略已有两个种子为 180 日，存活差额必然包含平局。
-
-建议改为：
-
-> At the full replenishment target, quality-first sourcing completes all three runs, while cheapest-quote sourcing completes two. Mean final net worth falls from 96,007 to 8,014.
-
----
-
-## m2　[CONTENT] 品类映射在模拟器和评分脚本之间不一致
-
-**位置**
-
-- `tex/sections/appendix_a.tex:L68-71`
-- `tex/sections/appendix_c.tex:L136-139`
-
-五个 fabric-softener SKU 使用 `Frozen Entrees` 类别，而 \(S_3^{\mathrm{qty}}\) 和 \(S_4\) 使用不同版本的类别映射。
-
-由于品类决定需求竞争关系，且评价响应函数也具有类别依赖性，KS 变动不超过 0.01 并不足以证明经营指标不受影响。
-
-建议以实际执行环境的映射作为本轮统一评分口径，重新计算相关指标，报告六个边界事件对模型均值和排名的影响。另将修正后的类别定义作为清晰版本化的新环境配置。
-
----
-
-## m3　[CONTENT] 供应商随机参考值与连续质量指标定义不完整
-
-**位置**
-
-- `tex/sections/analysis.tex:L18-24`
-- `tex/sections/appendix_c.tex:L9-13,L94-101`
-
-20% 是五个供应商均有效且质量最大值唯一时的随机参考值。
-
-但评分规则允许至少两个有效候选，并允许并列最优。因此，准确随机参考应按实际候选集计算。
-
-\[
-B_{\mathrm{random}}
-=
-\frac1{|\mathcal A|}
-\sum_{a\in\mathcal A}
-\frac{|\arg\max_{k\in K_a}\theta_{ak}|}{|K_a|}.
-\]
-
-还应给出 continuous normalized quality 的公式、分母为零时的处理方式，以及 44.7% 和 55.7% 的聚合层级。
-
----
-
-## m4　[CONTENT] 交叉价格弹性的边界、符号和时间索引需要补齐
-
-**位置**
-
-- `tex/sections/appendix_a.tex:L138-165`
-- `tex/sections/environment_construction.tex:L19-21,L80-91,L217-234`
-- `tex/sections/appendix_c.tex:L72-87`
-
-交叉弹性的一般求导是正确的，但 Appendix A 将
-
-\[
-w_{it}\leq \frac{v_{it}}{1+G_{ct}}
-\]
-
-全部归为负交叉弹性，漏掉了等号对应的零弹性。
-
-同时应说明：
-
-- \(V_{ct}=\varnothing\) 时如何定义品类购买及份额。
-- \(\bar r_{jt}\) 是否只包含第 \(t\) 日开业之前已生成的评价。
-- \(t\) 日动作使用的是动作前还是日终竞争商品价格。
-- \(\hat d_{jt}\) 在缺省 \(p\) 时采用哪个价格。
-- \(K_a\)、\(t_a\)、\(\mathcal B_p\)、\(\widetilde L_{je}\) 的首次定义。
-- \(S_1,S_2,S_3\) 组件分母为空时如何处理。
-
-建议将边界句改成：
-
-> The cross-price elasticity is positive when \(w_{it}>v_{it}/(1+G_{ct})\), negative under the reverse inequality, and zero at equality.
-
----
-
-## m5　[WRITING] Abstract 开篇泛化，结尾连续堆叠机制与结论
+## M14 · MAJOR [WRITING] Introduction 与 Abstract 提前重复结论，主线推进缓慢
 
 **位置**
 
 - `tex/sections/abstract.tex:L1-23`
+- `tex/sections/introduction.tex:L11-123`
+- `tex/sections/conclusion.tex:L1-11`
 
-### 问题句群
+**根因**
 
-- L1–2 的 `are increasingly studied` 信息密度低。
-- L3–7 在具体研究问题之前列举五个因素。
-- L8–12 重复说明价格影响需求。
-- L13–18 连续使用 `To diagnose`、`Across seven LLMs` 等句首引导结构。
-- L19–23 同时使用 `While`、冒号和 `whereas`，并把观察性分析写成确定性因果关系。
+正文 Introduction 从 PDF 审稿行 033 延续到 152，贡献列表跨入第 3 页。
 
-### 建议整段改写
+信息重复次数较多：
 
-> Retail agents must coordinate purchasing, pricing, and replenishment as their decisions change future demand. RetailBench evaluates these decisions in a supermarket with 96 products over 180 trading days. Historical transactions provide item-level price responses and seasonal demand patterns. A simulated feedback mechanism links supplier quality to refunds, customer ratings, and subsequent sales. Four trajectory metrics measure product monitoring, record retrieval, decision quality, and stockout response. Across 57 rollouts of seven large language models (LLMs), only six reach day 180. GPT-5.5 achieves a mean final net worth of 21,881, compared with 96,383 for a rule-based operations research policy. Order-quantity compliance has the strongest association with survival among the decision components. In controlled experiments with the reference policy, choosing the cheapest supplier reduces final net worth by 89.0% when ratings affect demand.
+- 真实交易拟合与经营交互在摘要、Introduction 方法段和贡献第一点重复。
+- 四项指标在摘要、Introduction 方法段和贡献第二点重复。
+- 定量决策和短视采购在摘要、Introduction 结果段、贡献第三点和 Conclusion 重复。
 
-这个版本仅使用论文已经报告的数字，明确区分 LLM 观察与 OR 干预。
+这种重复占用了本可用于阐明指标必要性和实验归因的空间。
+
+摘要首句：
+
+> Large language model (LLM) agents are increasingly studied for autonomous business management.
+
+没有提供论文特有的信息。
+
+**建议的摘要改写**
+
+> A retailer can lose sales after overlooking a stockout or after placing an inadequate order despite checking inventory. Aggregate operating outcomes cannot distinguish these behaviors. We introduce RetailBench, a supermarket simulation in which large language model (LLM) agents manage 96 perishable products for up to 180 days. Weekly supermarket transactions inform seasonal price responses, while supplier quality affects future demand through customer ratings. Four trajectory metrics measure product monitoring, evidence retrieval, decision compliance, and stockout response. Across 57 rollouts with seven LLMs, six runs completed the full horizon. GPT-5.5 achieved a mean final net worth of 21,881, compared with 96,383 for an operations research policy. Order-quantity compliance correlated with survival across LLM rollouts. In controlled experiments with the reference policy, disabling rating feedback largely removed the net-worth difference between quality-first and cheapest-quote sourcing.
+
+此版本没有加入新的实验数字，并明确区分 LLM 观察与参考策略干预。
 
 ---
 
-## m6　[WRITING] Introduction 存在重复贡献总结、句首状语轮换和空泛过渡
+## M15 · MAJOR [WRITING] Analysis 段落过度压缩，多个论证步骤被塞进同一句
 
 **位置**
 
-`tex/sections/introduction.tex:L11-123`
+- `tex/sections/analysis.tex:L25-46,L58-68,L126-152`
 
-| 行号 | 原文问题 | 建议英文改写 |
-|---|---|---|
-| L11–14 | `have attracted growing interest for their potential` 属于泛化背景 | `Retail agents make repeated purchasing and pricing decisions under cash and inventory constraints.` |
-| L15–18 | `Unlike tasks...` 后接抽象的 `The consequences...` | `A purchase changes cash immediately and can affect sales weeks later.` |
-| L19–23 | `For example` 与 `Over time` 连续用状语推动段落 | `A cheaper supplier may reduce procurement costs. Lower product quality can subsequently increase refunds and depress customer ratings.` |
-| L24–27 | 抽象名词化和长不定式 | `A final balance sheet cannot reveal whether an agent missed a record or misjudged an order quantity.` |
-| L29–39 | `Existing benchmarks`、`Several business benchmarks` 近义重复 | `Existing business simulations vary in how they model these dependencies.` |
-| L40–46 | 重复前段的案例和问题 | `Two agents can incur similar losses after different decisions. One overlooks a stock shortage, while the other orders too little after inspecting inventory.` |
-| L47–54 | `However` 转折过长，`feedback on product quality` 语义方向不清 | `Inventory benchmarks evaluate replenishment decisions under externally specified demand. Retail prices and supplier-dependent ratings can also change what customers buy.` |
-| L56–60 | `To address these limitations, we introduce` 属于泛化过渡 | `RetailBench connects these decisions in a partially observable supermarket simulation.` |
-| L63–74 | `To model` 与 `To identify` 反复用相同句法 | `Historical transactions determine item-level price responses. A two-stage choice model couples products within each category. The evaluator then reconstructs record access and operating decisions from each trajectory.` |
-| L75–80 | 两句重复介绍 reference policies | `Two reference policies differ in their access to supplier quality and news effects.` |
-| L82–94 | `Our evaluation`、`Process-level evaluation`、`Even`、`Despite` 缺少具体推进 | `Only six of 57 rollouts reach day 180. GPT-5.5 completes all three runs and retrieves the required records for 98.6% of evaluated actions. Its decision score remains 13.5 points below OR-Composite.` |
-| L95–101 | 使用冒号和强因果动词重复摘要 | `Order coverage is most strongly associated with survival. A separate intervention tests how supplier choice affects the reference policy’s net worth.` |
-| L103–123 | `Our contributions are threefold` 后再次重复三段 | 删除该句，将三个 bullet 压缩为环境、评价和干预各一句 |
+**根因**
 
-Introduction 的关键问题是 L56–101 已经完整讲过方法和发现，L103–123 又进行了一次近似完整复述。
+Supplier selection 段中，从 *Auditing all 5,172 logged order lines* 起的一句话同时承载现金分组、信息覆盖率、采购比例、模型差异、更换供应商的成本与现金比例。
+
+紧随其后的句子又包含消融设置、净资产、存活、交互效应、采购成本、退款和销售额。
+
+读者必须自行重新建立统计口径与逻辑关系。
+
+**建议改写**
+
+> The archived trajectories contain 5,172 order lines. Agents selected the cheapest supplier on 51.1% of lines when cash exceeded 20,000. Fresh return rates distinguished at least two suppliers by one percentage point on 3,666 lines. Agents chose the cheapest quote on 56.5% of these lines. On 44.0%, another supplier had a lower observed return rate. Switching to that supplier would have cost a median of 14.10.
+
+另起一段转向干预：
+
+> The sourcing experiment tests how these choices affect store performance under OR-Composite. With rating feedback enabled, mean final net worth fell from 94,333 under quality-first sourcing to 10,334 under cheapest-quote sourcing. Disabling the feedback channel reduced the difference to 1,831 in favor of cheapest-quote sourcing. The interaction reached 85,830 across three seeds.
+
+这样的段落顺序使读者先理解观察事实，再理解控制实验。
 
 ---
 
-## m7　[WRITING] Related Work 依靠枚举和机械对照，缺少紧邻工作的逐层推进
+## M16 · MAJOR [WRITING] 两张大型示意图的信息增量不足，且 Figure 2 章节引用错误
 
 **位置**
 
-`tex/sections/related_work.tex:L8-19`
+- `tex/sections/introduction.tex:L1-9`
+- `tex/sections/related_work.tex:L1-6`
+- `paper.txt:L68-92,L222-236`
+- `tex/sections/experiment.tex:L37-47`
+- `tex/sections/appendix_c.tex:L6-17`
 
-L9、L13、L18 三段分别以 `Interactive benchmarks`、`Recent benchmarks`、`Classical inventory control` 开始，并持续依靠长文献列表与 `whereas`、`while` 完成论述。
+**根因**
 
-L10 的 `irreversible state transitions across cash, inventory, and reputation` 过于绝对。库存和现金可以恢复，真正不可逆的是已经发生的交易、损耗和支出。
+Figure 1 使用 *Existing benchmarks*、*Price only*、*Final outcome only* 和 *Poor decisions* 等抽象概念，更接近研究动机提纲。现有近邻已经拥有供应商、需求转移、评分反馈与过程评价，因此概括过宽。
 
-建议整段按研究问题组织。
+Figure 2 展示环境与 Agent 的模块划分，但缺乏单次实际决策、结算和未来反馈的数值过程。
 
-> Long-horizon agent benchmarks evaluate decisions whose consequences persist across interactions. Retail operations add a financial constraint because procurement commits cash before products generate revenue.
->
-> Business simulations capture different sources of delayed feedback. CoffeeBench models supplier reliability and competition between retailers. E-Commerce Bench links returns to store reputation, and AutoVend evaluates replenishment and inventory allocation across vending sites.
->
-> InventoryBench compares ordering decisions with operations research policies. STOCKTAKE further examines whether agents act on detected disruptions. RetailBench extends this line of evaluation to interacting products whose demand changes with retail prices and supplier-dependent ratings.
+此外，Figure 2 在编译稿中的标签为：
 
-这段应保留相应引用。
+- Data-Grounded Environment §3.2；
+- Agent Interface §3.3。
+
+实际章节分别为 §3.1 和 §3.2。
+
+**修改建议**
+
+将 Figure 1 的左半部分改为一个完整的商品决策示例，展示两家供应商的可见报价、历史退货率、不同交付时间和隐藏质量。右半部分展示采购、到货、销售、评分变化与后续需求。
+
+Figure 2 可以缩减为单栏时序图，明确标出：
+
+> Morning observations → Tool queries → Business actions → Sales and refunds → Deliveries and rent → Next-day observations
+
+建议给 Figure 3 增加误差线和有效样本数，将 Figure 5 的 \(S_3\) 分解提升至正文。
+
+推荐图注：
+
+> A retail decision and its delayed consequences. The agent observes supplier quotes and historical returns before ordering. The simulator records batch quality at purchase and uses subsequent customer ratings to update demand.
 
 ---
 
-## m8　[WRITING] Method 的公式引入过度依赖前置条件，部分句子缺少完整语义主干
+# 六、MINOR 问题与逐节文风检查
+
+以下意见同时覆盖数学记号、叙事衔接、首现解释与用户指定的八条文风规范。
+
+## m1 · MINOR [WRITING] 标题存在名词堆叠，LLM 首次出现未展开
+
+**位置**：`tex/main.tex:L73`
+
+现标题中的 *Benchmarking and Diagnosing Long-Horizon Decision-Making of LLM Agents in Data-Grounded Retail Operations* 同时包含多个抽象名词。
+
+建议缩短为：
+
+> RetailBench: Evaluating Long-Horizon Retail Decisions by Language Model Agents
+
+如果希望突出过程评价：
+
+> RetailBench: Diagnosing Long-Horizon Retail Decisions by Language Model Agents
+
+---
+
+## m2 · MINOR [WRITING] 摘要对价格响应重复解释
+
+**位置**：`tex/sections/abstract.tex:L10-12`
+
+原句已经引入 seasonal item-level price responses，随后再次描述 prices affect current demand。
+
+建议：
+
+> The simulator estimates seasonal price responses from supermarket transactions and links supplier quality to future demand through customer ratings.
+
+---
+
+## m3 · MINOR [WRITING] Introduction 开头依赖泛泛的研究趋势陈述
+
+**位置**：`tex/sections/introduction.tex:L11-27`
+
+*have attracted growing interest*、*potential to autonomously manage* 与 *The consequences of these decisions often take time to emerge* 提供的信息较少。
+
+建议直接从经营冲突切入：
+
+> A low procurement price immediately preserves cash. If the supplier delivers lower-quality products, subsequent refunds and ratings can reduce sales weeks later. Evaluating a retail agent therefore requires tracing its decisions across several trading days.
+
+---
+
+## m4 · MINOR [WRITING] Introduction 中需求与商品质量之间的因果方向写反
+
+**位置**：`tex/sections/introduction.tex:L47-54`
+
+原文：
+
+> ignore the effects of retail prices and customer feedback on product quality
+
+这会被理解为零售价和顾客反馈影响商品质量，而本文实际机制是商品质量影响评分，评分影响需求。
+
+建议：
+
+> These inventory benchmarks treat demand as exogenous to retail prices and customer ratings. This assumption limits the evaluation of joint pricing, sourcing, and replenishment decisions.
+
+---
+
+## m5 · MINOR [WRITING] Introduction 连续目的状语与第一人称主语形成机械节奏
+
+**位置**：`tex/sections/introduction.tex:L56-80`
+
+相邻结构包括：
+
+- To address these limitations, we introduce ...
+- To model customer demand, we estimate ...
+- To identify where agents struggle ..., we evaluate ...
+
+三组句子虽然被其他句子隔开，深层句法仍然重复。
+
+建议：
+
+> RetailBench places an agent in charge of 96 perishable products across 19 categories. Weekly scanner records provide product-level demand parameters. A two-stage attraction model couples products within each category. The evaluation then traces information retrieval, individual decisions, and responses to stockouts.
+
+---
+
+## m6 · MINOR [WRITING] 贡献部分使用模板化总结，重复同一语义主语
+
+**位置**：`tex/sections/introduction.tex:L82-123`
+
+*Our evaluation ...*、*Our contributions are threefold*、*We introduce ...* 和 *Our evaluation ...* 在有限篇幅内反复出现。
+
+建议删除 *Our contributions are threefold*，将贡献列表压缩为三个对象明确的句子。
+
+> RetailBench combines transaction-estimated demand with inventory and supplier feedback.  
+> Four process metrics connect observable agent actions to operational outcomes.  
+> Controlled policy experiments quantify how replenishment targets and customer ratings affect store performance.
+
+---
+
+## m7 · MINOR [WRITING] Related Work 连续使用类别概述和 whereas 转折
+
+**位置**：`tex/sections/related_work.tex:L8-19`
+
+三个小段落分别以 *Interactive benchmarks evaluate*、*Recent benchmarks evaluate* 和 *Classical inventory control balances* 开始，随后反复使用 *whereas* 与本文形成对照。
+
+建议围绕具体邻近机制组织内容：
+
+> InventoryBench isolates order quantities under uncertain demand and lead times. STOCKTAKE adds hidden disruptions and evaluates agents’ diagnoses. RetailBench introduces pricing and supplier choices that change the demand agents subsequently face.
+
+---
+
+## m8 · MINOR [CONTENT] 缺少正式的任务目标与多指标优先级
+
+**位置**：`tex/sections/environment_construction.tex:L1-9,L109-134`；`tex/sections/appendix_e.tex:L21-22`
+
+正文任务目标是增长净资产并保持偿付能力，Prompt 则要求 *earn more profit while keeping the store operating stably*。
+
+利润、最终净资产、存活天数和避免破产并非等价目标。
+
+应说明：
+
+- 主排名依据；
+- 生存与净资产发生冲突时的优先级；
+- 是否允许通过持有高价值库存提高终局分数；
+- Prompt 是否明确告知评价规则。
+
+可采用明确的目标定义，例如：
+
+> The primary outcome is net worth at termination. Survival days and the four process metrics characterize how each policy reaches that outcome.
+
+如果实际排名有不同规则，应按真实规则写明。
+
+---
+
+## m9 · MINOR [CONTENT] 状态、批次与时间索引存在符号歧义
 
 **位置**
 
-`tex/sections/environment_construction.tex:L14-250`
+- `tex/sections/environment_construction.tex:L19-21,L69-79,L198-229`
+- `tex/sections/appendix_a.tex:L263-277`
+- `tex/sections/appendix_b.tex:L38-64`
 
-重点修改以下句群。
+建议统一处理以下问题。
 
-| 行号 | 问题 | 示范改写 |
+| 符号 | 当前歧义 | 修改建议 |
 |---|---|---|
-| L14–21 | 被动结构、长枚举 | `Historical scanner records provide the demand parameters and customer counts. The simulator specifies shelf lives, supplier cycles, rating responses, and market events.` |
-| L25–29 | `We estimate... and modify...` 同时承担拟合与模拟两种作用 | `Weekly transactions determine baseline attraction and seasonal price sensitivity. Ratings and news modify each item’s attraction during simulation.` |
-| L42–50 | `Using a fixed...` 修饰对象不清，参数说明挤在公式前 | `Customers first decide whether to buy from category \(c\). Conditional on purchase, they select an available item in proportion to its attraction.` |
-| L55–58 | 分号连接两个机制 | `A price cut increases the focal item’s share and can expand category demand. The net effect on competing items depends on their relative attraction.` |
-| L69–79 | 质量、延迟、退款和评价内容过密 | `Each product has five suppliers. An order fixes the unit cost and quality of its batch. Batch quality determines the refund probability and the distribution of customer ratings.` |
-| L80–91 | `rather than`、`while` 和长插入语 | `Agents observe average product ratings and supplier return statistics. Changes in product ratings modify subsequent demand through a category-specific response function.` |
-| L94–104 | 新闻、订单、过期、租金连续罗列 | `News events affect demand or procurement costs for four to six days. Orders consume cash immediately and arrive after the quoted lead time. Unsold inventory loses value as it ages.` |
-| L109–125 | `Each rollout`、`Day t`、`Within a daily turn limit` 逐项描述，未突出交互循环 | `The agent starts each day with its cash balance, shelf status, and product catalog. It can inspect records, analyze observations, and submit business actions through 21 tools.` |
-| L130–134 | 四个指标首次出现时重复列举 | `The evaluator reconstructs record access and business actions from the interaction history. Hidden simulator states provide reference values for the decision and response scores.` |
-| L137–145 | `With ... denoting` 后直接接公式 | `Product monitoring measures how often the agent queries items sold on the preceding day. Let \(\mathcal Y_{t-1}\) contain those items and \(\mathcal Q_t\) contain items returned by eligible queries.` |
-| L150–158 | `Over executed order lines...` 堆叠完整评分条件 | `Each executed order or price update requires a set of recent records. An action satisfies the evidence criterion when all required records are available before execution.` |
-| L169–176 | 使用 `\textit` 强调普通术语 | `The sourcing score measures how often the selected supplier has the highest available quality.` |
-| L175–202 | 连续三组 `For...` 起句，跨公式重复 | `Pricing and replenishment share a reference demand function. The pricing score compares the selected price with the best price on a fixed grid. The quantity score checks whether the resulting inventory covers the supplier’s lead time without exceeding shelf life.` |
-| L220–239 | `With...`、`Over...` 再次用前置结构代替明确主语 | `A stockout qualifies for evaluation when the remaining inventory position falls below the reference lead-time demand. The response score counts events followed by a compliant order within seven days.` |
-| L243–250 | `privileged heuristic ... privileged reference policy` 重复 | `The privileged heuristic observes current supplier quality and the numerical effects of active news events.` |
-
-方法部分应优先建立经济直觉，然后引入符号和公式。当前不少段落先描述变量集合与 eligibility，读者需要读完公式才能反向理解指标目的。
+| \(x_t\) | 开盘、操作后还是结算状态 | 明确定义开盘和收盘快照 |
+| \(M_t\) | turn 数还是 tool call 数 | 分开定义 |
+| \(\sigma_j\) | 需求拟合残差和 OR 销量标准差复用 | 区分 \(\sigma_j^{\mathrm{fit}}\) 与 \(\sigma_j^{\mathrm{sales}}\) |
+| \(L^{\max}_{jke}\) | \(e\) 是事件还是日期 | 改为 \(L^{\max}_{jk,t_e}\) |
+| \(c_j\) | 当前报价、历史成本还是有效库存成本 | 首次使用时定义 |
+| \(\bar Y_j\) | 特权策略基础需求缺少统计窗口 | 给出计算方法 |
+| \(b\in\mathcal I_t\) | 批次或单件商品 | 若为批次，Equation (13) 需要数量系数 |
 
 ---
 
-## m9　[WRITING] Experiment 和 Analysis 出现抽象判断先行、数字堆叠以及防御性表述
+## m10 · MINOR [CONTENT] 结算顺序与保质期边界需要明确
+
+**位置**：`tex/sections/appendix_a.tex:L263-269`
+
+当前先销售，再移除满足 \(t>\mathrm{expiry}\) 的库存。
+
+如果销售集合没有提前排除过期商品，就可能在规定过期日后继续销售。
+
+应直接说明 \(I_{jt}^{\mathrm{sell}}\) 是否已经剔除过期商品，给出 day of order、day of arrival、first sellable day 和 last sellable day 的例子。
+
+---
+
+## m11 · MINOR [CONTENT] \(S_1,S_2\) 对批量工具与缺失动作的评价存在未定义情形
+
+**位置**：`tex/sections/environment_construction.tex:L136-163`；`tex/sections/appendix_c.tex:L50-88`
+
+需要说明：
+
+- 查询全部商品与显式传入全部 SKU 的差异；
+- `execute_code` 内部查询是否被完整记录；
+- 工具返回记录是否等价于 Agent 实际读取；
+- 没有已售商品、订单或价格更新时如何计算指标；
+- 当日被拒绝的订单是否被排除后造成选择偏差；
+- freshness window 的 1 day 是否包含前一日。
+
+特别是 \(S_2\) 允许 SKU 评分或供应商退货记录作为质量证据，但二者的信息粒度不同，应分别统计。
+
+---
+
+## m12 · MINOR [WRITING] 明确存在三处正文斜体，建议全部移除
+
+**位置**：`tex/sections/environment_construction.tex:L169,L175-176`
+
+发现：
+
+- `\textit{Top-quality sourcing}`
+- `\textit{pricing}`
+- `\textit{replenishment quantity}`
+
+建议：
+
+> The sourcing score measures the fraction of eligible orders placed with a supplier of maximum current quality. The pricing and replenishment scores use a common reference demand estimate.
+
+正文未发现其他 `\emph{}` 或 `\textit{}`。
+
+---
+
+## m13 · MINOR [WRITING] 分号、冒号及密集插入语影响正文流畅度
+
+以下是正文中最值得逐一处理的位置。
+
+| 精确位置 | 问题 | 示范改写 |
+|---|---|---|
+| `environment_construction.tex:L25-30` | 公式前长句以冒号结尾 | The fitted price response determines baseline attraction. Ratings and news modify this attraction through Equation (1). |
+| `environment_construction.tex:L45-50` | 多重前置成分和括号 | Daily customer traffic determines the number of potential purchases. A category attraction score determines the purchase probability. |
+| `environment_construction.tex:L55-58` | 分号连接两个机制 | A price cut can expand category demand. Its effect on competing products depends on their relative attraction. |
+| `environment_construction.tex:L98-101` | 订单和过期规则由分号连接 | Orders reduce cash immediately and arrive after a stochastic delay. Unsold units expire at the end of their shelf life. |
+| `environment_construction.tex:L130-134` | 冒号后接长对照从句 | The evaluator reconstructs tool queries and business actions from each trajectory. The first two metrics use these records directly. |
+| `environment_construction.tex:L161-163` | 分号连接证据规则 | Orders require fresh inventory, quote, sales, and quality records. Price updates require sales, price, cost, and quality records. |
+| `environment_construction.tex:L169-173` | 分号后继续提供原因 | Historical returns provide a delayed signal because supplier quality changes over time. |
+| `evaluation_protocol.tex:L27-34` | 一个句子定义全部结果指标 | The endpoint metrics are survival and final net worth. Operational metrics cover sales, refunds, expiration, and demand truncation. |
+| `experiment.tex:L18-22` | 分号及括号堆叠 | GPT-5.5 sold 132,200 units and recorded a return rate of 6.5%. Demand exceeded available inventory on 71.5% of trading days. |
+| `analysis.tex:L25-33` | 多冒号与括号堆叠 | The archived orders reveal similar sourcing patterns across cash levels. |
+| `analysis.tex:L34-42` | 多个分号混合不同实验条件 | Disabling rating feedback reduced the net-worth gap to 1,831. Lower procurement costs offset most additional refunds. |
+| `analysis.tex:L52-55` | 冒号引出单模型举例并推断因果 | GLM-5.1 scored 80.7% on pricing and 15.8% on order quantity. Its mean survival was 56.1 days. |
+| `analysis.tex:L61-65` | 否定式自辩、冒号、分号 | Under-ordering occurred on 59.6% of eligible lines when available cash exceeded 20,000. |
+| `analysis.tex:L132-145` | 一个长句报告三档消融和多个指标 | At the smallest replenishment scale, all six runs ended in bankruptcy. At the intermediate scale, all three quality-first runs completed the horizon. |
+| `analysis.tex:L147-152` | 因果从句和分号混合 | Stockout response correlated moderately with survival. Twenty-six of the 51 bankrupt runs retained inventory with positive book value. |
+| `limitations.tex:L9-13` | 多重并列与分号 | Weekly validation shows substantial volume error. Daily dynamics and policy rankings may change after recalibration. |
+
+上述缩写文件名均位于 `tex/sections/`。
+
+---
+
+## m14 · MINOR [WRITING] 防御性表达和超出证据的排他式解释
+
+**位置与建议**
+
+| 位置 | 原表述或语义 | 建议改写 |
+|---|---|---|
+| `experiment.tex:L28-32` | confirming that bottlenecks lie in base model decisions | The six models differed more in mean survival than the three scaffolds. |
+| `analysis.tex:L25-26` | rules out cash distress and missing records | Cheapest-quote selection remained frequent among orders placed with high cash balances and recent return records. |
+| `analysis.tex:L43-46` | we report this behaviorally ... without separating ... | The prompts include both quality guidance and examples that select the cheapest supplier. |
+| `analysis.tex:L61-62` | not merely a by-product of insolvency | Under-ordering also occurred when available cash exceeded 20,000. |
+| `analysis.tex:L126-131` | reflects floor compression and solvency priority rather than irrelevance | Supplier scores concentrated between 12% and 24% in 42 of 57 rollouts, limiting variation in the observed sample. |
+| `analysis.tex:L134-135` | directly reproduces this pattern | A separate experiment varies sourcing rules and replenishment targets in OR-Composite. |
+| `appendix_d.tex:L210-215` | This finding is consistent with ... among bankrupt LLM trajectories | Both sourcing policies failed under the smallest replenishment targets. |
+| `appendix_e.tex:L48-49` | Legacy random-number wiring ... | Independent evaluation batches can produce different NumPy draws under the same nominal environment seed. |
+
+应保留真实的局限性和复现风险。修改重点是将其写成直接、可核查的事实。
+
+---
+
+## m15 · MINOR [WRITING] 首次出现的缩写和技术名称需要补充解释
+
+| 位置 | 名称 | 建议 |
+|---|---|---|
+| `introduction.tex:L75-80` | OR-Composite | *OR-Composite, a rule-based operations research (OR) policy,* |
+| `evaluation_protocol.tex:L14-18` | ReAct | *ReAct, a reasoning-and-acting scaffold,* |
+| `evaluation_protocol.tex:L15-18` | Reflection | 明确是受 Reflexion 启发的自定义 daily reflection variant |
+| `evaluation_protocol.tex:L17-18` | Plan-and-Act | *a daily planning and execution scaffold adapted from Plan-and-Act* |
+| `analysis.tex:L29` | pp | 第一次直接写 *percentage point* |
+| `analysis.tex:L95-110` | CI | *95% confidence interval (CI)* |
+| `appendix_b.tex:L18-29` | Jeffreys upper bound | 简述其为 *a posterior upper bound on the supplier’s return probability* |
+| `appendix_d.tex:L30-38` | SD | *standard deviation (SD)* |
+| `appendix_e.tex:L37` | API | *application programming interface (API)*，或直接使用 *model call* |
+| `appendix_e.tex:L54` | JSON | *JavaScript Object Notation (JSON) tool schemas* |
+
+LLM、SKU、FIFO、KS 在正文中已有展开或明确说明，这些部分处理合格。
+
+---
+
+## m16 · MINOR [WRITING] 附录存在连续 We、被动句和公式说明模板重复
 
 **位置**
 
-- `tex/sections/evaluation_protocol.tex:L13-34`
-- `tex/sections/experiment.tex:L6-32,L49-68`
-- `tex/sections/analysis.tex:L1-85,L114-152`
+- `tex/sections/appendix_a.tex:L155-177`
+- `tex/sections/appendix_b.tex:L14-46,L69-87`
+- `tex/sections/appendix_c.tex:L92-135,L137-210`
+- `tex/sections/appendix_d.tex:L42-66,L168-192,L200-231`
 
-### 1. 删除缺少独立信息的结果引导句
+典型形式包括：
 
-| 位置 | 原表达或问题 | 推荐改写 |
-|---|---|---|
-| `experiment.tex:L6-12` | `To evaluate whether...` 后重复失败结论 | `Six of the 57 LLM rollouts reach day 180. Both reference policies complete all three runs.` |
-| `experiment.tex:L13-16` | `Accounting for half of those completions` 句首绕行 | `GPT-5.5 accounts for three completions and finishes with a mean net worth of 21,881.` |
-| `experiment.tex:L18-22` | `At the operational level`、分号和括号中的辩解 | `GPT-5.5 sells 132,200 units and refunds 6.5% of sales. OR-Composite sells 205,700 units with a 4.3% return rate.` |
-| `experiment.tex:L24-32` | `Comparing... tests whether`，将结果写成证明 | `Across the six models evaluated with every scaffold, average survival varies by 17.1 days between scaffolds.` |
-| `experiment.tex:L49-57` | `locates where agent execution breaks down`、`confirms` | `Monitoring and record retrieval average 75.4% and 68.0%, respectively. Decision agreement averages 42.1%, and eligible stockouts receive compliant follow-up orders in 20.9% of cases on average.` |
-| `experiment.tex:L62-68` | `Even`、`this bottleneck`、`primary barrier` | `GPT-5.5 retrieves the required records for 98.6% of evaluated actions. Its decision score reaches 60.9%, compared with 74.4% for OR-Composite.` |
-| `analysis.tex:L1-6` | 重复上一节最后一个判断，再做章节导览 | `The following analysis separates supplier selection, pricing, and order coverage.` |
+- We evaluate ...
+- The evaluation uses ...
+- We assess ...
+- We construct ...
+- For product ..., we define ...
+- Setting ..., we compute ...
+- We reconstruct ...
+- We define ...
+- We refine ...
 
-### 2. 重写最密集的采购段落
+这些句子中的主语经常没有承担新的语义信息。
 
-`analysis.tex:L25-46` 在约二十行中包括多个百分数、现金区间、模型示例、消融结果和成本分解。
+建议将定义对象直接作为主语。
 
-尤其 `rules out cash distress and missing records` 无法由当前分层比例证明。
+**Appendix A**
 
-建议拆成两个段落。
+> The weekly replay uses historical prices and traffic from 38 stores. Store and temporal splits test whether fitted demand parameters transfer to unseen observations.
 
-> Among 5,172 audited order lines, agents select the cheapest supplier on 55.7% of occasions. This behavior persists when cash exceeds 20,000, with a lowest-price selection rate of 51.1%. Agents retrieve recent return rates for at least two distinguishable suppliers on 3,666 lines. They still choose the cheapest quote on 56.5% of these lines.
->
-> A controlled sourcing intervention measures the financial consequences of this rule. With rating feedback active, switching OR-Composite to the cheapest supplier reduces mean final net worth from 94,333 to 10,334. Disabling rating feedback removes the average loss.
+**Appendix B**
 
-### 3. 控制其他判断性语言
+> A one-sided Jeffreys bound estimates supplier return risk from the preceding 60 days. The policy ranks suppliers by this bound and breaks ties using procurement price and lead time.
 
-| 位置 | 问题 | 推荐改写 |
-|---|---|---|
-| `analysis.tex:L43-46` | `we report this behaviorally ... without separating` 属于自我辩解 | `The execution prompts include examples that select the cheapest supplier, which may influence the observed ordering pattern.` |
-| `analysis.tex:L52-55` | `strong pricing cannot offset` 由单一模型推论 | `GLM-5.1 scores 80.7% on pricing and 15.8% on order coverage. Its mean survival is 56.1 days.` |
-| `analysis.tex:L61-65` | `not merely a by-product`、`cash-unconstrained` 证明不足 | `Under-ordering occurs on 59.6% of eligible lines with at least 20,000 in available cash.` |
-| `analysis.tex:L73-85` | `Across`、`To examine`、`Although` 连续前置衔接 | `The archived trajectories contain 1,514 actionable stockouts. A compliant order follows 23.8% of these events. Another 34.3% receive an order outside the coverage range.` |
-| `analysis.tex:L116-124` | `led by`、`driven by`、`far more closely` 强度超出比较检验 | `Decision scores have the largest observed correlation with survival. After model centering, the correlation is 0.73 for the composite score and 0.67 for order coverage.` |
-| `analysis.tex:L126-141` | `reflects floor compression`、`directly reproduces`，解释过于确定 | `Supplier scores cluster between 12% and 24% in 42 rollouts. The sourcing intervention shows that the financial effect of supplier choice varies with replenishment targets.` |
-| `analysis.tex:L142-145` | 冒号、斜线与连续三个分号堆叠四组结果 | 将四组数字移入表格。正文写 `Among the four policies with 180-day completions, higher mean sourcing scores coincide with higher mean terminal net worth.` |
-| `analysis.tex:L147-152` | `because insolvency stems from` 直接给出因果解释 | `Twenty-six of the 51 bankrupt runs retain positive inventory value at termination. This pattern is consistent with cash shortages despite unsold stock.` |
+**Appendix C**
+
+> Reference demand uses the focal product and all shelved products in its category. A 30-day traffic average determines the customer count. The calculation sets demand noise, rating drift, and news shocks to zero.
+
+**Appendix D**
+
+> The experiment crosses two sourcing rules with three replenishment scales. Both the reorder point and the target inventory level change proportionally.
 
 ---
 
-## m10　[WRITING] 附录中的防御性措辞、句式重复和风险归因需要统一清理
-
-**位置与具体改写**
-
-| 位置 | 问题 | 示范改写 |
-|---|---|---|
-| `appendix_a.tex:L60-63` | `stored under directory 15` 属于实现路径细节，无法说明经济依据 | `Daily traffic equals seven times the recorded customer count at Store 12.` |
-| `appendix_a.tex:L68-71` | 用 KS 变化为类别错误作局部辩解 | `Five fabric-softener products were assigned to the frozen-entree category in the evaluated configuration. Appendix A reports calibration results under both mappings.` 最后一句仅在提供对应结果后使用 |
-| `appendix_a.tex:L112-133` | `closely match` 后堆叠多项不匹配，再以 `All evaluated policies share` 防御 | `Weekly simulations recover within-category shares more accurately than absolute sales. The volume ratio ranges from 0.421 to 0.449 across the two splits.` |
-| `appendix_a.tex:L157-165` | `confirms this pattern` 和分号连接两组结果 | `Positive and negative cross-price elasticities occur equally often on OR-Composite trajectories. The corresponding shares are 50.15% and 49.85% for the privileged heuristic.` |
-| `appendix_a.tex:L171-179` | 冒号、多分号及数字堆叠 | `Supplier cycles range from 120 to 180 days. The top-quality supplier changes over a 60-day interval on 46.0% of evaluated product-days.` |
-| `appendix_b.tex:L5-8` | 括号内强调没有调参，信息位置不恰当 | `The policy parameters were fixed before evaluation on seeds 41, 42, and 43.` |
-| `appendix_b.tex:L59-63` | `Because... rather than a pure ... upper bound` 句式防御 | `The two policies use different observations, assortments, pricing rules, and replenishment targets. Their performance gap combines these effects.` |
-| `appendix_c.tex:L47-50` | 先定义再否定自身指标 | `The evidence score records timely access to required information. Supplier-specific matching and comprehension require separate measures.` |
-| `appendix_c.tex:L88-92` | 使用 `only` 主观弱化边界变化 | `Excluding unavailable competitors changes eligibility for 9 of 401 OR-Composite events and 19 of 792 privileged-policy events.` |
-| `appendix_c.tex:L115-120` | pricing 截断的重要影响被放在括号里 | `Clipping negative profits raises OR-Composite’s average pricing score from 46.6% to 79.7%. Forty-six of its 1,055 price updates yield negative reference margins.` |
-| `appendix_d.tex:L43-45` | `rather than isolating a pure information effect` | `The cheapest-quote intervention changes both the information used for sourcing and the selection rule.` |
-| `appendix_d.tex:L103-111` | 两个连续句子均由 `With rating feedback...` 起手 | `Cheapest-quote sourcing reduces net worth by 89.0% when ratings affect demand. Removing this feedback raises its mean net worth to 108,008, compared with 106,177 for quality-first sourcing.` |
-| `appendix_d.tex:L119-132` | `directly reproducing` 与最后的自我限制存在张力 | `The effect of quality-first sourcing varies with the replenishment target. Both sourcing policies fail under the smallest target, while their completion rates diverge at the intermediate target.` |
-| `appendix_e.tex:L48-49` | `Legacy random-number wiring` 非正式且缺乏可操作信息 | `Independent batches can produce different simulator draws under the same nominal seeds.` 随后说明受影响的具体随机过程 |
-
-必要的科学限制应当保留。需要删除的是反复为结论辩护的语气，以及在正文做强结论、随后在附录撤回的写法。
-
----
-
-## m11　[WRITING] 八条文风规范的形式化检查与术语修正
-
-### 1. 破折号
-
-全文未发现典型的 `---` 行文插叙。大部分 `--` 用于时间范围、数值区间和标准名称，不宜误判成违规插叙。
-
-需要调整的非必要连接结构包括：
-
-| 位置 | 原文 | 建议 |
-|---|---|---|
-| `appendix_a.tex:L107` | `store--product--week inputs` | `observations matched by store, product, and week` |
-| `appendix_a.tex:L172` | `SKU--supplier series` | `time series for each product and supplier pair` |
-| `appendix_d.tex:L123` | `S_3^{sup}--survival association` | `association between sourcing scores and survival` |
-
-`Kolmogorov--Smirnov`、`41--43` 等属于标准专名或范围，保留即可。
-
-### 2. 斜体与加粗
-
-`environment_construction.tex:L169,L175-176` 发现三处正文 `\textit`。
-
-建议直接改成：
-
-> The sourcing component measures agreement with the highest-quality supplier. Pricing and order coverage use a shared reference demand function.
-
-未发现大面积正文 `\textbf` 或 `\emph` 滥用。表格最佳值、表头和 prompt 原始结构中的强调不应机械删除。
-
-Figure 和 Table caption 几乎统一使用首句加粗，可以保留一致的模板样式，也可以去掉。其优先级低于正文修改。
-
-### 3. 分号与冒号
-
-优先清理以下非必要标点密集位置。
-
-| 文件 | 行号 |
-|---|---|
-| `abstract.tex` | L21 |
-| `introduction.tex` | L95 |
-| `environment_construction.tex` | L56,L99,L131,L161,L171 |
-| `evaluation_protocol.tex` | L31 |
-| `experiment.tex` | L19 |
-| `analysis.tex` | L26,L31–33,L38–40,L53,L61,L64,L134–145,L151 |
-| `conclusion.tex` | L10 |
-| `limitations.tex` | L12 |
-| `appendix_a.tex` | L69,L105–107,L130,L158–161,L173–178,L199,L287 |
-| `appendix_b.tex` | L38,L51 |
-| `appendix_c.tex` | L34,L39,L48,L67,L87,L89,L97,L119 |
-| `appendix_d.tex` | L27,L36–38,L62,L107 |
-| `appendix_e.tex` | L33,L39,L43,L54 |
-
-公式引导、结构化列表、JSON、原始提示词以及文献格式中的必要标点不应被视为普通行文违规。
-
-例如 `limitations.tex:L9-13` 可改为：
-
-> Weekly replays underestimate sales volume and recover only part of the observed cross-price relationships. Changes in demand calibration may therefore alter policy rankings.
-
-### 4. 首次出现缺少解释的术语
-
-| 位置 | 问题 | 建议 |
-|---|---|---|
-| `introduction.tex:L77` | OR 缩写未显式展开 | `OR-Composite, a rule-based operations research (OR) policy, ...` |
-| `appendix_a.tex:L96,L104-108` | C2ST、AUC、M-set 未充分定义 | `A classifier two-sample test (C2ST) measures distinguishability through the area under the receiver operating characteristic curve (AUC).` 同时定义 M-set 的选择标准 |
-| `appendix_b.tex:L12` | Jeffreys upper bound 缺少直观作用 | `The policy ranks suppliers by a one-sided 95% upper credible bound on their return probabilities.` |
-| `analysis.tex:L29` | `pp` 首次出现未展开 | `at least one percentage point` |
-| `analysis.tex:L95-110` | CI 在表头首次出现 | `All rollouts [95% confidence interval]` |
-| `appendix_e.tex:L35-37` | API 默认参数缺乏具体说明 | `GPT-5.5 uses the provider’s default sampling configuration.` 并在设置表中列出已知参数 |
-| `evaluation_protocol.tex:L16` | Reflection 与引用的 Reflexion 名称不同 | `Reflection adapts Reflexion by adding an end-of-day critique.` |
-
-`LLM`、`SKU`、`FIFO`、`KS` 在现稿中已有展开，不需要重复扣分。
-
-### 5. 生造大写名称
-
-未发现严重的大写伪专有名词问题。`RetailBench` 和 `OR-Composite` 可以作为作者定义并持续使用的名称。
-
-`Privileged Heuristic`、`Decision Quality`、`Anomaly Response` 等在普通正文中应统一采用小写通用名词，图表标题可以保留 Title Case。
-
-### 6. 相邻重复主语和机械句式
-
-需要重点处理的连续结构包括：
-
-- `introduction.tex:L29-33` 的 `Existing benchmarks / Several business benchmarks`。
-- `introduction.tex:L56-74` 的多次 `To ... we ...`。
-- `environment_construction.tex:L175-202` 的连续 `For ...`。
-- `experiment.tex:L49-57` 的 `Decomposing / Performance / Cross-model comparison` 等抽象主语。
-- `analysis.tex:L126-145` 的 `First / Second / Descriptively`。
-- `appendix_d.tex:L103-108` 的连续 `With rating feedback ...`。
-- `limitations.tex:L9-23` 的 `As Appendix ... / In addition / Finally`。
-
-全文没有严重的连续 `We / We / We` 起句问题。主要问题是用名词化、被动结构和句首状语轮换来维持形式变化，导致实际语义主语不够清楚。
-
----
-
-## m12　[WRITING] 图表、交叉引用、匿名性与结论段仍有提交风险
-
-### Figure 1
-
-**位置**　`tex/sections/introduction.tex:L1-9`，PDF 第 2 页。
-
-当前图以两组抽象对照说明 benchmark 差异，`Poor decisions`、`Short-horizon decision`、`Poor quantitative calibration` 属于概念标签，读者无法从图中看到这些问题如何发生。
-
-建议改成一个具体的经营轨迹。
-
-- 读取供应商报价和退货记录。
-- 选择一个供应商并提交数量。
-- 展示对应评价变化和后续需求。
-- 展示发生缺货之后的实际反应。
-
-若采用示例数字，必须明确标注为 illustrative example，或直接选择真实的匿名运行片段。
-
-### Figure 2
-
-**位置**　`tex/sections/related_work.tex:L1-6`，`paper.txt:L222-236`。
-
-存在明确的交叉引用错误。
-
-| 图内标注 | 实际章节 |
-|---|---|
-| Data-Grounded Environment §3.2 | §3.1 |
-| Agent Interface §3.3 | §3.2 |
-
-建议在此图中突出日内时间顺序和隐藏状态的可见性，将当前供应商、库存、需求、评价等并列模块改成带有状态变化的交互流程。
-
-建议 caption：
-
-> Each trading day begins with an observable store snapshot. The agent inspects records and submits orders, prices, and shelf updates. The simulator then settles sales, refunds, ratings, inventory changes, and rent.
-
-### Figure 3 与 Figure 5
+## m17 · MINOR [WRITING] 正文和附录的强调格式缺乏必要性
 
 **位置**
 
-- `tex/sections/experiment.tex:L37-46`
-- `tex/sections/appendix_c.tex:L6-15`
+- `tex/sections/introduction.tex:L4`
+- `tex/sections/related_work.tex:L4`
+- `tex/sections/experiment.tex:L40`
+- `tex/sections/analysis.tex:L106`
+- `tex/tables/aggregate_main_results.tex:L21`
+- `tex/tables/benchmark_comparison.tex:L29`
+- `tex/sections/appendix_a.tex:L38,L140,L341,L359`
+- `tex/sections/appendix_c.tex:L9,L35,L85`
+- `tex/sections/appendix_d.tex:L30,L95,L156`
+- `tex/sections/appendix_e.tex:L27`
 
-Figure 3 应标出有效样本量，特别是 \(S_4\) 的缺失值。参考策略的 \(S_1,S_2\) 建议显示为 `N/A` 或 `By design`，避免与实测百分数并列。
+目前几乎每个图表 caption 的首句都使用粗体。
 
-Figure 5 的 20% 参考线只适用于 supplier component，应通过单独面板或局部标注避免跨指标误读。
+没有发现大范围的正文句内加粗。表格最优值的粗体具有合理的信息功能，但 caption 首句普遍加粗会造成不必要的视觉强调。
 
-### Conclusion
+建议统一普通 caption，保留数值排名中有实际作用的格式。
 
-**位置**　`tex/sections/conclusion.tex:L1-14`。
+例如：
 
-当前第一句话将环境、交互、评价和两种参考策略压缩成一个长名词串，后半段重复摘要的因果措辞。
-
-推荐完整替换为：
-
-> RetailBench evaluates how language agents manage purchasing, pricing, and replenishment under delayed customer feedback. Six of 57 rollouts complete 180 trading days. GPT-5.5 achieves 22.7% of the mean final net worth of OR-Composite. Order coverage shows the strongest association with survival among the decision components. Controlled sourcing experiments further show that customer ratings can amplify the financial cost of choosing cheaper suppliers. These results motivate testing whether explicit demand forecasts and inventory calculations improve agent decisions.
-
-### 双盲提交检查
-
-**位置**　`tex/main.tex:L74-87`。
-
-PDF 首页正确显示 Anonymous ACL submission，但审稿包中的 LaTeX 源文件保留了未匿名化的作者信息。若这些源文件会作为公开审稿附件上传，存在双盲风险。
-
-建议对实际上传的补充材料执行匿名化检查。本评审没有使用这些信息进行任何身份查询或评分。
+> Figure 3 reports mean process scores for each model across its evaluated scaffolds and environment seeds.
 
 ---
 
-# 六、建议新增或重组的关键图表
+## m18 · MINOR [WRITING] 大写名称与术语使用不统一
 
-当前论文已经有足够多的数据，主要欠缺能够直观建立论证关系的展示形式。
+**位置**
 
-## 1. 正文核心图应改为一张可追踪的经营决策案例
+- `tex/sections/environment_construction.tex:L242-250`
+- `tex/sections/appendix_b.tex:L103-106`
+- `tex/tables/aggregate_main_results.tex:L17-18`
+- `tex/sections/appendix_d.tex:L13-27`
 
-建议将 Figure 1 与 Figure 2 的部分内容合并。
+`Privileged Heuristic`、`privileged heuristic`、`OR quality-first`、`Original (return upper bound)` 多次指代相关策略，可能让读者误认为是不同方法。
 
-| 时间 | Agent 可见信息 | Agent 行动 | 环境隐藏机制 | 轨迹评价 |
-|---|---|---|---|---|
-| Day \(t\) | 历史销量、库存、报价、退货 | 选择供应商并下单 | 批次质量锁定 | \(S_1,S_2,S_3\) |
-| Day \(t+L\) | 到货与库存 | 上架、定价 | 顾客购买 | \(S_3^{price}\) |
-| Subsequent days | 退货与平均评分 | 调整采购 | 评价改变需求 | 经营结果 |
-| Stockout window | 库存与在途信息 | 补货或不补货 | 实际交货 | \(S_4\) |
+建议：
 
-该结构能把 benchmark 的设计和诊断直接连接起来，也避免使用大量抽象方块。
+- `RetailBench` 和 `OR-Composite` 作为正式名称保留。
+- 一般性名称统一为 *the privileged heuristic*。
+- 消融策略以 *return-risk sourcing* 和 *cheapest-quote sourcing* 区分。
+- 首次说明 OR quality-first 实际使用的是退货风险上界，避免暗示它能直接观察质量。
 
-## 2. 把已有的关键消融移入正文
-
-Table 11 已经提供足够清楚的 interaction。
-
-**现有实验的净资产结果**
-
-| Rating feedback | Quality-first | Cheapest quote | Quality-first advantage |
-|---|---:|---:|---:|
-| On | 94,333 | 10,334 | +83,999 |
-| Off | 106,177 | 108,008 | −1,831 |
-| Interaction | | | **+85,830** |
-
-这张小表比正文 `analysis.tex:L34-42` 的长句更容易理解，并且直接说明为什么要在 Benchmark 中构造评价反馈机制。
-
-## 3. 展示 order sizing 与供应商经济价值的交互
-
-直接重组 Table 12 的已报告结果。
-
-| Order-sizing scale | Quality-first 完成数 | Cheapest 完成数 | 净资产差额 |
-|---|---:|---:|---:|
-| \(0.25\times\) | 0/3 | 0/3 | −259 |
-| \(0.45\times\) | 3/3 | 0/3 | +42,395 |
-| \(1.00\times\) | 3/3 | 2/3 | +87,993 |
-
-建议正文使用两个小型折线图，同时展示 survival 和 net worth。图中应保留单个种子的结果或不确定性范围。
+没有发现严重的独立伪专有名词泛滥问题。
 
 ---
 
-# 七、Exemplar-Anchored Scoring
+## m19 · MINOR [WRITING] Conclusion 缺乏新的综合判断，Future Work 过于笼统
 
-## A. 已录用论文锚点
+**位置**：`tex/sections/conclusion.tex:L1-11`
 
-本轮选取三篇有正式 ACL Anthology 录用证据的论文。以下分项为本审稿人的同量表回评，并非论文历史审稿分数。官方论文集页面可以确认录用类别，没有使用未经核实的 OpenReview 分数。
+当前 Conclusion 再次重复摘要中的 22.7%，结束于通用的 process-level training 和 forecasting tools。
 
-| 锚点 | 正式录用 | Soundness | Excitement | Presentation | Reproducibility | Overall |
-|---|---|---:|---:|---:|---:|---:|
-| [Market-Bench](https://aclanthology.org/2026.acl-long.1853/) | ACL 2026 Main Long | 3.5 | 4.0 | 3.5 | 4.0 | 4.0 |
-| [LongDS-Bench](https://aclanthology.org/2026.emnlp-main.584/) | EMNLP 2026 Main | 4.0 | 4.0 | 4.0 | 4.0 | 4.0 |
-| [EnterpriseBench](https://aclanthology.org/2026.findings-emnlp.932/) | Findings of EMNLP 2026 | 3.5 | 3.5 | 3.5 | 3.5 | 3.0 |
-| **RetailBench** | 当前版本 | **2.5** | **3.5** | **3.0** | **2.5** | **2.5** |
+建议用一个明确的研究问题收尾：
 
-### Anchor 1　Market-Bench
-
-**Market-Bench: Benchmarking Large Language Models on Economic and Trade Competition**  
-ACL 2026 Main Long · [全文](https://aclanthology.org/2026.acl-long.1853.pdf) · `full_text`
-
-可迁移的优点集中在：
-
-- §1 将市场竞争、语言策略和经营约束组织成一个机制问题。
-- §3 明确给出采购、资金、定价、消费者选择和观察结构。
-- §4.1 给出初始化参数。
-- §4.3 讨论低活跃度对福利和经营指标解释的影响。
-- Appendix A–I 系统提供规则、输入输出示例、指标定义和具体参数。
-
-该工作也存在单一市场配置及部分模型能力解释偏强的问题，因此 Soundness 和 Presentation 不给满分。
-
-RetailBench 的长期经营和控制机制具有独立价值，但当前指标有效性和样本来源说明弱于这一锚点。
-
-### Anchor 2　LongDS-Bench
-
-**LongDS-Bench: On the Failure of Long-Horizon Agentic Data Analysis**  
-EMNLP 2026 Main · [官方论文](https://aclanthology.org/2026.emnlp-main.584/) · [全文](https://arxiv.org/html/2605.30434v1) · `full_text`
-
-与本文最可比的部分是从长期交互失败中定位具体过程错误。
-
-- §2–3 将持续状态、依赖关系和评价对象形式化。
-- Figure 2 使用真实任务中的多个 turn 展示状态变化。
-- §5.2 为错误类型设置人工复核。
-- §5.3 对同一 Agent 执行环境重置干预。
-- Appendix C.3 报告盲法重标注的一致性。
-- Appendix C.5 明确干预样本选择及对照比较方式。
-
-RetailBench 不需要复制其人工标注方法，但需要同样重视诊断指标是否真的测量了所声称的能力。
-
-### Anchor 3　EnterpriseBench
-
-**EnterpriseBench: Benchmarking LLM Agents on Enterprise-Level Strategic Reasoning and Decision-Making**  
-Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.932.pdf) · `full_text`
-
-其 Beer Game 是相邻的库存控制任务。
-
-- §2.3 明确限定 Agent 观察、动作和延迟反馈。
-- §4.2 展示不同 backbone 下决策方法的相对表现发生变化。
-- §4.3 通过人工检查及提示词变化检验部分评价模块。
-- Appendix A.5 给出需求变化、初始库存、订单延迟、运输延迟、成本和其他参与者策略。
-- Appendix A.11 报告额外适配和调用预算。
-
-它的环境机制组合没有 RetailBench 丰富，因此本文的研究潜力并不低于这篇 Findings 锚点。当前主要差距仍然来自证据和复现。
+> RetailBench evaluates how agents manage inventory, pricing, and supplier selection over repeated trading days. Six of 57 LLM rollouts completed the horizon. Replenishment compliance tracked survival, while controlled reference-policy experiments showed that customer ratings amplified the cost of cheapest-quote sourcing. A useful next step is to test whether targeted order-sizing assistance improves survival under the same information constraints.
 
 ---
 
-## B. 分项比较
+## m20 · MINOR [WRITING] 破折号与特殊符号专项检查
 
-以三个锚点的分项中位数为评分卡中的 `anchor_score`。
+**位置**：`tex/sections/environment_construction.tex:L16,L64-65,L69,L77,L96`；`tex/sections/appendix_a.tex:L25-27,L104,L147-150,L225`；`tex/sections/analysis.tex:L27,L35,L129`
 
-| 分项 | 锚点中位数 | 本文 | 对比 | 主要原因 |
-|---|---:|---:|---|---|
-| Soundness | 3.5 | 2.5 | below | 指标跨尺度比较、LLM 因果外推、存活分析与样本依赖 |
-| Excitement | 4.0 | 3.5 | below | 机制组合有价值，过程诊断和真实数据经营已有直接近邻 |
-| Presentation | 3.5 | 3.0 | below | 正文重复、图表抽象、核心消融安排在附录 |
-| Reproducibility | 4.0 | 2.5 | below | 运行批次、完整轨迹、随机机制、供应商参数和 OR 信息访问不完整 |
+本次源码检查没有发现正文使用 `---` 进行插叙，也没有发现明确的正文 em dash 滥用。
 
-上述差距与模型规模、算力、论文名气或实验数量无关。即使只保留当前 57 条 rollout，若能完成合理的样本说明和轨迹重评，并将结论限定在证据边界内，本文仍然有机会获得明显更高的分数。
+出现的多数 `--` 属于数值区间、复合关系或统计检验名称，例如：
 
----
+- `21--60 days`
+- `41--43`
+- `Kolmogorov--Smirnov`
+- `SKU--supplier`
 
-# 八、修改优先级与收敛建议
+它们与插叙性破折号用途不同，不应机械地全部判为错误。若严格执行零破折号文风，可将区间写为：
 
-## P0　提交下一轮前必须解决
+> Shelf lives range from 21 to 60 days.
 
-| 优先级 | 修改内容 | 对应问题 | 预期收益 |
-|---|---|---|---|
-| 1 | 重建实验来源表，明确 57/19、各批次、随机变量和配对口径 | C3、M3、M4 | Reproducibility 2.5 → 3.5 |
-| 2 | 将 LLM 相关性与 OR 干预分开，统一全文 Claim | C1、M8、M11 | Soundness 2.5 → 3.0 |
-| 3 | 增加同一动作上 evidence 与 decision 的条件分析，重构四阶段解释 | C2、M5、M6、M7 | Soundness 3.0 → 3.5 |
-| 4 | 修正最低价提示混淆，补充关键干预或明确收缩结论 | M9、M10 | Soundness 3.5 → 4.0 |
-| 5 | 重写近邻定位，移入核心消融和具体轨迹案例 | M12、M13、m5–m12 | Excitement 3.5 → 4.0，Presentation 3.0 → 4.0 |
+以及：
 
-这些预估是条件性评分变化，不能简单相加。
+> The experiments use seeds 41, 42, and 43.
 
-## P1　最值得投入的新实验
-
-按照对 ACL Main 接收概率的预期贡献排序：
-
-1. **LLM 层面的 quantity/sourcing 最小配对干预。**
-2. **去除最低价示例的 prompt sensitivity。**
-3. **需求尺度与品类聚合参数的策略稳健性检查。**
-4. **统一随机机制下的关键 OR factorial 重复实验。**
-
-相较于继续增加新模型，优先处理这些直接影响论文核心解释的问题更有价值。
+统计检验的标准名称建议保留。
 
 ---
 
-# 九、最终审稿判断
+## m21 · MINOR [CONTENT] 合成评论文本在当前任务中的作用需要交代
 
-**当前档位为 Borderline Findings，Overall 2.5。**
+**位置**
 
-我认为 RetailBench 具备发展成 ACL Main 论文的潜力。最有价值的部分是交易拟合的需求结构与供应商评价反馈形成的长期经营机制，以及已经开展的参考策略干预。
+- `tex/sections/environment_construction.tex:L74-91`
+- `tex/sections/appendix_a.tex:L282-343`
 
-但当前稿件把观察到的记录访问率、规则一致性、存活相关性和 OR 策略实验组合成了较强的 LLM 失败机制解释。这些证据之间仍需要更严格的连接。与此同时，完整轨迹子集、参考策略随机批次和若干关键机制尚未充分定义。
+本文合成了 93,727 条评论文本，并用较大篇幅展示评论生成模板。
 
-如果只润色语言、调整图表和补充引用，预计仍然在 2.5–3.0 档位。若完成 C1–C3 的实质性修正，并补充对提示混淆及需求尺度的有效性检查，论文有机会达到 3.5–4.0。
+但正文明确说明 Agent 无法看到评论文本，实际需求由数值评分驱动。
 
-**收敛状态为 `NEEDS_REVISION`。本轮不建议直接结束迭代。**
+需要说明这些生成文本是否参与评分、评价、环境状态或其他实验。
+
+若当前实验完全不使用评论文本，建议明确该资源的用途，并将 Appendix A.5 的主要篇幅留给会实际影响 Agent 决策的新闻和供应商信息。
+
+---
+
+## m22 · MINOR [WRITING] Equation (20) 的指示函数在文字层出现错误符号
+
+**位置**：`tex/sections/appendix_c.tex:L143-151`；PDF 第 15 页，审稿行 1101；`paper.txt:L1125`
+
+Equation (20) 使用 `\mathbb{1}`，文字层中显示为异常符号 `⊮`。
+
+建议统一为正文已经使用的 `\mathbf{1}`：
+
+\[
+S_{3,a}^{\mathrm{sup}}
+=
+\mathbf{1}\left\{
+\theta_{j_ak_at_a}
+\geq
+\max_{k\in K_a}\theta_{j_akt_a}-10^{-9}
+\right\}.
+\]
+
+并在最终渲染稿中确认字形。
+
+---
+
+# 七、篇幅分配与叙事结构
+
+## 7.1 当前正文满足八页上限
+
+根据编译稿审稿行号，Conclusion 在第 8 页结束，Limitations 从第 8 页审稿行 620 开始。
+
+**没有发现正文超页。**
+
+但当前篇幅分配存在明显改善空间。
+
+| 部分 | PDF 审稿行 | 当前判断 |
+|---|---|---|
+| Abstract | 002–032 | 结论过密，机制重复 |
+| Introduction | 033–152 | 偏长，贡献列表跨页 |
+| Related Work | 153–200 | 总长度合适，近邻讨论不足 |
+| Environment & Evaluation | 201–389 左右 | 公式密度高，部分指标缺少直觉 |
+| Experimental Setup & Results | 390–474 左右 | 预算公平性和样本说明不足 |
+| Analysis | 475–605 左右 | 统计数字过密，机制实验依赖附录 |
+| Conclusion | 606–619 | 重复摘要 |
+| Limitations | 620 起 | 有价值，但若干关键事实应提前说明 |
+
+## 7.2 推荐的正文重排
+
+| 部分 | 建议篇幅 | 主要调整 |
+|---|---:|---|
+| Abstract | 0.25 页 | 明确区分观察与干预 |
+| Introduction | 1.05 页 | 一个具体经营案例，压缩贡献重复 |
+| Related Work | 0.55 页 | 高密度对比四个最近邻 |
+| Environment | 1.45 页 | 保留需求模型和反馈机制，增加校准范围 |
+| Evaluation | 1.20 页 | 解释四个指标的构造与信息条件 |
+| Experiments | 1.45 页 | 主结果、预算、样本覆盖及公平性 |
+| Analysis | 1.75 页 | 动作条件分析、反馈消融、早期生存分析 |
+| Conclusion | 0.20 页 | 综合发现及明确的下一步研究问题 |
+| **总计** | **7.90 页** | 预留少量排版空间 |
+
+最优先的版面调整是压缩 Figure 1、Figure 2 和 Introduction 重复内容，为主文腾出足够的实证空间。
+
+---
+
+# 八、证据与主张的最终核对
+
+| 当前主张 | 审稿判断 | 处理方式 |
+|---|---|---|
+| GPT-5.5 净资产为 OR-Composite 的 22.7% | **支持**。21,881 / 96,383 与表述一致 | 保留 |
+| 只有 6/57 条 LLM 轨迹完成 180 天 | **有正文支持** | 增加配置级完成率 |
+| 五个模型的信息获取指标超过 70% | **支持**，Figure 3 可核对 | 保留并明确指标含义 |
+| 证据收集到校准决策是主要能力瓶颈 | **证据不足** | C1，补充动作级联合分析 |
+| 补货数量错误决定 LLM 生存 | **因果证据不足** | C2，Agent 干预或缩小主张 |
+| 最低报价通过评分反馈损害 OR-Composite 净资产 | **较强支持** | 将 Table 11 提至正文 |
+| 最低报价是 LLM 长期亏损的主要原因 | **尚未识别** | 区分 Agent 行为与参考策略干预 |
+| 模型能力比 scaffold 更重要 | **现有比较不足** | M10，报告配对分析和交互 |
+| 可见信息完全相同 | **尚未证明** | M5，补充工具字段矩阵 |
+| 真实交易拟合验证了商品交叉价格响应 | **未验证** | M2–M3，增加验证或限定范围 |
+| 适量补货改善缺货恢复 | **观察关联有支持** | M7，处理选择和重叠窗口 |
+| 两种原始规模下的采购策略全部完成 | **与 Table 12 不一致** | 修正为 3/3 与 2/3 |
+
+---
+
+# 九、达到 ACL Main 的优先修改路径
+
+### Priority 1：修复四项过程指标的构念效度
+
+关联 C1、M6、M7、M8。
+
+利用已有完整轨迹，回答一个能够真正支撑全文动机的问题：
+
+> 在已经获得必要信息的动作中，有多少仍然出现可明确识别的决策错误？
+
+这是当前最值得优先完成的分析。
+
+### Priority 2：建立可归因的经营干预
+
+关联 C2、M9、M11、M12。
+
+将供应商规则、补货时点、数量修正和评分反馈分开。若没有新的 LLM 干预，必须放弃对 LLM 破产原因的确定性结论。
+
+### Priority 3：证明环境设计与参考策略的可信度
+
+关联 M1–M5。
+
+补齐需求模型迁移、客流缩放、供应商参数、评分曲线、信息字段和随机过程说明，并对关键设计进行有限且有针对性的敏感性验证。
+
+### Priority 4：重写新意定位和核心分析
+
+关联 M13–M16。
+
+正面承认邻近工作已经覆盖的内容，围绕本文能够研究的联合经营问题建立新意。将最有解释力的 rating feedback 实验移至正文。
+
+### Priority 5：完成语言与排版收敛
+
+关联 m1–m22。
+
+重点清除重复起句、过长数据句、防御性表述、错误图号、斜体和非必要强调。
+
+---
+
+# 十、最终审稿决定
+
+**Overall 2.5 / 5，Borderline Findings。**
+
+**收敛状态：`NEEDS_REVISION`。**
+
+这篇论文已经体现了较多有价值的 Benchmark 工程和实验工作，但目前研究方法与中心结论之间仍存在两处关键断裂。四项指标的横向分数差不能识别信息利用失败，而参考策略的干预结果不能直接确定 LLM 的失败原因。
+
+我认为本文具备达到 ACL Main 的潜力。最有希望的研究主线是利用可审计的长期经营环境，区分信息获取、实际订单行为和模拟器反馈机制，并用控制实验验证这些机制在什么条件下改变经营结果。
+
+仅完成文字润色预计不足以达到目标线。完成必要的动作级诊断、公平性验证、因果边界修正和环境稳健性研究后，Overall 才有合理机会进入 4 分档。
 
 <!-- SCORECARD_BEGIN -->
 ```json
@@ -1556,16 +1488,18 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
   "scale": "arr",
   "anchors": [
     {
-      "key": "marketbench",
-      "venue": "ACL 2026 Main Conference, Long Papers",
+      "key": "market-bench",
+      "venue": "ACL 2026 Main, Long Papers",
       "source": "https://aclanthology.org/2026.acl-long.1853.pdf",
       "acceptance_evidence": "https://aclanthology.org/2026.acl-long.1853/",
-      "why_comparable": "Market-Bench: Benchmarking Large Language Models on Economic and Trade Competition 与本文共同研究零售采购、定价、资金限制和多轮经营轨迹，正式录用类别为 ACL Main Long。其配置与指标说明较完整，但部分模型能力归因及市场配置泛化仍有限，因此按 Main 档而非 award 档校准。",
+      "why_comparable": "直接相邻的零售经营 Agent Benchmark，包含受限资金、采购、零售定价、交易轨迹及经营指标。官方论文集和 Main Conference 名单确认录用，未核实到公开审稿分数或 oral、poster 细分类别。其环境定义、指标设计和经营分析具有直接可比性。评分为本轮独立校准分。",
       "evidence": [
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section1",
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section3.1-3.6",
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section4.1-4.3",
-        "https://aclanthology.org/2026.acl-long.1853.pdf#AppendixA-I"
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=1 Introduction，经济限制下的数值与语言决策问题",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=3 Sections 3.1–3.4，状态、采购、零售与信息结构",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=5 Sections 3.5–4.1，经营目标、轨迹与实验设置",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=7 Section 4.3，采购、供货率和利润关联及低活动度混淆",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=13 Appendices C–D，评价指标定义与数值稳定性",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=14 Appendices E–H，购买机制和默认实验配置"
       ],
       "scores": {
         "soundness": 3.5,
@@ -1576,199 +1510,165 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
       }
     },
     {
-      "key": "longds",
-      "venue": "EMNLP 2026 Main Conference",
-      "source": "https://arxiv.org/html/2605.30434v1",
-      "acceptance_evidence": "https://aclanthology.org/2026.emnlp-main.584/",
-      "why_comparable": "LongDS-Bench: On the Failure of Long-Horizon Agentic Data Analysis 是正式录用的 EMNLP Main 交互式长期 Agent Benchmark。与本文共同关注持续状态、过程诊断、失败归因和受控干预。其错误标签验证与同一 Agent 的 reset intervention 为诊断有效性提供可迁移的评分依据。",
+      "key": "investorbench",
+      "venue": "ACL 2025 Main, Long Papers",
+      "source": "https://aclanthology.org/2025.acl-long.126.pdf",
+      "acceptance_evidence": "https://aclanthology.org/2025.acl-long.126/",
+      "why_comparable": "真实数据驱动的长期经济决策 Agent Benchmark，包含部分可观测环境、信息处理、连续决策、参考策略和多种经营结果指标。官方论文集和 Main Conference 名单确认录用，未核实到公开审稿分数或 oral、poster 细分类别。主要用于校准任务形式化、实验协议及复现说明。",
       "evidence": [
-        "https://aclanthology.org/2026.emnlp-main.584.pdf#page=2",
-        "https://arxiv.org/html/2605.30434v1#S3",
-        "https://arxiv.org/html/2605.30434v1#S4",
-        "https://arxiv.org/html/2605.30434v1#S5.SS2",
-        "https://arxiv.org/html/2605.30434v1#S5.SS3",
-        "https://arxiv.org/html/2605.30434v1#A3.SS3",
-        "https://arxiv.org/html/2605.30434v1#A3.SS5"
-      ],
-      "scores": {
-        "soundness": 4,
-        "excitement": 4,
-        "presentation": 4,
-        "reproducibility": 4,
-        "overall": 4
-      }
-    },
-    {
-      "key": "enterprisebench",
-      "venue": "Findings of EMNLP 2026",
-      "source": "https://aclanthology.org/2026.findings-emnlp.932.pdf",
-      "acceptance_evidence": "https://aclanthology.org/2026.findings-emnlp.932/",
-      "why_comparable": "EnterpriseBench: Benchmarking LLM Agents on Enterprise-Level Strategic Reasoning and Decision-Making 的 Beer Game 直接涉及部分可观察库存管理和延迟反馈，正式录用类别为 Findings。其分 backbone 比较、评价可靠性检查、资源预算与经营参数说明有助于校准 Findings 档位。",
-      "evidence": [
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section1",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section2.3",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section4.2-4.3",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#AppendixA.5",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#AppendixA.11"
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=1 Introduction，长期金融决策与信息时效性",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=3 Section 2.1，观察、记忆和行动处理",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=4 Sections 2.2–3.2，决策过程与环境组成",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=5 Sections 3.2–4.1，数据来源、时间划分、模型版本和实验规则",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=6 Section 4，结果分析与任务时间窗口",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=11 Appendix A，记忆与检索参数",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=16 Appendix G，实际输入、提示和输出案例"
       ],
       "scores": {
         "soundness": 3.5,
         "excitement": 3.5,
         "presentation": 3.5,
-        "reproducibility": 3.5,
-        "overall": 3
+        "reproducibility": 4,
+        "overall": 4
       }
     }
   ],
   "comparisons": [
     {
       "title": "STOCKTAKE: Measuring the Gap Between Perception and Action in LLM Agents with a Fair Oracle",
-      "venue_year": "arXiv 2026-07-15",
+      "venue_year": "arXiv 2026, first public 2026-07-15",
       "source": "https://arxiv.org/pdf/2607.13618",
       "access": "full_text",
-      "overlap": "长期库存管理、隐藏供应商与经营状态、基于相同观察流的参考策略、异常识别与行动结果分离、缺货及严重程度混淆分析。",
-      "our_delta": "RetailBench 将显式信念评估转为工具访问审计，并加入多商品定价、商品级评价和内生需求反馈。其记录访问指标对认知状态的解释能力仍需验证。",
+      "overlap": "部分可观测库存控制、隐藏供应链状态、Agent 信息识别与实际行动的差距、参考策略和缺货诊断。其 Equation (2) 计算正确识别风险条件下的缺货概率。",
+      "our_delta": "扩展到多 SKU 联合经营，增加工具检索日志、内生定价需求、供应商质量和评分反馈。本文的检索覆盖率没有直接测量对隐状态的正确认识。",
       "relation": "partial_overlap",
       "dims_affected": [
-        "excitement",
         "soundness",
-        "reproducibility"
-      ],
-      "evidence": [
-        "https://arxiv.org/pdf/2607.13618#Section3.1-3.4",
-        "https://arxiv.org/pdf/2607.13618#Section4",
-        "https://arxiv.org/pdf/2607.13618#Section5",
-        "tex/sections/related_work.tex:L17-19",
-        "tex/sections/environment_construction.tex:L127-240"
-      ]
-    },
-    {
-      "title": "AutoVend: Benchmarking LLM Agents on Long-Horizon Autonomous Vending Operations",
-      "venue_year": "arXiv 2026-10-27",
-      "source": "https://arxiv.org/pdf/2610.36980",
-      "access": "full_text",
-      "overlap": "180 日经营、真实销售数据校准、吸引力选择模型、库存竞争、交货和过期、规则库存控制基线及多维经营结果分析。",
-      "our_delta": "RetailBench 增加商品级季节价格参数、动态供应商质量、客户评价反馈和记录访问至缺货反应的结构化审计。AutoVend 的重点是多地点资源配置和实体执行成本。",
-      "relation": "partial_overlap",
-      "dims_affected": [
-        "excitement",
-        "soundness",
-        "presentation"
-      ],
-      "evidence": [
-        "https://arxiv.org/pdf/2610.36980#Section3.2",
-        "https://arxiv.org/pdf/2610.36980#Section3.3",
-        "https://arxiv.org/pdf/2610.36980#Section4.1",
-        "https://arxiv.org/pdf/2610.36980#Section5.1-5.5",
-        "tex/sections/environment_construction.tex:L23-104",
-        "tex/sections/appendix_a.tex:L73-133"
-      ]
-    },
-    {
-      "title": "E-Commerce Bench: Evaluating LLM Agents on Long-Horizon Autonomous Business Operation",
-      "venue_year": "arXiv 2026-08-31",
-      "source": "https://arxiv.org/pdf/2608.30730",
-      "access": "full_text",
-      "overlap": "采购、定价、履约、供应商缺陷、类别和商店容量竞争、退货与商店声誉改变后续需求。",
-      "our_delta": "RetailBench 使用交易拟合的商品季节性价格斜率和随机品类选择机制，以商品评分传递供应商质量影响，同时增加易腐库存及动作级规则审计。",
-      "relation": "partial_overlap",
-      "dims_affected": [
         "excitement",
         "presentation"
       ],
       "evidence": [
-        "https://arxiv.org/pdf/2608.30730#Section3.4.3",
-        "https://arxiv.org/pdf/2608.30730#Section3.4.4",
-        "https://arxiv.org/pdf/2608.30730#Section3.4.5",
-        "tex/tables/benchmark_comparison.tex:L19-32",
-        "tex/sections/related_work.tex:L13-15"
+        "https://arxiv.org/pdf/2607.13618#page=3 Section 3，库存决策和隐藏过程",
+        "https://arxiv.org/pdf/2607.13618#page=6 Section 4，Bayes-filter reference 与信息假设",
+        "https://arxiv.org/pdf/2607.13618#page=7 Equation (2)，条件化的 knowing-doing rate",
+        "https://arxiv.org/pdf/2607.13618#page=8 Section 5，正确诊断与行动以及严重程度混淆",
+        "tex/sections/environment_construction.tex:L130-240",
+        "tex/sections/experiment.tex:L49-68"
       ]
     },
     {
       "title": "AI Agents for Inventory Control: Human-LLM-OR Complementarity",
-      "venue_year": "arXiv 2026-02-13",
+      "venue_year": "arXiv 2026, first public 2026-02-13",
       "source": "https://arxiv.org/pdf/2602.12631",
       "access": "full_text",
-      "overlap": "InventoryBench 使用真实和合成需求、随机交货期、多期订单决策、OR 补货策略及 LLM 与 OR 的协作比较。",
-      "our_delta": "RetailBench 将单商品外生需求库存决策拓展至多商品内生需求，联合评估供应商、价格、补货与现金流反馈。",
+      "overlap": "多周期库存管理、需求与交付时间不确定性、真实数据实例、数据驱动 OR 策略和 LLM 订单校准问题。论文已包含 LLM、OR、OR-to-LLM 和 LLM-to-OR 对照。",
+      "our_delta": "将单品外生需求控制扩展到同店多商品竞争、定价、持续现金压力、易腐库存和供应商反馈，并增加行动前证据审计。",
+      "relation": "partial_overlap",
+      "dims_affected": [
+        "soundness",
+        "excitement",
+        "reproducibility"
+      ],
+      "evidence": [
+        "https://arxiv.org/pdf/2602.12631#page=2 Introduction，四类 LLM 与 OR 组合方案",
+        "https://arxiv.org/pdf/2602.12631#page=6 Section 3，单产品有限期问题",
+        "https://arxiv.org/pdf/2602.12631#page=7 Section 3，需求、交付、丢失销售和 capped base-stock policy",
+        "https://arxiv.org/pdf/2602.12631#page=8 Section 3，Agent 可见信息及组合方法",
+        "tex/sections/appendix_b.tex:L4-101",
+        "tex/sections/analysis.tex:L57-68"
+      ]
+    },
+    {
+      "title": "CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies",
+      "venue_year": "arXiv 2026, first public 2026-06-15",
+      "source": "https://arxiv.org/pdf/2606.16613",
+      "access": "full_text",
+      "overlap": "长周期经营、异质供应、商品采购、可过期库存、价格敏感需求、天气及节庆冲击、消费者忠诚度、固定经营成本和规则策略。",
+      "our_delta": "注重单店商品之间的选择与竞争，使用交易记录拟合商品价格响应，并将批次质量联系到顾客评分和后续需求。",
       "relation": "partial_overlap",
       "dims_affected": [
         "excitement",
+        "presentation",
+        "reproducibility"
+      ],
+      "evidence": [
+        "https://arxiv.org/pdf/2606.16613#page=5 Sections 3.3–3.5，交易、消费者需求、库存和财务约束",
+        "https://arxiv.org/pdf/2606.16613#page=17 Appendix D.2，商品价格、零售商份额、忠诚度和事件参数",
+        "tex/sections/related_work.tex:L12-15",
+        "tex/sections/environment_construction.tex:L23-104",
+        "tex/tables/benchmark_comparison.tex:L16-19"
+      ]
+    },
+    {
+      "title": "MerchantBench: Benchmarking LLM Agents for Long-Term Coherence in E-Commerce Operations",
+      "venue_year": "arXiv 2026, first public 2026-07-31",
+      "source": "https://arxiv.org/pdf/2607.28956",
+      "access": "full_text",
+      "overlap": "真实商品需求轨迹、供应商事件、商家经营工具、价格变化、资金承诺、延迟订单结果及评分影响后续订单到达。",
+      "our_delta": "商店主动持有与补充库存，订单可能过期，供应商批次质量通过 SKU 评分影响未来需求，同时引入店内商品选择机制和补货过程评价。",
+      "relation": "partial_overlap",
+      "dims_affected": [
+        "excitement",
+        "presentation",
         "soundness"
       ],
       "evidence": [
-        "https://arxiv.org/pdf/2602.12631#Section3",
-        "https://arxiv.org/pdf/2602.12631#Section3.1",
-        "https://arxiv.org/pdf/2602.12631#Section4.1-4.5",
-        "tex/sections/related_work.tex:L17-19",
-        "tex/sections/appendix_b.tex:L4-45"
+        "https://arxiv.org/pdf/2607.28956#page=3 Product Catalog、Upstream Supplier Simulation 与 Equation (3)",
+        "https://arxiv.org/pdf/2607.28956#page=4 Order Level Simulation、Order Lifecycle 和 Agent Interaction",
+        "tex/sections/related_work.tex:L12-15",
+        "tex/sections/environment_construction.tex:L68-104",
+        "tex/tables/benchmark_comparison.tex:L17-19"
       ]
     }
   ],
   "literature_checked": [
     {
       "title": "Market-Bench: Benchmarking Large Language Models on Economic and Trade Competition",
-      "venue_year": "ACL 2026 Main Long",
+      "venue_year": "ACL 2026 Main, first public 2026-04-07",
       "source": "https://aclanthology.org/2026.acl-long.1853.pdf",
       "access": "full_text",
       "used_for": "anchor",
-      "note": "正式录用的多轮零售竞争环境，采购与定价机制、活动强度解释及附录复现细节可用于 M7、M12 和评分校准。"
+      "note": "主要录用锚点，也是 M13 建议补引的零售采购、定价和经营评价近邻。官方录用页为 https://aclanthology.org/2026.acl-long.1853/ 。"
     },
     {
-      "title": "LongDS-Bench: On the Failure of Long-Horizon Agentic Data Analysis",
-      "venue_year": "EMNLP 2026 Main",
-      "source": "https://arxiv.org/html/2605.30434v1",
+      "title": "INVESTORBENCH: A Benchmark for Financial Decision-Making Tasks with LLM-based Agent",
+      "venue_year": "ACL 2025 Main",
+      "source": "https://aclanthology.org/2025.acl-long.126.pdf",
       "access": "full_text",
       "used_for": "anchor",
-      "note": "官方录用页为 https://aclanthology.org/2026.emnlp-main.584/。错误分类人工复核、持续状态分析和匹配干预可用于 C1、C2、M13 的校准。"
-    },
-    {
-      "title": "EnterpriseBench: Benchmarking LLM Agents on Enterprise-Level Strategic Reasoning and Decision-Making",
-      "venue_year": "Findings of EMNLP 2026",
-      "source": "https://aclanthology.org/2026.findings-emnlp.932.pdf",
-      "access": "full_text",
-      "used_for": "anchor",
-      "note": "Beer Game 的观测、延迟、成本、库存控制设计与跨 backbone 对照适用于 M9 和复现性评价。"
+      "note": "用于校准部分可观测经济决策形式化、数据划分、实验协议与附录复现说明。官方录用页为 https://aclanthology.org/2025.acl-long.126/ 。"
     },
     {
       "title": "STOCKTAKE: Measuring the Gap Between Perception and Action in LLM Agents with a Fair Oracle",
-      "venue_year": "arXiv 2026-07-15",
+      "venue_year": "arXiv 2026, first public 2026-07-15",
       "source": "https://arxiv.org/pdf/2607.13618",
       "access": "full_text",
-      "used_for": "novelty",
-      "note": "已直接研究库存控制中的识别与行动差距、同观测参考策略和缺货严重程度混淆，需在 C2、M12 中明确与本文记录审计的区别。"
-    },
-    {
-      "title": "AutoVend: Benchmarking LLM Agents on Long-Horizon Autonomous Vending Operations",
-      "venue_year": "arXiv 2026-10-27",
-      "source": "https://arxiv.org/pdf/2610.36980",
-      "access": "full_text",
-      "used_for": "missing_related_work",
-      "note": "直接相关的真实销售校准、商品竞争、长期经营和规则库存控制基准。§3.3 的基准预测和校准消融适用于 M1、M12。"
-    },
-    {
-      "title": "E-Commerce Bench: Evaluating LLM Agents on Long-Horizon Autonomous Business Operation",
-      "venue_year": "arXiv 2026-08-31",
-      "source": "https://arxiv.org/pdf/2608.30730",
-      "access": "full_text",
-      "used_for": "citation_check",
-      "note": "§3.4.3–3.4.5 明确具备品类容量竞争以及退货、声誉、需求反馈，需要修正 M12 中过于简单的对照。"
+      "used_for": "comparison",
+      "note": "已直接研究库存 Agent 的诊断与行动差距，其条件指标、参考策略的信息假设和严重程度混淆分析与 C1、M5、M13 直接相关。"
     },
     {
       "title": "AI Agents for Inventory Control: Human-LLM-OR Complementarity",
-      "venue_year": "arXiv 2026-02-13",
+      "venue_year": "arXiv 2026, first public 2026-02-13",
       "source": "https://arxiv.org/pdf/2602.12631",
       "access": "full_text",
       "used_for": "comparison",
-      "note": "InventoryBench 已评估真实销售实例、随机交货期及 OR 基线。本文新增的内生多品类反馈具有独立价值。"
+      "note": "核实其多期单品库存设定、真实数据实例、订单数量控制与 OR 和 LLM 组合基线，支持对 C2、M13 中增量范围的判断。"
     },
     {
       "title": "CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies",
-      "venue_year": "arXiv 2026-06-15",
+      "venue_year": "arXiv 2026, first public 2026-06-15",
       "source": "https://arxiv.org/pdf/2606.16613",
       "access": "full_text",
       "used_for": "citation_check",
-      "note": "§3.3–3.5 包含供应商可靠性、消费者在零售商间转移、价格与品牌忠诚度及易腐库存。M12 应限定本文所指的同店商品间需求交互。"
+      "note": "核实其易腐库存、价格竞争、零售商忠诚度与外部需求冲击。M13 和 M16 建议将本文差异具体限定为同店商品竞争、交易拟合与批次评分反馈。"
+    },
+    {
+      "title": "MerchantBench: Benchmarking LLM Agents for Long-Term Coherence in E-Commerce Operations",
+      "venue_year": "arXiv 2026, first public 2026-07-31",
+      "source": "https://arxiv.org/pdf/2607.28956",
+      "access": "full_text",
+      "used_for": "citation_check",
+      "note": "Equation (3) 与 dropshipping 机制确认真实需求和商店评分反馈已有直接先例，本文的主动补货、易腐库存与批次质量具有独立增量。"
     }
   ],
   "dimensions": {
@@ -1777,34 +1677,34 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
       "anchor_score": 3.5,
       "vs_anchor": "below",
       "ours_evidence": [
-        "tex/sections/abstract.tex:L19-23",
-        "tex/sections/environment_construction.tex:L127-240",
+        "tex/sections/environment_construction.tex:L130-240",
         "tex/sections/experiment.tex:L49-68",
-        "tex/sections/analysis.tex:L87-152",
-        "tex/sections/appendix_c.tex:L94-148",
-        "tex/sections/appendix_d.tex:L97-132"
+        "tex/sections/analysis.tex:L19-85",
+        "tex/sections/analysis.tex:L114-152",
+        "tex/sections/appendix_a.tex:L140-177",
+        "tex/sections/appendix_d.tex:L168-231"
       ],
       "anchor_evidence": [
-        "https://arxiv.org/html/2605.30434v1#S5.SS2",
-        "https://arxiv.org/html/2605.30434v1#S5.SS3",
-        "https://arxiv.org/html/2605.30434v1#A3.SS3",
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section4.3",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section4.3"
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=7 Section 4.3，经营指标、参与程度与低活动度混淆",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=13 Appendices C–D，指标构造依据及不稳定性处理",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=4 Section 2.2，行动和评价目标定义",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=5 Sections 3.3–4.1，评价及基线协议"
       ],
-      "rationale": "本文的 OR factorial 能支持环境内部的机制解释，但跨阶段指标不具备统一尺度，完整轨迹相关性与 LLM 的因果结论之间仍有缺口。锚点对具体诊断对象提供了更直接的验证、活动条件分析或同一 Agent 干预。",
+      "rationale": "本文参考策略的评分反馈消融具有较强机制证据，但四个不同分母的分数无法定位信息使用失败，LLM 生存因果主张超出相关性与 OR 干预的共同支持范围。需求验证、库存决策构念和生存统计还存在关键缺口，因此低于两个锚点。",
       "linked_issues": [
         "C1",
         "C2",
-        "C3",
         "M1",
         "M2",
+        "M3",
         "M5",
         "M6",
         "M7",
         "M8",
         "M9",
         "M10",
-        "M11"
+        "M11",
+        "M12"
       ]
     },
     "excitement": {
@@ -1813,26 +1713,28 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
       "vs_anchor": "below",
       "ours_evidence": [
         "tex/sections/introduction.tex:L29-80",
-        "tex/sections/related_work.tex:L8-19",
-        "tex/tables/benchmark_comparison.tex:L12-33",
+        "tex/sections/related_work.tex:L12-19",
         "tex/sections/environment_construction.tex:L23-104",
-        "tex/sections/appendix_d.tex:L47-114"
+        "tex/sections/appendix_d.tex:L168-198",
+        "tex/tables/benchmark_comparison.tex:L12-33"
       ],
       "anchor_evidence": [
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section1",
-        "https://aclanthology.org/2026.acl-long.1853.pdf#Section3.3",
-        "https://arxiv.org/html/2605.30434v1#S3.SS1",
-        "https://arxiv.org/html/2605.30434v1#S5.SS3",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section2.3"
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=2 Introduction，语言与经营限制的联合问题",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=4 Sections 3.2–3.4，采购与消费者选择的联合机制",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=2 Introduction，跨任务金融决策评价的明确增量",
+        "https://arxiv.org/pdf/2607.13618#page=7 Equation (2)，条件化的识别与行动差距",
+        "https://arxiv.org/pdf/2607.28956#page=4 Equation (3) 及评分反馈",
+        "https://arxiv.org/pdf/2606.16613#page=5 Section 3.4，价格与消费需求",
+        "https://arxiv.org/pdf/2602.12631#page=7 Section 3，库存控制与 OR 策略"
       ],
-      "rationale": "季节性商品价格响应、内生品类需求、供应商质量、评价和经营诊断的组合具有明确增量。STOCKTAKE、AutoVend、E-Commerce Bench 和 InventoryBench 已分别覆盖主要单项思想，现稿尚未充分展示组合机制带来的独特科学发现。",
+      "rationale": "联合真实商品需求、主动补货、易腐库存和供应商反馈的环境具有研究价值，与 INVESTORBENCH 的问题价值评分相当。最接近的四篇工作已经分别覆盖信息与行动差距、库存控制、价格交互和评分反馈，当前稿尚未充分展示联合机制带来的独有发现，因此低于主要锚点 Market-Bench 的 4 分。",
       "linked_issues": [
         "C1",
         "C2",
-        "M1",
-        "M11",
-        "M12",
-        "M13"
+        "M3",
+        "M4",
+        "M13",
+        "M16"
       ]
     },
     "presentation": {
@@ -1841,33 +1743,42 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
       "vs_anchor": "below",
       "ours_evidence": [
         "tex/sections/abstract.tex:L1-23",
-        "tex/sections/introduction.tex:L56-123",
-        "tex/sections/environment_construction.tex:L127-240",
-        "tex/sections/analysis.tex:L18-68",
+        "tex/sections/introduction.tex:L11-123",
+        "tex/sections/related_work.tex:L1-19",
+        "tex/sections/environment_construction.tex:L165-215",
+        "tex/sections/analysis.tex:L25-46",
         "tex/sections/analysis.tex:L126-152",
-        "paper.txt:L222-236",
-        "paper.txt:L445-513"
+        "paper.txt:L222-236"
       ],
       "anchor_evidence": [
-        "https://aclanthology.org/2026.acl-long.1853.pdf#page=3",
-        "https://aclanthology.org/2026.emnlp-main.584.pdf#page=2",
-        "https://arxiv.org/html/2605.30434v1#S5",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#Section4.2"
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=3 Figure 2 和 Section 3，具体采购与交易流程",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=7 Section 4.3，分机制讨论经营结果",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=4 Figure 2 与 Section 2.2，工作流程及形式化目标",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=16 Appendix G，实际交互案例"
       ],
-      "rationale": "文章整体结构和主要术语可以理解，正文符合八页限制。与锚点相比，具体经营案例不足，Introduction 重复，关键消融放在附录，分析段落过度依赖数字堆叠和强判断性措辞，Figure 2 的章节标注也存在错误。",
+      "rationale": "正文符合八页上限，章节安排和主要公式整体可读。Introduction 重复、分析段长句、信息口径切换、图中章节错位及示意图抽象化削弱叙事。最强机制实验位于附录，正文关键结论的证据组织低于锚点。",
       "linked_issues": [
-        "M12",
-        "M13",
+        "M14",
+        "M15",
+        "M16",
         "m1",
+        "m2",
+        "m3",
         "m4",
         "m5",
         "m6",
         "m7",
-        "m8",
         "m9",
-        "m10",
-        "m11",
-        "m12"
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16",
+        "m17",
+        "m18",
+        "m19",
+        "m20",
+        "m22"
       ]
     },
     "reproducibility": {
@@ -1875,34 +1786,38 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
       "anchor_score": 4,
       "vs_anchor": "below",
       "ours_evidence": [
-        "tex/sections/evaluation_protocol.tex:L8-24",
-        "tex/sections/appendix_a.tex:L40-71",
-        "tex/sections/appendix_a.tex:L170-209",
-        "tex/sections/appendix_b.tex:L5-58",
-        "tex/sections/appendix_c.tex:L102-142",
-        "tex/sections/appendix_d.tex:L13-27",
-        "tex/sections/appendix_e.tex:L31-62"
+        "tex/sections/appendix_a.tex:L51-89",
+        "tex/sections/appendix_a.tex:L223-269",
+        "tex/sections/appendix_a.tex:L346-360",
+        "tex/sections/appendix_b.tex:L14-99",
+        "tex/sections/appendix_c.tex:L50-88",
+        "tex/sections/appendix_d.tex:L30-64",
+        "tex/sections/appendix_e.tex:L31-57"
       ],
       "anchor_evidence": [
-        "https://aclanthology.org/2026.acl-long.1853.pdf#AppendixA-I",
-        "https://arxiv.org/html/2605.30434v1#A3.SS1",
-        "https://arxiv.org/html/2605.30434v1#A3.SS5",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#AppendixA.5",
-        "https://aclanthology.org/2026.findings-emnlp.932.pdf#AppendixA.11"
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=6 Section 4.1，初始化以及重复运行",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=12 Appendix B，采购输入输出与提示实例",
+        "https://aclanthology.org/2026.acl-long.1853.pdf#page=14 Appendices E–H，生成参数、运行配置、供应商报价",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=5 Sections 3.2–4.1，模型版本、重复实验与结果选择",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=11 Appendix A，具体检索参数",
+        "https://aclanthology.org/2025.acl-long.126.pdf#page=16 Appendix G，交互记录实例"
       ],
-      "rationale": "论文已提供大量公式、配置与提示说明，但同名种子的不同批次、19 条存档的选择规则、供应商生成函数、参考策略输入和价格成本重建仍无法从论文充分复核。已声明的代码发布不替代本轮论文内的协议说明。",
+      "rationale": "本文给出了不少公式和固定参数，但缺少供应商生成规则、各品类评分参数、历史初始化、关键工具返回字段、完整行为示例以及可靠的随机配对说明。57 与 19 条轨迹的覆盖关系不清。双盲审查未访问外部代码，因此评分仅依据论文自身可核实的复现信息。",
       "linked_issues": [
-        "C3",
         "M1",
         "M2",
-        "M3",
         "M4",
         "M5",
         "M8",
         "M9",
-        "m2",
-        "m3",
-        "m4"
+        "M10",
+        "M11",
+        "M12",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m21"
       ]
     }
   },
@@ -1912,62 +1827,76 @@ Findings of EMNLP 2026 · [全文](https://aclanthology.org/2026.findings-emnlp.
   "verdict": "NEEDS_REVISION",
   "gap_to_accept": [
     {
-      "action": "明确各实验批次、随机变量、种子配对关系及57条运行和19条存档的映射。统一环境和评分版本，并补齐供应商生成、评价参数及OR可见字段。",
-      "issues": [
-        "C3",
-        "M3",
-        "M4",
-        "m2",
-        "m3"
-      ],
-      "expected_gain": "reproducibility 2.5 -> 3.5，进一步提供可验证的统一运行协议可达到4"
-    },
-    {
-      "action": "将LLM观察性结果与OR策略干预分开。保留强因果结论时增加相同Agent下的采购数量和供应商配对干预，并使用早期窗口重做生存分析。",
+      "action": "将检索与实际决策在同一动作集合上配对，报告条件质量、有效样本与分层不确定性。验证三项决策代理和缺货响应的构念效度，避免比较异质分数后直接推断能力流失。",
       "issues": [
         "C1",
-        "M8",
-        "M11",
-        "m1"
-      ],
-      "expected_gain": "soundness 2.5 -> 3.5"
-    },
-    {
-      "action": "验证四阶段指标的构念有效性。使用同一动作上的记录访问与决策结果分析，补充价格截断、库存覆盖和缺货事件筛选的敏感性检查。",
-      "issues": [
-        "C2",
-        "M5",
         "M6",
         "M7",
-        "m4"
+        "M8",
+        "m11"
       ],
-      "expected_gain": "soundness 3.5 -> 4，presentation 3 -> 3.5"
+      "expected_gain": "soundness 2.5 -> 3.5，excitement 3.5 -> 4"
     },
     {
-      "action": "通过中性采购示例、分模型scaffold比较及需求尺度稳健性评估，分离提示诱导、决策策略和环境参数对核心结果的影响。",
+      "action": "通过 LLM 订单数量和供应商选择的受控干预识别失败机制，或严格限定已有相关性与 OR 消融的结论范围。增加固定早期窗口、重复测量与提示诱导检查。",
+      "issues": [
+        "C2",
+        "M9",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "expected_gain": "soundness 3.5 -> 4，完成机制干预后有机会将 overall 提至 3.5 以上"
+    },
+    {
+      "action": "明确单品拟合到联合需求的迁移，补齐销量比例及交叉价格验证边界，报告客流、评分反馈和供应商生成机制的关键敏感性。提供完整参数、工具字段和随机流说明。",
       "issues": [
         "M1",
         "M2",
-        "M9",
-        "M10"
-      ],
-      "expected_gain": "soundness 3.5 -> 4，reproducibility 3.5 -> 4"
-    },
-    {
-      "action": "补充AutoVend等紧邻工作，准确区分STOCKTAKE与本文的诊断对象。压缩重复背景，移入具体经营案例及核心factorial结果，统一术语、句式和图表交叉引用。",
-      "issues": [
+        "M3",
+        "M4",
+        "M5",
         "M12",
-        "M13",
-        "m5",
-        "m6",
-        "m7",
         "m8",
         "m9",
-        "m10",
-        "m11",
-        "m12"
+        "m10"
       ],
-      "expected_gain": "excitement 3.5 -> 4，presentation 3 -> 4，核心证据缺口同步解决后Overall有望达到4"
+      "expected_gain": "reproducibility 2.5 -> 4，支持 soundness 达到 4"
+    },
+    {
+      "action": "补引 Market-Bench，直接比较 STOCKTAKE、InventoryBench、CoffeeBench 和 MerchantBench。突出联合环境能够识别的经营机制，并将最有解释力的评分反馈消融移入正文。",
+      "issues": [
+        "M13",
+        "M14",
+        "M16",
+        "m4",
+        "m7"
+      ],
+      "expected_gain": "excitement 3.5 -> 4，presentation 3 -> 3.5"
+    },
+    {
+      "action": "压缩 Introduction 的重复贡献，重写 Analysis 的超长数据句，纠正 Figure 2 节号、样本与完成率口径，补齐首现解释并统一指标和策略术语。",
+      "issues": [
+        "M14",
+        "M15",
+        "M16",
+        "m1",
+        "m2",
+        "m3",
+        "m5",
+        "m6",
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16",
+        "m17",
+        "m18",
+        "m19",
+        "m20",
+        "m22"
+      ],
+      "expected_gain": "presentation 3.5 -> 4，结合前四项修订后 overall 2.5 -> 4"
     }
   ]
 }

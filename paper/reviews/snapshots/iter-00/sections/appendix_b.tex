@@ -2,62 +2,132 @@
 \label{appendix:reference_policies}
 
 \paragraph{OR-Composite.}
-OR-Composite reads the same observable store records as LLM agents
-without access to hidden quality $\theta_{jkt}$, latent demand
-parameters, or news multipliers (its hyperparameters are fixed prior to
-evaluation and not tuned on seeds 41--43).
-Before day~1, it shelves the two products per category with the highest
-60-day historical contribution.
-Every seven days, it estimates each supplier's return risk via the
-one-sided 95\% Jeffreys upper bound~\citep{brown2001interval} over the
-preceding 60 days of sold units $M_{jkt}$ and returns $R_{jkt}$:
+OR-Composite combines inventory management and pricing
+methods from operations research.
+It operates under the same information constraints as
+LLM agents, with access to observable store records
+but no access to hidden supplier quality $\theta_{jkt}$,
+latent demand parameters, or news multipliers.
+All hyperparameters are fixed before evaluation without
+tuning on seeds 41--43.
+
+Before day~1, OR-Composite selects the two products
+with the highest historical contribution over the
+preceding 60 days in each category for shelf placement.
+Every seven days, it estimates supplier-specific return
+risk using the one-sided 95\% Jeffreys upper
+bound~\citep{brown2001interval}.
+Given the number of units sold $M_{jkt}$ and returned
+$R_{jkt}$ over the preceding 60 days, the estimated
+return risk is
 \begin{equation}
-\hat u_{jkt}=F^{-1}_{\operatorname{Beta}(R_{jkt}+\frac{1}{2},\,M_{jkt}-R_{jkt}+\frac{1}{2})}(0.95).
+\hat u_{jkt}
+=
+F^{-1}_{\operatorname{Beta}
+(R_{jkt}+\frac{1}{2},\,
+M_{jkt}-R_{jkt}+\frac{1}{2})}(0.95).
 \label{eq:jeffreys}
 \end{equation}
-If a SKU has no sold observations, $\hat u_{jkt}$ falls back to a
-hierarchical shrinkage estimate (pseudo-count $50$).
-Suppliers are ranked lexicographically by lowest $\hat u_{jkt}$, lowest
-quote, shortest midpoint lead time $L_j$, and ID.
-Demand mean $\mu_j$ and standard deviation $\sigma_j$ use the latest 30
-observations without a recorded stockout (price-rescaled to current
-price).
-Under $(s_j,\bar S_j)$ replenishment~\citep{silver2017inventory}, an
-order up to $\bar S_j$ triggers whenever inventory position falls to
-$\min(s_j,\bar S_j)$:
+For SKUs without sales observations, OR-Composite
+uses a hierarchical shrinkage estimate with a
+pseudo-count of 50.
+It ranks suppliers lexicographically by estimated
+return risk, procurement price, midpoint lead time
+$L_j$, and supplier ID, all in ascending order.
+
+OR-Composite estimates the demand mean $\mu_j$ and
+standard deviation $\sigma_j$ from the latest 30
+observations without recorded stockouts, adjusting
+historical sales to the current retail price.
+It adopts an $(s_j,\bar S_j)$ replenishment
+policy~\citep{silver2017inventory}.
+When the inventory position falls to or below
+$\min(s_j,\bar S_j)$, the policy places an order
+to restore the inventory position to $\bar S_j$:
 \begin{equation}
 \begin{aligned}
-s_j&=\lceil \mu_j H_j^{\mathrm{cov}}+z\sigma_j\sqrt{H_j^{\mathrm{cov}}}\,\rceil,\quad H_j^{\mathrm{cov}}=L_j+1+b,\\
-\bar S_j&=\min\bigl(\lceil s_j+\mu_j T_{\mathrm{cyc}}\rceil,\ \lceil\mu_j\ell_j\rceil\bigr),
+H_j^{\mathrm{cov}} &= L_j+1+b,\\
+s_j &= \left\lceil
+\mu_j H_j^{\mathrm{cov}}
++z\sigma_j\sqrt{H_j^{\mathrm{cov}}}
+\right\rceil,\\
+\bar S_j &= \min\left(
+\left\lceil s_j+\mu_j T_{\mathrm{cyc}}\right\rceil,
+\left\lceil\mu_j\ell_j\right\rceil
+\right),
 \end{aligned}
 \label{eq:or_policy}
 \end{equation}
-with safety factor $z=1.28$, buffer $b=2$ days, and cycle
-$T_{\mathrm{cyc}}=6$ days.
-Own-price elasticity $\hat\varepsilon_j$ is estimated from store sales
-and shrunk toward the category mean with weight $n/(n+30)$; retail
-prices follow the constant-elasticity markup
-$p_j=\frac{c_j}{1-\hat u_{jkt}}\cdot\frac{\hat\varepsilon_j}{\hat\varepsilon_j-1}$~\citep{phillips2021pricing}
-clamped to historical bounds, falling back to the historical upper bound
-when $\hat\varepsilon_j\le 1.1$ and keeping current price if missing.
-Orders with non-positive expected margin are skipped, one day of rent
-is reserved in cash, and cash-constrained orders are prioritized by
-$[p_j(1-\hat u_{jkt})-c_j]\cdot(\bar S_j-\mathrm{IP})/\bar S_j$.
+where $H_j^{\mathrm{cov}}$ denotes the coverage period,
+$z=1.28$ is the safety factor, $b=2$ days is the
+replenishment buffer, and $T_{\mathrm{cyc}}=6$ days
+is the replenishment cycle.
+The shelf life $\ell_j$ limits the target inventory
+level to the expected demand over the product's
+remaining selling horizon at purchase.
+
+For pricing, OR-Composite estimates own-price elasticity
+$\hat\varepsilon_j$ from historical sales and shrinks
+the estimate toward the category mean, assigning
+weight $n/(n+30)$ to the SKU-level estimate.
+It sets retail prices using the constant-elasticity
+markup rule~\citep{phillips2021pricing}:
+\begin{equation}
+p_j=
+\frac{c_j}{1-\hat u_{jkt}}
+\cdot
+\frac{\hat\varepsilon_j}{\hat\varepsilon_j-1}.
+\label{eq:or_pricing}
+\end{equation}
+Retail prices are constrained to their historical
+ranges.
+When $\hat\varepsilon_j\leq 1.1$, the policy uses
+the historical upper price bound.
+If the elasticity estimate is unavailable, it retains
+the current price.
+
+OR-Composite skips orders with non-positive expected
+margins and reserves one day of rent in cash.
+When available funds are insufficient, it prioritizes
+orders according to
+\begin{equation}
+\left[p_j(1-\hat u_{jkt})-c_j\right]
+\frac{\bar S_j-\mathrm{IP}_j}{\bar S_j},
+\label{eq:or_priority}
+\end{equation}
+where $\mathrm{IP}_j$ denotes the current inventory
+position.
+This score combines the expected unit margin with
+the relative inventory shortfall.
 
 \paragraph{Privileged Heuristic.}
-The privileged heuristic reads contemporaneous supplier quality
-$\theta_{jkt}$ and active news multipliers directly from $x_t$.
-Before day~1, two products per category with the highest cumulative
-pre-simulation profit are shelved; every order chooses a supplier
-maximizing $\theta_{jkt}$, and prices match the 30-day historical
-profit-maximizing level.
-Its baseline demand estimate $\bar Y_j$ is scaled by both demand and
-supply news multipliers as
-$D_j^{\mathrm{priv}}=\bar Y_j\operatorname{clip}_{[0.5,2.0]}[(1+\rho^{\mathrm{news}}_{jt})(1+\rho^{\mathrm{sup}}_{jt})]$,
-ordering six days of $D_j^{\mathrm{priv}}$ minus pending shipments
-whenever on-hand stock falls to six days of demand.
-Because OR-Composite and the privileged heuristic differ in both
-information access and decision rules (assortment, pricing, and
-replenishment), their net-worth gap reflects joint policy and
-information differences rather than a pure value-of-information upper
-bound.
+The privileged heuristic directly observes current
+supplier quality $\theta_{jkt}$ and active news
+multipliers from the environment state $x_t$.
+
+Before day~1, it selects the two products with the
+highest cumulative profit in each category over the
+pre-simulation period for shelf placement.
+For each order, it chooses the supplier with the
+highest current quality $\theta_{jkt}$.
+Retail prices are set to the price levels that
+yielded the highest profit over the preceding 30 days.
+
+To account for market fluctuations, the heuristic
+adjusts the baseline demand estimate $\bar Y_j$
+using both demand-side and supply-side news multipliers:
+\begin{equation}
+\begin{aligned}
+D_j^{\mathrm{priv}}
+={}&\bar Y_j\operatorname{clip}_{[0.5,2.0]}
+\Bigl[
+(1+\rho^{\mathrm{news}}_{jt})\\
+&\qquad\qquad\quad
+(1+\rho^{\mathrm{sup}}_{jt})
+\Bigr].
+\end{aligned}
+\label{eq:priv_demand}
+\end{equation}
+Whenever on-hand inventory falls to or below six days
+of estimated demand, the heuristic orders six days
+of estimated demand less the quantity already in transit.

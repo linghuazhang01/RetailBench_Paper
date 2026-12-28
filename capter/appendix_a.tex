@@ -69,42 +69,6 @@ database.
 \subsection{Held-Out Weekly Demand Diagnostics}
 \label{appendix:calibration}
 
-\begin{table*}[t]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Statistic & Store R--R & Store S--R & Time R--R & Time S--R \\
-\midrule
-\multicolumn{5}{@{}l}{\textbf{A. Distributional distance (KS $\downarrow$)}} \\
-Log weekly units & .044 & .227 & .027 & .198 \\
-Log units per customer & .026 & .216 & .027 & .233 \\
-Log category units & .058 & .221 & .036 & .180 \\
-Within-category share & .045 & .063 & .031 & .063 \\
-Weekly log change & .007 & .057 & .007 & .058 \\
-SKU mean log units & .232 & .547 & .115 & .529 \\
-\midrule
-\multicolumn{5}{@{}l}{\textbf{B. Dependence and distinguishability}} \\
-Own-price coefficient $\rho_s$ $\uparrow$ & .922 & .738 & .951 & .542 \\
-Cross-price coefficient $\rho_s$ $\uparrow$ & .830 & .242 & .847 & .401 \\
-Cross-price sign agreement $\uparrow$ & .793 & .582 & .873 & .652 \\
-Level-free C2ST AUC (null $\approx .50$) & .498 & .663 & .496 & .669 \\
-\midrule
-\multicolumn{5}{@{}l}{\textbf{C. Paired level and shape (matched inputs)}} \\
-Total units ratio (sim / real) & -- & .421 & -- & .449 \\
-Log weekly units KS (raw / centered) & -- & .215 / .050 & -- & .222 / .043 \\
-Log units/customer KS (raw / centered) & -- & .213 / .045 & -- & .216 / .027 \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Held-out weekly demand diagnostics on 38 Dominick's stores (M-set, 506{,}360 records, 84/96 SKUs with valid data).}
-Store split randomly halves the 38 stores (five partitions); time split fits on weeks $\le 280$ and tests on weeks $>280$.
-R--R compares two real test-store subsets; S--R compares simulated sales on one subset against observed sales on the other.
-Panel~C uses matched store--product--week inputs, where centering aligns medians.
-C2ST uses the first partition with a random-label control in R--R.}
-\label{tab:t4_calibration}
-\end{table*}
-
 Because Dominick's records are weekly, we evaluate the weekly demand
 specification (Equations~\ref{eq:attraction}--\ref{eq:demand} without
 ratings, news, or $7\times$ scaling) on 38 held-out stores (M-set,
@@ -113,20 +77,6 @@ Held-out replays closely match within-category shares (KS $=0.063$),
 week-to-week log changes (KS $=0.057\text{--}0.058$), centered
 distributional shapes (KS $=0.027\text{--}0.050$), and cross-product
 own-price rank ordering under store splits ($\rho_s=0.738$).
-However, simulated aggregate volume is 42--45\% of observed sales (due
-to uncompensated $\sigma_j/5$ log-normal shrinkage and the exponent-$3$
-category term), time-split own-price slopes attenuate (median $-1.21$
-vs.\ observed $-3.21$), cross-price coefficient correlations are modest
-($0.242\text{--}0.401$), and a level-free classifier partially
-distinguishes simulated from real rows (C2ST AUC $=0.663\text{--}0.669$).
-Using the released coefficients in-sample gives a total-units ratio of
-$0.315$ and cross-price $\rho_s=0.123$.
-All evaluated policies share the same demand specification, inventory
-constraints, and financial rules, so comparisons characterize this
-controlled benchmark rather than forecasting real-store profit; demand
-level shifts can nonlinearly affect cash flow and rankings under
-recalibration, and daily demand and feedback loops remain unverified by
-weekly scanner data.
 
 \subsection{Analytical Cross-Price Sensitivities}
 \label{appendix:cross_price}

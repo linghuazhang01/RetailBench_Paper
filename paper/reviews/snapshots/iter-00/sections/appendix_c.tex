@@ -7,10 +7,12 @@
 \centering
 \includegraphics[width=\columnwidth]{figures/decision_components.pdf}
 \caption{\textbf{Breakdown of decision quality ($S_3$).}
-Markers report mean scores for top-quality sourcing, pricing, and order
-quantity across seeds 41--43 and evaluated scaffolds.
-The dotted line marks the nominal 20\% uniform-choice reference for
-five suppliers with a unique quality maximum.}
+Markers indicate mean scores for supplier selection,
+pricing, and order quantity across seeds 41--43 and
+evaluated scaffolds.
+The dotted line indicates the 20\% random-choice
+reference for five suppliers with a unique
+highest-quality supplier.}
 \label{fig:decision_components}
 \end{figure}
 
@@ -20,7 +22,8 @@ five suppliers with a unique quality maximum.}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Event share (\%)} & \multicolumn{2}{c}{LLM outcomes (\%)} \\
+& \multicolumn{3}{c}{Event share (\%)}
+& \multicolumn{2}{c}{LLM outcomes (\%)} \\
 \cmidrule(lr){2-4}\cmidrule(l){5-6}
 Response & LLM* & OR-C & Priv. & Recovery & Fill proxy \\
 \midrule
@@ -30,24 +33,36 @@ No order         & 41.9 & 16.5 & 9.2  & 49.1 & 12.6 \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Seven-day responses to actionable stockouts.}
-*Event-level LLM breakdown covers 1{,}514 actionable events across the
-19 fully archived LLM trajectories; OR-Composite (OR-C, 115 events) and
-privileged heuristic (Priv., 217 events) span seeds 41--43.
-Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
-averages 20.9\% (LLM, $n=55$), 56.9\% (OR-C), and 85.8\% (Priv.).
-Recovery tracks events with at least one stockout-free sales day within
-seven days; Fill proxy is the imputed seven-day fill proxy defined in
-text.}
+*The event-level analysis covers 1{,}514 actionable
+stockouts from 19 fully archived LLM trajectories,
+115 from OR-Composite (OR-C), and 217 from the
+privileged heuristic (Priv.).
+Across seeds 41--43, mean rollout-level $S_4$ scores
+are 20.9\% for LLM agents ($n=55$), 56.9\% for
+OR-Composite, and 85.8\% for the privileged heuristic.
+Recovery measures the proportion of events with at
+least one stockout-free sales day within seven days.
+Fill proxy measures estimated demand fulfillment
+over the same period.}
 \label{tab:stockout_recovery}
 \end{table}
 
-\paragraph{Monitoring ($S_1$) and evidence windows ($S_2$).}
-$S_1$ excludes store-wide global queries (such as full-store inventory
-listings) while counting multi-SKU queries for each returned product.
-$S_2$ checks only that required records were queried prior to action $a$
-within the freshness windows in Table~\ref{tab:evidence_windows}; it
-does not verify comprehension or match quality queries to the specific
-supplier chosen.
+\paragraph{Product monitoring ($S_1$) and evidence collection ($S_2$).}
+$S_1$ measures product-level monitoring by counting
+queries associated with individual SKUs.
+Multi-SKU queries contribute to each returned product,
+while store-wide queries, such as complete inventory
+listings, are excluded.
+
+$S_2$ measures whether the agent retrieves the required
+product-level evidence before each action $a$ within
+the freshness windows specified in
+Table~\ref{tab:evidence_windows}.
+Purchase orders require inventory levels, supplier
+quotes, sales history, and quality information.
+Price updates require sales history, current retail
+prices, procurement costs or supplier quotes, and
+quality information.
 
 \begin{table}[t]
 \centering
@@ -57,94 +72,216 @@ supplier chosen.
 \toprule
 Evidence record & Window & Evidence record & Window \\
 \midrule
-Inventory & 1 d & Supplier price history & 7 d \\
-Current supplier quotes & 1 d & Inventory cost & 7 d \\
-Current retail price & 1 d & Avg.\ ratings / returns & 30 d \\
-Sales history & 7 d & \multicolumn{2}{l}{(Price: any cost/quote tool)} \\
+Inventory & 1 d
+& Supplier price history & 7 d \\
+Current supplier quotes & 1 d
+& Inventory cost & 7 d \\
+Current retail price & 1 d
+& Avg.\ ratings / returns & 30 d \\
+Sales history & 7 d
+& \multicolumn{2}{l}{(Price: any cost/quote tool)} \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Freshness windows for evidence collection ($S_2$).}
-Orders need inventory, quotes, sales, and quality; price updates need
-sales, retail price, cost/quote, and quality.}
+\caption{\textbf{Freshness windows for evidence
+collection ($S_2$).}
+Each window specifies the maximum age of evidence
+used to evaluate an action.}
 \label{tab:evidence_windows}
 \end{table}
 
-\paragraph{Reference demand $\hat d_{jt}(p)$ and competitor sensitivity.}
-On action or event day $t$ with full shelved category
-$\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$,
-noise-free attraction $a_{it}(p)=\exp(\alpha_i+\tilde\beta_{it}p)$,
-and $p_{jt}\!=\!p$ for the focal item,
+\paragraph{Reference demand estimation.}
+We construct a standardized demand estimate
+$\hat d_{jt}(p)$ for evaluating pricing, replenishment,
+and stockout responses.
+For product $j$ on action or event day $t$, we define
+the reference assortment as
+\[
+\widehat V_{ct}^{(+j)}
+=
+V_{ct}^{\mathrm{shelf}}\cup\{j\},
+\]
+which includes all shelved products in category $c$
+and the focal product $j$.
+The noise-free attraction of product $i$ is
+\[
+a_{it}(p)=\exp(\alpha_i+\tilde\beta_{it}p).
+\]
+Setting the focal product's price to $p_{jt}=p$,
+we compute reference demand as
 \begin{equation}
 \hat d_{jt}(p)
 =
-\bar N_t\,
-\frac{\widehat G_{ct}^{(+j)}(p)}{1+\widehat G_{ct}^{(+j)}(p)}\,
-\frac{a_{jt}(p)}{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
+\bar N_t
+\frac{\widehat G_{ct}^{(+j)}(p)}
+{1+\widehat G_{ct}^{(+j)}(p)}
+\frac{a_{jt}(p)}
+{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
 \label{eq:ref_demand}
 \end{equation}
-where $\widehat G_{ct}^{(+j)}(p)=\bigl(\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})^3\bigr)^{1/3}$
-and $\bar N_t$ averages available traffic over $t-29\dots t$ (computed
-offline by the evaluator; missing traffic yields N/A).
-Retaining temporarily out-of-stock shelved competitors provides a
-standardized reference; restricting competitors solely to items
-participating in the realized demand draw changes actionability for
-only 9 of 401 complete-window stockouts on OR-Composite (2.24\%) and
-19 of 792 on the privileged heuristic (2.40\%) across seeds 41--43.
+where
+\[
+\widehat G_{ct}^{(+j)}(p)
+=
+\left(
+\sum_{i\in\widehat V_{ct}^{(+j)}}
+a_{it}(p_{it})^3
+\right)^{1/3}.
+\]
+The evaluator computes $\bar N_t$ offline as the
+average available customer traffic over the preceding
+30 days, including day $t$.
+The reference assortment retains temporarily
+out-of-stock products to maintain a consistent
+competitive environment across evaluations.
 
-\paragraph{Sourcing ($S_3^{\mathrm{sup}}$) and reconstructed pricing ($S_3^{\mathrm{price}}$).}
-$S_3^{\mathrm{sup}}$ scores 1 when chosen quality satisfies
-$\theta_{j_a k_a t_a}\ge \max_{k\in K_a}\theta_{j_a k t_a}-10^{-9}$
-over $|K_a|\ge 2$ valid quotes (allowing ties); it tracks agreement
-with contemporaneous quality rankings rather than full economic
-optimality (e.g., on seeds 41--43 OR-Composite attains 50.6\%
-top-quality rate vs.\ 62.2\% minimum-refund-probability rate due to
-ties in clipped $r_{\mathrm{ret}}$).
-For $S_3^{\mathrm{price}}$, reconstructed unit cost $\kappa_a$ uses
-FIFO lot replay of logged orders and sales (choosing arrival offset
-$0$ or $1$ per trajectory to maximize snapshot agreement, achieving
-91.5--97.1\% match across reference runs):
-$\kappa_a=\sum_b n_b[c_b/(1-r_{\mathrm{ret}}(\theta_b))]/\sum_b n_b$
-when reconstructed stock is positive, falling back to last executed
-order price $c_j^{\mathrm{last}}$ or cheapest same-day quote
-$\min_k c_{jkt}$ (unadjusted).
-Grid price $p_a^\star$ maximizes $(p-\kappa_a)\hat d_{jt}(p)$ over a
-400-point geometric grid on
-$[\max(1.001\kappa_a,0.01),\max(8\kappa_a,4p_a^{\mathrm{old}},1)]$
-refined by 201 linear points on $[0.95p,1.05p]$ (actions with
-$\Pi_a(p_a^\star)\le 0$ are excluded).
-Because $p_a^\star$ is grid-selected rather than a continuous optimum,
-ratios can exceed 1 by $<10^{-6}$.
-Clipping losses at zero lifts OR-Composite's mean pricing score across
-seeds 41--43 from 46.6\% (unclipped, pulled down by 46 negative-margin
-updates out of 1{,}055) to 79.7\% (privileged heuristic: 84.8\%
-unclipped vs.\ 84.9\% clipped).
+\paragraph{Supplier selection ($S_3^{\mathrm{sup}}$).}
+We evaluate supplier selection by comparing the
+quality of the selected supplier with the highest
+available quality at the time of purchase.
+For an order $a$ with at least two valid supplier
+quotes ($|K_a|\geq 2$), the sourcing score is
+\begin{equation}
+S_{3,a}^{\mathrm{sup}}
+=
+\mathbb{1}\!\left[
+\theta_{j_a k_a t_a}
+\geq
+\max_{k\in K_a}\theta_{j_a k t_a}
+-10^{-9}
+\right].
+\label{eq:sourcing_score}
+\end{equation}
+The score assigns full credit to any supplier
+attaining the highest available quality, including
+ties.
 
-\paragraph{Stockout event boundaries ($S_4$) and fill proxy.}
-Eligible events are
-$\mathcal{E}=\{(j,t_e): B_{j,t_e}=1,\,t_e+7\le H_\tau,\,\hat d_{j,t_e}\ge 0.5,\,\mathrm{IP}^{\mathrm{close}}_{j,t_e}<\hat d_{j,t_e}\widetilde L_{je}\}$.
-Five implementation rules govern $\mathcal{E}$:
-(1) event date $t_e$ subtracts one day from \texttt{end\_today}'s
-post-advance timestamp;
-(2) $\mathrm{IP}^{\mathrm{close}}_{j,t_e}$ sums \texttt{quantity},
-\texttt{waiting}, and \texttt{incoming} from the closing snapshot;
-(3) pre-order $\mathrm{IP}^{\mathrm{pre}}_a$ updates the latest
-snapshot with same-day prior orders;
-(4) overlapping windows on the same SKU may be satisfied by a single
-compliant order;
-(5) rollouts with $|\mathcal{E}|=0$ receive $S_4=\mathrm{NA}$ and are
-omitted from means.
-Order-line classification ($S_3^{\mathrm{qty}}$) restores the legacy
-five-SKU category mapping whereas the $S_4$ script instantiates the
-updated mapping, causing minor boundary differences on six archived
-events.
-For order outcomes in Section~\ref{sec:component_results}, only orders
-with complete lead-time or shelf-life windows enter stockout/expiration
-rates.
-In Table~\ref{tab:stockout_recovery}, letting $O_e$ denote days in
-$t_e+1\dots t_e+7$ with logged demand draws, the imputed seven-day fill
-proxy for response group $g$ is
-$\widehat{\mathrm{FR}}_g=\sum_{e\in g}\sum_{u\in O_e}Y_{ju}\big/\sum_{e\in g}[\sum_{u\in O_e}D_{ju}+(7-|O_e|)\hat d_{j,t_e}]$,
-which imputes event-day reference demand $\hat d_{j,t_e}$ on all
-non-logged days (including off-shelf days).
-Table~\ref{tab:scaffold_results} reports scaffold averages, and
-Figure~\ref{fig:decision_components} plots the three $S_3$ components.
+\paragraph{Pricing ($S_3^{\mathrm{price}}$).}
+We reconstruct inventory lots by replaying recorded
+orders and sales in first-in, first-out (FIFO) order.
+For a pricing action $a$, the effective unit cost
+$\kappa_a$ incorporates batch-specific procurement
+costs and expected refunds:
+\begin{equation}
+\kappa_a
+=
+\frac{
+\sum_b n_b
+\left[c_b/(1-r_{\mathrm{ret}}(\theta_b))\right]
+}{
+\sum_b n_b
+},
+\label{eq:effective_cost}
+\end{equation}
+where $n_b$ denotes the remaining quantity of batch
+$b$ and $c_b$ denotes its unit procurement cost.
+When reconstructed inventory is empty, we use the
+most recent executed order price $c_j^{\mathrm{last}}$
+or, if unavailable, the lowest same-day supplier
+quote $\min_k c_{jkt}$.
+
+We define the reference profit at price $p$ as
+\begin{equation}
+\Pi_a(p)=(p-\kappa_a)\hat d_{jt}(p).
+\label{eq:reference_profit}
+\end{equation}
+The reference price $p_a^\star$ maximizes
+$\Pi_a(p)$ over a 400-point geometric grid spanning
+\[
+\left[
+\max(1.001\kappa_a,0.01),
+\max(8\kappa_a,4p_a^{\mathrm{old}},1)
+\right].
+\]
+We refine the initial grid solution using 201
+uniformly spaced points within $\pm5\%$ of the
+selected price.
+
+For actions with positive reference profit, the
+pricing score measures the fraction of reference
+profit achieved by the agent's selected price $p_a$:
+\begin{equation}
+S_{3,a}^{\mathrm{price}}
+=
+\max\left(
+0,
+\frac{\Pi_a(p_a)}{\Pi_a(p_a^\star)}
+\right).
+\label{eq:pricing_score}
+\end{equation}
+
+\paragraph{Actionable stockouts ($S_4$).}
+We identify actionable stockouts based on expected
+demand, closing inventory position, and replenishment
+lead time.
+The set of eligible events is
+\begin{equation}
+\begin{aligned}
+\mathcal{E}=\{(j,t_e):\;&
+B_{j,t_e}=1,\quad t_e+7\leq H_\tau,\\
+&\hat d_{j,t_e}\geq 0.5,\\
+&\mathrm{IP}^{\mathrm{close}}_{j,t_e}
+<\hat d_{j,t_e}\widetilde L_{je}\}.
+\end{aligned}
+\label{eq:eligible_stockouts}
+\end{equation}
+
+The event date $t_e$ corresponds to the operating
+day immediately preceding the timestamp recorded
+after \texttt{end\_today}.
+The closing inventory position combines on-hand,
+waiting, and incoming inventory from the closing
+snapshot.
+For each order, the pre-order inventory position
+$\mathrm{IP}^{\mathrm{pre}}_a$ incorporates all
+earlier orders placed on the same day.
+
+A qualifying order can resolve multiple overlapping
+stockout windows for the same SKU.
+Rollouts without eligible events receive
+$S_4=\mathrm{NA}$ and are excluded from the
+corresponding averages.
+
+For the order-level analysis in
+Section~\ref{sec:component_results}, we compute
+stockout and expiration rates using orders with
+complete lead-time and shelf-life observation
+windows, respectively.
+
+\paragraph{Stockout recovery and demand fulfillment.}
+Table~\ref{tab:stockout_recovery} compares three
+response types within seven days of an actionable
+stockout: adequate orders, inadequate orders,
+and no orders.
+Recovery measures whether the product records at
+least one stockout-free sales day during this period.
+
+To estimate demand fulfillment, let $O_e$ denote
+the days with recorded demand draws within
+$t_e+1,\ldots,t_e+7$.
+For each response group $g$, we compute the
+seven-day fill proxy as
+\begin{equation}
+\widehat{\mathrm{FR}}_g
+=
+\frac{
+\sum_{e\in g}\sum_{u\in O_e}Y_{ju}
+}{
+\sum_{e\in g}
+\left[
+\sum_{u\in O_e}D_{ju}
++(7-|O_e|)\hat d_{j,t_e}
+\right]
+}.
+\label{eq:fill_proxy}
+\end{equation}
+For days without recorded demand draws, including
+off-shelf days, we impute demand using the event-day
+reference estimate $\hat d_{j,t_e}$.
+
+\paragraph{Extended results.}
+Table~\ref{tab:scaffold_results} reports performance
+across agent scaffolds.
+Figure~\ref{fig:decision_components} presents the
+three components of decision quality ($S_3$),
+and Table~\ref{tab:stockout_recovery} summarizes
+stockout responses and subsequent recovery.

@@ -6,7 +6,7 @@
 \toprule
 & \multicolumn{5}{c}{\textbf{Store Operations}} & \multicolumn{4}{c}{\textbf{Demand Modeling}} & \multicolumn{4}{c}{\textbf{Agent Evaluation}} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
-Benchmark & Price & Source & Restock & Expiry & Cash & Sales & Cross-price & Review & Events & Ref.\ Policy & Evid. & Decis. & Anom. \\
+Benchmark & Price & Source & Restock & Expiry & Cash & Sales & Cross-price & Review & Events & Ref.\ Policy & Evid. & Decis. & Stock. \\
 \midrule
 \multicolumn{14}{@{}l}{\textbf{Business operation benchmarks}} \\
 Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence} & \cmark & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark & \xmark & \pmark & \xmark & \xmark & \xmark & \xmark \\
@@ -29,7 +29,7 @@ STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception} & \xmark & \cmark & \cm
 \caption{\textbf{Comparison of RetailBench with related business and inventory benchmarks.}
 Store Operations covers retail pricing (Price), sourcing under unobserved supplier quality or reliability (Source), replenishment (Restock), multi-period expiration (Expiry), and cash-flow solvency (Cash).
 Demand Modeling covers product-level real-sales calibration (Sales; \pmark{} macro or catalog calibration), whether changing one product's price can affect another item's demand in the same store (Cross-price; \pmark{} shared category capacity cap), quality-driven rating feedback affecting demand (Review), and external shocks (Events).
-Agent Evaluation lists non-LLM reference policies (Visible uses observable records, Param.\ uses generative parameters, Priv.\ uses hidden state, Sub-task uses bargaining bounds, Hindsight uses realized outcomes) and process metrics for evidence gathering (Evid.), action decisions (Decis.), and stockout/anomaly response (Anom.).
+Agent Evaluation lists non-LLM reference policies (Visible uses observable records, Param.\ uses generative parameters, Priv.\ uses hidden state, Sub-task uses bargaining bounds, Hindsight uses realized outcomes) and process metrics for evidence gathering (Evid.), action decisions (Decis.), and stockout response (Stock.).
 Symbols: \cmark{} supported, \pmark{} partial, \xmark{} absent.}
 \label{tab:benchmark_axes}
 \vspace{-2mm}

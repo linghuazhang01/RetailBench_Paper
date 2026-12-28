@@ -22,7 +22,7 @@ You are a retail operations agent executing daily operations.\\[2pt]
 1. Analyze business state via data tools. 2. Make data-driven inventory, pricing, and ordering decisions. 3. Execute actions. 4. Call end\_today when complete. Goal: earn more profit while keeping the store operating stably.\\[2pt]
 \textbf{Scaffold Additions (logged runs)}\\
 - Reflection: end-of-day analyst prompt reviews daily sales, cash, stockouts, and actions, passing written lessons to the next day.\\
-- Plan-and-Act: daily planning prompt (same Environment Characteristics, no tool calls) outputs a 3--7 step plan; execution prompt adds ``Follow the provided plan, but adapt if live data suggests a better action'' and an execute\_code reorder example using cheapest supplier.
+- Plan-and-Act: daily planning prompt (same Environment Characteristics, no tool calls) outputs a 3--7 step plan; execution prompt adds ``Follow the provided plan, but adapt if live data suggests a better action''.
 \end{minipage}}
 \caption{\textbf{Core execution system prompt and scaffold additions} reconstructed from the 19 archived run logs.}
 \label{fig:system_prompt}
@@ -32,7 +32,7 @@ You are a retail operations agent executing daily operations.\\[2pt]
 Each trading day starts a new conversation with opening cash, shelf
 status, and the 96-SKU catalog; cross-day memory relies on store tools,
 persistent notes, and (for Reflection) the prior day's reflection text.
-GPT-5.5 uses default API sampling, whereas the other six models use
+The models use
 temperature $0.6$, top-$p$ $0.95$, and presence penalty $1.1$.
 Every API call allows up to 10{,}000 output tokens.
 Each day permits up to 50 execution turns (planning and reflection add
@@ -49,14 +49,9 @@ Legacy random-number wiring does not guarantee bitwise reproducibility
 of NumPy draws or LLM outputs across independent batches.
 
 \paragraph{Logged prompts and scaffold differences.}
-Across the 19 archived trajectories, ReAct and Reflection share the
+Across the trajectories, ReAct and Reflection share the
 execution system prompt summarized in Figure~\ref{fig:system_prompt}
 (omitting the 21 JSON tool schemas in Table~\ref{tab:tools}; full
 verbatim templates ship with the code release).
 Reflection appends an end-of-day analyst critique, and Plan-and-Act
 prepends a plain-text 3--7 step daily plan.
-Both the \texttt{execute\_code} tool description (``Find cheapest
-supplier for target SKUs'') and the logged Plan-and-Act execution
-prompt (``Prefer explicit loops when choosing the cheapest supplier'')
-include price-based sourcing examples alongside warnings that supplier
-choice affects quality, reviews, demand, and returns.

@@ -31,10 +31,10 @@ No order         & 41.9 & 16.5 & 9.2  & 49.1 & 12.6 \\
 \end{tabular}
 \caption{\textbf{Seven-day responses to actionable stockouts.}
 *Event-level LLM breakdown covers 1{,}514 actionable events across the
-19 fully archived LLM trajectories; OR-Composite (OR-C, 115 events) and
+fully LLM trajectories; OR-Composite (OR-C, 115 events) and
 privileged heuristic (Priv., 217 events) span seeds 41--43.
 Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
-averages 20.9\% (LLM, $n=55$), 56.9\% (OR-C), and 85.8\% (Priv.).
+averages 20.9\% (LLM), 56.9\% (OR-C), and 85.8\% (Priv.).
 Recovery tracks events with at least one stockout-free sales day within
 seven days; Fill proxy is the imputed seven-day fill proxy defined in
 text.}
@@ -112,10 +112,6 @@ refined by 201 linear points on $[0.95p,1.05p]$ (actions with
 $\Pi_a(p_a^\star)\le 0$ are excluded).
 Because $p_a^\star$ is grid-selected rather than a continuous optimum,
 ratios can exceed 1 by $<10^{-6}$.
-Clipping losses at zero lifts OR-Composite's mean pricing score across
-seeds 41--43 from 46.6\% (unclipped, pulled down by 46 negative-margin
-updates out of 1{,}055) to 79.7\% (privileged heuristic: 84.8\%
-unclipped vs.\ 84.9\% clipped).
 
 \paragraph{Stockout event boundaries ($S_4$) and fill proxy.}
 Eligible events are

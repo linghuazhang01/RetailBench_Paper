@@ -15,16 +15,14 @@ You are a retail operations agent executing daily operations.\\[2pt]
 - Fixed daily rent of 600 is deducted automatically each day; maintain funds to stay solvent.\\[2pt]
 \textbf{Action Policy}\\
 - execute\_code: read-only sandbox (variables: funds, current\_date, rent, sku\_ids; helpers mirror read-only view\_* tools; isolated per call; assign structured output to \texttt{result}; do not call mutation tools inside execute\_code).\\
-- place\_order: check inventory levels and long-window average daily sales to avoid understocking; analyze return rates and review information before ordering because supplier choice affects quality, reviews, demand, and returns.\\
 - set\_shelf\_skus: inspect view\_shelf\_status and view\_inventory; keep within capacity; list replaces entire shelf.\\
-- modify\_sku\_price: balance margin against demand fluctuations using long-window sales, purchase prices, and inventory costs.\\[2pt]
 \textbf{Role \& Termination}\\
 1. Analyze business state via data tools. 2. Make data-driven inventory, pricing, and ordering decisions. 3. Execute actions. 4. Call end\_today when complete. Goal: earn more profit while keeping the store operating stably.\\[2pt]
 \textbf{Scaffold Additions (logged runs)}\\
 - Reflection: end-of-day analyst prompt reviews daily sales, cash, stockouts, and actions, passing written lessons to the next day.\\
 - Plan-and-Act: daily planning prompt (same Environment Characteristics, no tool calls) outputs a 3--7 step plan; execution prompt adds ``Follow the provided plan, but adapt if live data suggests a better action''.
 \end{minipage}}
-\caption{\textbf{Core execution system prompt and scaffold additions} reconstructed from the 19 archived run logs.}
+\caption{\textbf{Core execution system prompt and scaffold additions} reconstructed from the run logs.}
 \label{fig:system_prompt}
 \end{figure*}
 
@@ -43,16 +41,11 @@ next call.
 Tool calls run sequentially in output order; a successful
 \texttt{end\_today}, five consecutive turns without valid calls, or
 turn exhaustion closes the day.
-Invalid arguments, insufficient funds, and rejected orders return error
-payloads and are excluded from evaluated actions.
-Legacy random-number wiring does not guarantee bitwise reproducibility
-of NumPy draws or LLM outputs across independent batches.
 
-\paragraph{Logged prompts and scaffold differences.}
-Across the 57 archived trajectories, ReAct and Reflection share the
-execution system prompt summarized in Figure~\ref{fig:system_prompt}
-(omitting the 21 JSON tool schemas in Table~\ref{tab:tools}; full
-verbatim templates ship with the code release).
-Reflection appends an end-of-day analyst critique, and Plan-and-Act
-prepends a plain-text 3--7 step daily plan.
-
+\paragraph{Scaffold-specific instructions.}
+ReAct and Reflection share the execution prompt
+summarized in Figure~\ref{fig:system_prompt}.
+Reflection generates an end-of-day critique for
+the following trading day, while Plan-and-Act
+generates a daily plan of 3--7 steps before execution.
+Table~\ref{tab:tools} summarizes the 21 available tools.

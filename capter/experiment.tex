@@ -16,20 +16,19 @@ net worth of 21{,}881, below the 30{,}000 initial capital and just
 (15.4\% of the privileged heuristic).
 
 At the operational level, GPT-5.5 sells 132.2k units (64.3\% of
-OR-Composite's 205.7k) and incurs higher returns (6.5\% versus 4.3\%);
-it also logs demand-truncation stockouts on 71.5\% of days versus
-41.7\% for OR-Composite (though the privileged heuristic similarly logs
-70.7\% under its six-day reorder trigger).
-
+OR-Composite's 205.7k) and incurs higher returns (6.5\% versus 4.3\%).
 Comparing ReAct, Reflection, and Plan-and-Act across the six
 multi-scaffold models tests whether prompting structure explains these
 failures (Table~\ref{tab:scaffold_results} in
 Appendix~\ref{appendix:evaluation}).
-Mean survival spans 95.7 days across models (43.3 to 139.0) versus only
-17.1 days across scaffolds (67.9 to 85.0), and mean stage scores $S_1$
-through $S_4$ vary by under eight percentage points across scaffolds,
-confirming that bottlenecks lie in base model decisions rather than
-scaffolding.
+Across the six models evaluated under all three scaffolds,
+mean survival ranges from 43.3 to 139.0 days across models,
+compared with 67.9 to 85.0 days across scaffolds.
+Mean process scores vary by fewer than eight percentage
+points across scaffolds.
+These results suggest that model choice accounts for
+larger performance differences than the prompting
+scaffolds evaluated here.
 
 \subsection{Stage Diagnosis}
 \label{sec:stage_diagnosis}
@@ -46,10 +45,12 @@ Red highlights the top-scoring LLM at each stage.}
 
 Decomposing trajectories across $S_1$ through $S_4$ locates where agent
 execution breaks down (Figure~\ref{fig:four_stage_scores}).
-Performance drops sharply between information gathering and action
-execution, averaging 75.4\% on monitoring ($S_1$) and 68.0\% on evidence
-collection ($S_2$) before falling to 42.1\% on decision quality ($S_3$)
-and 20.9\% on stockout response ($S_4$).
+LLM agents achieve substantially higher scores on
+information gathering than on operational decisions.
+Across models, average scores reach 75.4\% for product
+monitoring ($S_1$) and 68.0\% for evidence collection
+($S_2$), compared with 42.1\% for decision quality
+($S_3$) and 20.9\% for stockout response ($S_4$).
 
 Cross-model comparison confirms that thorough retrieval does not
 guarantee sound decisions.

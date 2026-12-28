@@ -1,4 +1,4 @@
-\begin{thebibliography}{36}
+\begin{thebibliography}{34}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{ashraq(2022)}]{ashraq2025financialNewsArticles}
@@ -33,11 +33,6 @@ Haozhe Chen, Karthik Narasimhan, and Zhuang Liu. 2026.
 \newblock \href {https://arxiv.org/abs/2606.18543} {Ceo-bench: Can agents play
   the long game?}
 \newblock \emph{Preprint}, arXiv:2606.18543.
-
-\bibitem[{Chevalier and Mayzlin(2006)}]{chevalier2006effect}
-Judith~A. Chevalier and Dina Mayzlin. 2006.
-\newblock The effect of word of mouth on sales: Online book reviews.
-\newblock \emph{Journal of Marketing Research}, 43(3):345--354.
 
 \bibitem[{Deb and Krishnan(2026)}]{deb2026stocktakemeasuringgapperception}
 Sagar Deb and Ashwanth Krishnan. 2026.
@@ -97,15 +92,6 @@ Wei Fan, Xinjie Shen, Xudong Guo, Jianhong Tu, Yang Su, Yinger Zhang, Lianghao
 \newblock \href {https://arxiv.org/abs/2608.30730} {E-commerce bench:
   Evaluating llm agents on long-horizon autonomous business operation}.
 \newblock \emph{Preprint}, arXiv:2608.30730.
-
-\bibitem[{Fedewa et~al.(2021)Fedewa, Holder, Teichner, and
-  Wiseman}]{Fedewa2021FiveStarGrowth}
-Dave Fedewa, Chris Holder, Wynn Teichner, and Ben Wiseman. 2021.
-\newblock \href
-  {https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/five-star-growth-using-online-ratings-to-design-better-products}
-  {Five-star growth: Using online ratings to design better products}.
-\newblock \emph{McKinsey \& Company}.
-\newblock Accessed: 2025-11-30.
 
 \bibitem[{Han et~al.(2026)Han, Wang, Qian, Li, Cao, He, Peng, Shen, Xu, Chen,
   Feng, Huang, Liu, Nie, and Ananiadou}]{han2026llmagentscfosbenchmarking}
