@@ -24,17 +24,17 @@ five suppliers with a unique quality maximum.}
 \cmidrule(lr){2-4}\cmidrule(l){5-6}
 Response & LLM* & OR-C & Priv. & Recovery & Fill proxy \\
 \midrule
-Adequate order   & 23.8 & 55.7 & 86.2 & 87.8 & 42.2 \\
-Inadequate order & 34.3 & 27.8 & 4.6  & 62.2 & 16.5 \\
-No order         & 41.9 & 16.5 & 9.2  & 49.1 & 12.6 \\
+Adequate order   & 23.8 & 56.1 & 84.9 & 87.8 & 42.2 \\
+Inadequate order & 34.3 & 34.5 & 5.5  & 62.2 & 16.5 \\
+No order         & 41.9 & 9.4  & 9.6  & 49.1 & 12.6 \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Seven-day responses to actionable stockouts.}
 *Event-level LLM breakdown covers 1{,}514 actionable events across the
-fully LLM trajectories; OR-Composite (OR-C, 115 events) and
-privileged heuristic (Priv., 217 events) span seeds 41--43.
+fully LLM trajectories; OR-Composite (OR-C, 139 events) and
+privileged heuristic (Priv., 219 events) span seeds 41--43.
 Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
-averages 20.9\% (LLM), 56.9\% (OR-C), and 85.8\% (Priv.).
+averages 20.9\% (LLM), 57.8\% (OR-C), and 85.9\% (Priv.).
 Recovery tracks events with at least one stockout-free sales day within
 seven days; Fill proxy is the imputed seven-day fill proxy defined in
 text.}
@@ -94,8 +94,8 @@ $S_3^{\mathrm{sup}}$ scores 1 when chosen quality satisfies
 $\theta_{j_a k_a t_a}\ge \max_{k\in K_a}\theta_{j_a k t_a}-10^{-9}$
 over $|K_a|\ge 2$ valid quotes (allowing ties); it tracks agreement
 with contemporaneous quality rankings rather than full economic
-optimality (e.g., on seeds 41--43 OR-Composite attains 50.6\%
-top-quality rate vs.\ 62.2\% minimum-refund-probability rate due to
+optimality (e.g., on seeds 41--43 OR-Composite attains 49.6\%
+top-quality rate vs.\ 60.7\% minimum-refund-probability rate due to
 ties in clipped $r_{\mathrm{ret}}$).
 For $S_3^{\mathrm{price}}$, reconstructed unit cost $\kappa_a$ uses
 FIFO lot replay of logged orders and sales:

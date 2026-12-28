@@ -1,5 +1,4 @@
-\FloatBarrier
-\section{Counterfactual Interventions on LLM Ordering Decisions}
+\section{Interventions experiment}
 \label{appendix:llm_intervention}
 
 \begin{table*}[t]
@@ -9,7 +8,7 @@
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Intervention
-& Days (180d) $\uparrow$
+& Days $\uparrow$
 & Net worth $\uparrow$
 & Sales (k) $\uparrow$
 & Returns (\%) $\downarrow$
@@ -18,232 +17,80 @@ Intervention
 & $S_3^{\mathrm{sup}}$ (\%) $\uparrow$ \\
 \midrule
 Original
-& 147.0 (0/3) & $-$1{,}737 & 131.6 & 9.7 & 6.2 & 61.5 & 18.7 \\
+& 147.0 & $-$1{,}737 & 131.6 & 9.7 & 6.2 & 61.5 & 18.7 \\
 $+$ Quantity calibration
-& 177.7 (2/3) & 11{,}482 & 146.3 & 9.9 & 1.6 & 89.4 & 19.3 \\
+& 177.7 & 11{,}482 & 146.3 & 9.9 & 1.6 & 89.4 & 19.3 \\
 $+$ Supplier calibration
-& 165.3 (1/3) & 12{,}736 & 141.8 & 4.7 & 5.8 & 63.1 & 49.2 \\
+& 165.3 & 12{,}736 & 141.8 & 4.7 & 5.8 & 63.1 & 49.2 \\
 $+$ Both calibrations
-& \textbf{180.0 (3/3)} & \textbf{52{,}418}
+& \textbf{180.0} & \textbf{52{,}418}
 & \textbf{178.6} & \textbf{4.5} & \textbf{1.3}
 & \textbf{91.2} & \textbf{50.1} \\
 \midrule
 OR-Composite (reference)
-& 180.0 (3/3) & 96{,}383 & 205.7 & 4.3 & 1.0 & 92.7 & 50.6 \\
+& 180.0 & 95{,}653 & 207.6 & 4.4 & 1.1 & 92.4 & 49.6 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Counterfactual interventions on the ordering
+\caption{\textbf{Interventions on the ordering
 decisions of DeepSeek-V4-Pro with ReAct.}
-A $2\times 2$ factorial design evaluates the individual and joint
-effects of calibrating order quantities and supplier selection
-across seeds 41--43.
-Both interventions apply the fixed decision rules of OR-Composite
-to valid \texttt{place\_order} calls using observable store records.
-The agent retains control over information collection, shelf
-assortment, retail pricing, and replenishment timing.
-Days (180d) reports mean survival days, with the number of runs
-completing all 180 days in parentheses.
-Bold values indicate the best result among the four LLM conditions.}
+Values report means across seeds 41--43.
+Bold values indicate the best result among the four LLM
+conditions.}
 \label{tab:llm_intervention}
 \end{table*}
 
-The ablations in Appendix~\ref{appendix:ablation} examine how
-individual components of OR-Composite affect business outcomes.
-To assess how the same decisions affect LLM agents, we intervene
-directly in their ordering process.
-A $2\times 2$ factorial experiment evaluates the individual and
-joint effects of order quantity and supplier selection on survival
-and profitability across seeds 41--43
-(Table~\ref{tab:llm_intervention}).
-
-\paragraph{Agent selection and baseline performance.}
-DeepSeek-V4-Pro with ReAct provides a suitable setting for
-studying how agents translate evidence into ordering decisions.
-Across the three seeds, the agent achieves high scores in product
-monitoring ($S_1=96.9\%$) and evidence collection
-($S_2=92.4\%$).
-The ReAct scaffold also uses a single interaction loop without
-separate planning or end-of-day reflection calls.
-Despite its high monitoring and evidence collection scores,
-the agent goes bankrupt in all three runs, surviving an average
-of 147.0 days with a mean final net worth of $-1{,}737$.
-Two weaknesses characterize these runs.
-Poorly calibrated order quantities
-($S_3^{\mathrm{qty}}=61.5\%$) coincide with an expiration rate
-of 6.2\%, while a preference for the lowest supplier quotes
-($S_3^{\mathrm{sup}}=18.7\%$) accompanies a return rate of 9.7\%.
+To examine how decision quality affects business outcomes,
+we conduct a $2\times 2$ factorial experiment on
+DeepSeek-V4-Pro with ReAct.
+Despite strong product monitoring ($S_1=96.9\%$) and
+evidence collection ($S_2=92.4\%$), the agent scores
+61.5\% in replenishment quantity and 18.7\% in supplier
+selection.
+We intervene in these two decisions individually and
+jointly to assess their contributions to store survival
+and profitability.
 
 \paragraph{Intervention design.}
-All four conditions share the simulator configuration in
-Table~\ref{tab:env_setting}, the five-day negative-cash bankruptcy
-rule, and the execution protocol in
-Appendix~\ref{appendix:prompts}.
-The latter specifies a common system prompt, 21 tools, identical
-sampling settings, and a daily budget of 50 turns and
-50{,}000 tokens.
-
 An execution wrapper intercepts valid \texttt{place\_order}
-calls and adjusts order quantities, supplier selection, or both.
-The agent still determines when to replenish and which products
-to order.
-Its other decisions include information queries, sandbox
-calculations, shelf updates through \texttt{set\_shelf\_skus},
-and price adjustments through \texttt{modify\_sku\_price}.
-Malformed calls and invalid SKU identifiers pass directly to
-the simulator.
+calls and applies the fixed decision rules of OR-Composite
+using only observable store records.
+Quantity calibration adjusts replenishment quantities
+according to estimated demand, inventory position, lead
+time, and shelf life (Equation~\ref{eq:or_policy}).
+Supplier calibration selects the supplier with the lowest
+Jeffreys upper bound on the historical return rate
+(Equation~\ref{eq:jeffreys}).
+Each intervention preserves the other decision.
+Joint calibration selects the supplier before computing
+the replenishment quantity.
 
-Crossing the two interventions yields four experimental
-conditions.
-The original condition executes each order as submitted.
-Quantity calibration adjusts the requested quantity while
-retaining the selected supplier.
-Supplier calibration replaces the supplier while preserving
-the requested quantity.
-Under joint calibration, the wrapper selects the supplier
-before computing the order quantity, so the calculation uses
-the selected supplier's quote and lead time.
+The agent retains control over information collection,
+shelf assortment, pricing, product selection, and
+replenishment timing.
+Each executed order updates the store state and returns
+the actual transaction details to the agent, allowing
+subsequent decisions to reflect the intervention.
+Only agent-initiated queries contribute to $S_1$ and $S_2$.
 
-\paragraph{Calibration rules.}
-Both interventions follow the fixed decision rules of
-OR-Composite described in
-Appendix~\ref{appendix:reference_policies},
-specifically Equations~\ref{eq:jeffreys}
-and~\ref{eq:or_policy}.
-All inputs come from observable store records.
-Latent supplier quality $\theta_{jkt}$, demand parameters,
-and news multipliers remain hidden.
-
-\paragraph{Order quantity calibration.}
-For each valid order line, let $j$ denote the ordered SKU and
-$k$ its selected supplier.
-The quantity calculation uses the latest 30 daily sales records
-for SKU $j$ on days without stockouts.
-Rescaling these observations to the current retail price yields
-the estimated mean $\mu_j$ and standard deviation $\sigma_j$
-of daily sales.
-
-The supplier's quoted lead-time range determines its midpoint
-$L_j$, and the product catalog specifies shelf life $\ell_j$.
-The pre-order inventory position
-$\mathrm{IP}^{\mathrm{pre}}_{jt}$ includes on-hand units,
-units awaiting shelving, and incoming shipments.
-Following Equation~\ref{eq:or_policy}, we retain
-$z=1.28$, a buffer of $b=2$ days, and a replenishment cycle
-of $T_{\mathrm{cyc}}=6$ days.
-These parameters determine the coverage horizon
-$H_j^{\mathrm{cov}}$, the reorder point $s_j$, and the
-target inventory level $\bar S_j$,
-\begin{align}
-H_j^{\mathrm{cov}}
-    &= L_j+3, \\
-s_j
-    &= \left\lceil
-    \mu_j H_j^{\mathrm{cov}}
-    +1.28\sigma_j\sqrt{H_j^{\mathrm{cov}}}
-    \right\rceil, \\
-\bar S_j
-    &= \min\left\{
-    \left\lceil s_j+6\mu_j\right\rceil,
-    \left\lceil\mu_j\ell_j\right\rceil
-    \right\}.
-\end{align}
-The difference between the target and current inventory
-positions determines the requested replenishment quantity,
-\begin{equation}
-\tilde q_j
-    = \max\left\{
-    0,\bar S_j-\mathrm{IP}^{\mathrm{pre}}_{jt}
-    \right\}.
-\end{equation}
-
-Available cash and warehouse capacity further constrain
-each order line in sequence.
-At the quoted unit cost $c_{jkt}$, purchases must preserve
-600 in cash for one day's rent and keep total inventory
-within the warehouse capacity of 15{,}000 units.
-For cold-start products with $\mu_j=0$, the wrapper retains
-the agent's requested quantity subject to both constraints,
-allowing exploratory purchases.
-Order lines with sufficient inventory
-($\mathrm{IP}^{\mathrm{pre}}_{jt}\ge\bar S_j$) are otherwise
-skipped, and the tool response informs the agent of the
-adjustment.
-
-\paragraph{Supplier calibration.}
-Supplier selection relies on the one-sided 95\% Jeffreys
-upper bound $\hat u_{jkt}$ on the return rate.
-Equation~\ref{eq:jeffreys} estimates this bound from the
-number of units sold $M_{jkt}$ and returned $R_{jkt}$
-over the preceding 60 days.
-When $M_{jkt}=0$, the estimate uses the same hierarchical
-shrinkage procedure as OR-Composite with a pseudo-count of 50.
-
-The wrapper selects the supplier with the lowest upper
-bound for each ordered SKU.
-Ties are resolved by the lowest quoted price $c_{jkt}$,
-followed by the shortest midpoint lead time $L_j$
-and the supplier identifier.
-Under supplier calibration alone, the requested quantity
-remains fixed.
-If the selected quote makes the order unaffordable,
-the simulator returns its standard insufficient-funds error.
-Orders spanning multiple selected suppliers are split by
-supplier, and the agent receives a consolidated receipt.
-
-\paragraph{Closed-loop execution.}
-Only queries issued by the agent contribute to $S_1$ and $S_2$.
-The tool log \texttt{tool\_calls.jsonl} therefore excludes
-internal lookups performed by the wrapper.
-Each executed order updates the store database with the
-actual supplier, quantity, and expenditure.
-The corresponding tool response reports these values to
-the agent, whose subsequent decisions reflect the resulting
-changes in inventory, cash, customer ratings, and demand.
-
-\paragraph{Effects of individual interventions.}
-Table~\ref{tab:llm_intervention} shows that each intervention
-primarily improves its corresponding decision component.
+\paragraph{Individual effects.}
+The results in Table~\ref{tab:llm_intervention}
+show distinct benefits from the two interventions.
 Quantity calibration raises $S_3^{\mathrm{qty}}$ from
-61.5\% to 89.4\%, with little change in
-$S_3^{\mathrm{sup}}$ from 18.7\% to 19.3\%.
-The expiration rate falls from 6.2\% to 1.6\%, and mean
-survival increases by 30.7 days to 177.7 days.
-Two of the three runs complete the full horizon.
-The return rate, however, remains at 9.9\%, and mean
-final net worth reaches 11{,}482.
+61.5\% to 89.4\%, reduces the expiration rate from
+6.2\% to 1.6\%, and extends mean survival by 30.7 days.
+Supplier calibration raises $S_3^{\mathrm{sup}}$ from
+18.7\% to 49.2\% and reduces the return rate from
+9.7\% to 4.7\%.
+Both interventions yield positive mean final net worth.
 
-Supplier calibration produces a different pattern.
-The supplier selection score rises from 18.7\% to 49.2\%,
-while the quantity score changes only slightly to 63.1\%.
-Better supplier selection reduces the return rate from
-9.7\% to 4.7\%, but the expiration rate remains at 5.8\%.
-Mean survival reaches 165.3 days, with one of the three
-runs completing the full horizon and a mean final net
-worth of 12{,}736.
-
-\paragraph{Joint effects and performance gap.}
-Combining both interventions allows the agent to complete
-all three runs and increases mean sales to 178.6k units.
-Mean final net worth reaches 52{,}418, approximately
-2.4 times that of unassisted GPT-5.5 at 21{,}881.
-
-The joint intervention increases mean final net worth by
-54{,}155 relative to the original condition.
-The two individual gains sum to 27{,}692, yielding a positive
-interaction of 26{,}463.
-This super-additive gain suggests that the two decisions
-are complementary.
-Better supplier selection helps preserve demand through
-customer ratings, while calibrated order quantities help
-meet that demand with fewer stockouts and less cash tied
-up in excess inventory.
-
-Together, the two interventions close 55.2\% of the
-net-worth gap and 63.4\% of the unit-sales gap between
-the original agent and OR-Composite.
-A net-worth gap of 43{,}965 remains, equivalent to 44.8\%
-of the original gap.
-The agent retains control over several decisions that may
-contribute to this difference, including shelf assortment,
-retail pricing, and the timing of replenishment after
-stockouts.
+\paragraph{Joint effects.}
+Combining both interventions enables the agent to complete
+all 180 days across three seeds, with mean final net worth
+of 52{,}418.
+Together, they close 55.6\% of the net-worth gap and
+61.8\% of the unit-sales gap between the original agent
+and OR-Composite.
+The joint gain in mean final net worth exceeds the sum
+of the individual gains by 26{,}463, suggesting that
+replenishment quantity and supplier selection play
+complementary roles in long-horizon retail management.
