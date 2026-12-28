@@ -2,51 +2,33 @@
 \label{sec:setup}
 
 \paragraph{Configuration.}
-Each rollout begins with 30{,}000 in cash, a storage
-capacity of 15{,}000 units, and 40 shelf slots.
-Daily rent is 600.
-Appendix~\ref{appendix:simulator} provides the full environment configuration.
-For consistent operating conditions, all LLM agents
-and reference policies share the same three seeds
-(41, 42, and 43) for both the environment and
-the news stream.
+Each rollout starts with 30{,}000 in cash, warehouse capacity for
+15{,}000 units, 40 shelf slots, and daily rent of 600
+(Table~\ref{tab:env_setting} in Appendix~\ref{appendix:simulator}).
+All LLM agents and both reference policies from
+Section~\ref{sec:four_stage_setup} (OR-Composite and the privileged
+heuristic, Appendix~\ref{appendix:reference_policies}) run on the same
+three environment and news seeds (41, 42, and 43).
 
 \paragraph{Models and scaffolds.}
-Our evaluation covers seven LLMs and three prompting
-scaffolds with a common tool interface.
-ReAct interleaves reasoning with tool
-calls~\citep{yao2023react}.
-Building on this approach, Reflection adds a daily
-self-critique in the spirit of
-Reflexion~\citep{reflection}.
-Plan-and-Act separates planning from
+Seven LLMs and three prompting scaffolds share the 21-tool interface.
+ReAct interleaves reasoning with tool calls~\citep{yao2023react},
+Reflection appends an end-of-day self-critique~\citep{reflection}, and
+Plan-and-Act separates daily planning from
 execution~\citep{erdogan2025planandactimprovingplanningagents}.
-
-Six models run under all three scaffolds,
-including DeepSeek-V4-Pro, Kimi-K2.6,
-Qwen3.5-397B-A17B, MiniMax-M2.5, GLM-5.1,
-and Grok-4.3.
-For GPT-5.5, we use ReAct alone.
-Running each of the 19 combinations of models
-and scaffolds once per seed yields 57 LLM rollouts.
-Each agent has a budget of 50 model turns per day.
-
-\paragraph{Reference policies.}
-We evaluate the two rule-based reference policies defined in
-Section~\ref{sec:four_stage_setup}---OR-Composite under the same
-information constraints as LLM agents and the Privileged Heuristic
-with hidden-state access---on the same three environment seeds
-(Appendix~\ref{appendix:reference_policies}).
+Six models (DeepSeek-V4-Pro, Kimi-K2.6, Qwen3.5-397B-A17B, MiniMax-M2.5,
+GLM-5.1, and Grok-4.3) run under all three scaffolds and GPT-5.5 runs
+under ReAct, yielding 19 configurations and 57 LLM rollouts with up to
+50 daily execution turns, 10{,}000 output tokens per call, and
+oldest-round context pruning whenever the preceding execution prompt
+exceeds 50{,}000 input tokens (Appendix~\ref{appendix:prompts}).
 
 \paragraph{Metrics.}
-Operational performance is measured by days survived,
-final net worth, units sold, return ratio, expired
-ratio, and stockout-day rate.
-Among these metrics, the stockout-day rate captures
-the fraction of operating days with at least one
-stockout among shelved products.
-Beyond operational outcomes, we evaluate the
-decision-making process using the four scores
-$S_1$ through $S_4$ defined in Section~\ref{sec:four_stage_setup}.
-Each score is averaged across rollouts following
-the procedure in Appendix~\ref{appendix:evaluation}.
+Outcomes cover survival days, final net worth, units sold, return ratio
+(refunded share of sold units), expired ratio (expired share of sold
+plus expired units), and recorded stockout-day rate (share of completed
+days on which sampled demand strictly exceeds positive sellable stock
+for at least one shelved item; items already at zero opening stock
+generate no such event), paired with process scores $S_1$ through $S_4$
+(Section~\ref{sec:four_stage_setup} and
+Appendix~\ref{appendix:evaluation}).

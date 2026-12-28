@@ -1,0 +1,30 @@
+{
+  "iter": 0,
+  "tag": "iter-00",
+  "created": "2026-12-28T15:53:53",
+  "files_count": 20,
+  "files": [
+    "main.tex",
+    "refs.bib",
+    "sections/abstract.tex",
+    "sections/analysis.tex",
+    "sections/appendix_a.tex",
+    "sections/appendix_b.tex",
+    "sections/appendix_c.tex",
+    "sections/appendix_d.tex",
+    "sections/appendix_e.tex",
+    "sections/code_availability.tex",
+    "sections/conclusion.tex",
+    "sections/environment_construction.tex",
+    "sections/evaluation_protocol.tex",
+    "sections/experiment.tex",
+    "sections/introduction.tex",
+    "sections/limitations.tex",
+    "sections/related_work.tex",
+    "tables/aggregate_main_results.tex",
+    "tables/benchmark_comparison.tex",
+    "tables/scaffold_results.tex"
+  ],
+  "diff_file": null,
+  "changed_files": []
+}

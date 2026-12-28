@@ -1,244 +1,143 @@
-RetailBench evaluates how agents manage a supermarket over time and
-where their decisions break down (Figure~\ref{fig:interaction}).
-Orders commit cash before goods arrive, and product quality can affect
-demand weeks after a sale. Agents observe these consequences through
-store records but cannot directly observe demand parameters or supplier
-quality.
-
-We formalize the task as a finite-horizon partially observable Markov
-decision process (POMDP) with state space $\mathcal S$, action space
-$\mathcal A$, and observation space $\mathcal O$.
-Real-world retail transactions parameterize the daily state-transition
-model $T$ (Section~\ref{sec:simulator}).
-The tool interface defines the available actions $\mathcal A$ and
-observation function $\Omega$, producing an interaction trajectory
-$\tau$ for any policy $\pi$ (Section~\ref{sec:interaction}).
-Finally, we score $\tau$ across four process dimensions and calibrate
-results against two rule-based reference policies
-(Section~\ref{sec:four_stage_setup}).
+RetailBench models supermarket management as a finite-horizon partially
+observable decision process (Figure~\ref{fig:interaction}).
+An agent manages 96 perishable stock-keeping units (SKUs) across 19
+categories for up to 180 trading days, aiming to grow net worth while
+keeping the store solvent.
+Rollouts terminate early after five consecutive negative-cash days at
+effective horizon $H_\tau\le 180$, and benchmark performance is
+evaluated via terminal net worth $\mathrm{NW}_{H_\tau}$, survival days,
+and four trajectory-level process scores.
 
 \subsection{Data-Grounded Environment}
 \label{sec:simulator}
 
-\textbf{Input and output.}
-Taking real-world supermarket transactions $\mathcal D_{\mathrm{hist}}$
-from the Dominick's Finer Foods dataset~\citep{DominicksDataset}
-(covering 96 perishable products across 19 categories over up to 180
-trading days), offline review and news corpora, and each day's hidden
-state $s_t\in\mathcal S$ and executed business actions $a_t\in\mathcal A$,
-this module defines the daily transition kernel
-$T(s_{t+1}\mid s_t, a_t)$.
-Its output consists of the next-day state $s_{t+1}$, realized daily
-sales, refunds, inventory expirations, and end-of-day net worth
-$\mathrm{NW}_t$, which drive the agent interaction loop in
-Section~\ref{sec:interaction}.
-The environment comprises four interconnected components
-(Appendix~\ref{appendix:simulator} provides full parameter settings).
+Store demand parameters and daily customer traffic are grounded in
+Dominick's Finer Foods scanner records~\citep{DominicksDataset}, while
+shelf lives (21--60 days), supplier cycles, rating feedback curves,
+news shocks, and the 180-day operating horizon follow designed
+simulation rules (Appendix~\ref{appendix:simulator}).
+Each trading day transitions hidden environment state $x_t$ to
+$x_{t+1}$ after settling executed business actions, realized sales,
+refunds, expirations, deliveries, and daily rent.
 
 \paragraph{Demand.}
-In real retail markets, pricing does not act in isolation: a product's
-appeal depends jointly on its baseline popularity, seasonal price
-elasticity, accumulated reputation, and active news shocks.
-To combine these multiplicative drivers without imposing a rigid linear
-demand curve, we fit a logit model to $\mathcal D_{\mathrm{hist}}$ to
-estimate each product $j$'s baseline appeal $\alpha_j$ and seasonal
-price sensitivity $\tilde\beta_{jt}$.
-Drawing on discrete-choice and market-share attraction
-models~\citep{mcfadden_conditional_1974,nakanishi1974mci} and retail
-simulation~\citep{xia2023retailsynth}, we define the attraction $A_{jt}$
-of product $j$ on day $t$ as
+RetailBench uses a two-stage market-share attraction model.
+We estimate item-specific baseline appeal $\alpha_j$ and seasonal price
+slope $\tilde\beta_{jt}$ from weekly Dominick's
+transactions~\citep{mcfadden_conditional_1974,nakanishi1974mci,xia2023retailsynth},
+and modify the resulting attraction via designed rating and news
+feedback:
 \begin{equation}
 A_{jt}
 =
 e^{\alpha_j+\tilde\beta_{jt}p_{jt}+\epsilon_{jt}}
-\bigl(1+\rho^{\mathrm{rev}}_{jt}
-+\rho^{\mathrm{news}}_{jt}\bigr),
+\bigl[1+\rho^{\mathrm{rev}}_{jt}+\rho^{\mathrm{news}}_{jt}\bigr]_+,
 \label{eq:attraction}
 \end{equation}
-where $p_{jt}$ is the retail price, $\epsilon_{jt}$ is a zero-mean
-random demand fluctuation, and $\rho^{\mathrm{rev}}_{jt}$ and
-$\rho^{\mathrm{news}}_{jt}$ are fractional shifts from recent customer
-ratings and active market events, respectively.
-$A_{jt}$ measures product $j$'s relative purchasing pull prior to
-within-category competition.
-For example, if declining ratings produce $\rho^{\mathrm{rev}}_{jt}=-0.20$
-with no active news ($\rho^{\mathrm{news}}_{jt}=0$), the product loses
-20\% of its attraction even at an unchanged price.
+where $p_{jt}$ is retail price, $\epsilon_{jt}$ is zero-mean Gaussian
+noise scaled from fitted residuals, $[z]_+=\max(0,z)$, and
+$\rho^{\mathrm{rev}}_{jt},\rho^{\mathrm{news}}_{jt}$ are fractional
+rating and news shifts.
 
-Because shoppers first decide whether to buy from a category and then
-choose among competing in-stock items, lowering one product's price
-should both expand category demand and cannibalize close substitutes.
-Following nested logit models~\citep{benakiva1985discrete}, let
-$V_{ct}$ denote the set of in-stock products displayed in category $c$
-on day $t$.
-To capture diminishing category-level expansion as more items are
-shelved, we aggregate item attractions through an $L_3$ inclusive value
-$G_{ct}$ and allocate daily customer traffic $N_t$ to obtain expected
-sales $\bar y_{jt}$ for each $j\in V_{ct}$:
+Let $V_{ct}$ denote shelved products in category $c$ on day $t$ with
+positive sellable stock $I_{jt}^{\mathrm{sell}}>0$ and positive
+attraction $A_{jt}>0$.
+Using a fixed aggregation exponent of $3$ and daily customer traffic
+$N_t$ (scaled $7\times$ from historical daily counts so median daily
+item sales rise from 2 to 16 units), category purchase probability
+$G_{ct}/(1+G_{ct})$ and conditional product share
+$A_{jt}/\sum_{i\in V_{ct}}A_{it}$ yield expected unconstrained demand
+$\bar D_{jt}$ for $j\in V_{ct}$:
 \begin{align}
-G_{ct}
-&=
-\Bigl(\sum_{i\in V_{ct}}A_{it}^{3}\Bigr)^{1/3},
-\label{eq:category}\\
-\bar y_{jt}
-&=
-N_t\,
-\frac{G_{ct}}{1+G_{ct}}\,
-\frac{A_{jt}}{\sum_{i\in V_{ct}}A_{it}}.
-\label{eq:demand}
+G_{ct} &= \Bigl(\sum_{i\in V_{ct}}A_{it}^{3}\Bigr)^{1/3}, \label{eq:category}\\
+\bar D_{jt} &= N_t\,\frac{G_{ct}}{1+G_{ct}}\,\frac{A_{jt}}{\sum_{i\in V_{ct}}A_{it}}. \label{eq:demand}
 \end{align}
-In Equation~\ref{eq:demand}, $G_{ct}/(1+G_{ct})$ measures the
-probability of purchasing from category $c$, and
-$A_{jt}/\sum_{i\in V_{ct}}A_{it}$ measures the conditional probability
-of selecting product $j$.
-For instance, with $N_t=100$ and two symmetric items having
-$A_{1t}=A_{2t}=1$, category attraction is $G_{ct}=2^{1/3}\approx 1.26$
-and each item expects 27.9 units; doubling item 1's attraction to
-$A_{1t}=2$ raises $G_{ct}$ to $9^{1/3}\approx 2.08$, lifting item 1's
-expected sales to 45.0 units while cannibalizing item 2 down to 22.5
-units.
-We sample realized daily sales around $\bar y_{jt}$ subject to
-available inventory.
+A price cut raises the focal product's conditional share and can also
+expand category demand; depending on relative attraction levels, these
+competing effects can either lower or raise another item's expected
+demand (Appendix~\ref{appendix:cross_price}).
+Daily category demand is drawn from
+$\operatorname{Binomial}(N_t,G_{ct}/(1+G_{ct}))$ and allocated across
+$V_{ct}$ by a multinomial draw, giving sampled demand $D_{jt}$ and
+realized sales $Y_{jt}=\min(D_{jt},I_{jt}^{\mathrm{sell}})$.
+In held-out weekly replays on 38 Dominick's stores, within-category
+shares attain a Kolmogorov--Smirnov (KS) distance of 0.063 under both
+store and time splits, while simulated volume reaches 42--45\% of
+observed sales (Appendix~\ref{appendix:calibration}).
 
-The original Dominick's records report weekly sales, corresponding to a
-median of approximately two units per product per day.
-To facilitate daily operational decisions, we scale historical customer
-traffic $N_t$ by a factor of seven while preserving its temporal
-patterns, raising median daily sales to approximately 16 units per
-product so that pricing and replenishment effects stand out from daily
-noise.
-
-\paragraph{Supply.}
-Each product is available from five suppliers with varying procurement
-costs, quoted lead times (2 to 7 days), and hidden quality scores
-$q\in[1,5]$.
-Supplier offers evolve over time, requiring agents to periodically
-reassess sourcing choices.
-
-Product quality drives both refund costs and future demand: lower
-quality incurs higher refund rates, consistent with empirical evidence
-on customer returns~\citep{sahoo2016reviewreturns}, and lowers expected
-customer ratings.
-To capture how sourcing reputation shifts demand relative to a product's
-starting baseline across heterogeneous categories, we model the rating
-effect $\rho^{\mathrm{rev}}_{jt}$ as
+\paragraph{Supply and rating feedback.}
+Five suppliers serve each product with quoted lead times of 2--7 days
+and cyclical quotes and hidden quality scores
+$\theta_{jkt}\in[1,5]$~\citep{ellram1995tco}.
+An order locks in its purchase price and batch quality
+$\theta_b=\theta_{j,k_b,t_b}$.
+Sold units are fulfilled in first-in, first-out (FIFO) order and
+independently incur refunds with probability
+$r_{\mathrm{ret}}(\theta_b)\in[0.02,0.30]$~\citep{sahoo2016reviewreturns}
+and 1--5 star ratings (5\% probability per sold unit) drawn from an
+exponentially tilted J-shaped distribution matching $\theta_b$
+(Appendix~\ref{appendix:mechanics}).
+Agents observe SKU-level average ratings and supplier return statistics
+rather than individual review texts, while numerical rating drift from
+day-0 baseline $\bar r_{j0}$ shifts demand through a category-specific
+polynomial $f_c^{\mathrm{rev}}$~\citep{chevalier2006effect,Fedewa2021FiveStarGrowth}:
 \begin{equation}
 \rho^{\mathrm{rev}}_{jt}
 =
-h_c(\bar r_{jt})-h_c(\bar r_{j0}),
+f_c^{\mathrm{rev}}(\bar r_{jt})-f_c^{\mathrm{rev}}(\bar r_{j0}),
 \label{eq:review}
 \end{equation}
-where $\bar r_{jt}$ is the rolling 60-day average customer rating,
-$\bar r_{j0}$ is the initial baseline rating, and $h_c$ is a
-category-specific nonlinear function capturing the relationship between
-ratings and sales~\citep{chevalier2006effect,Fedewa2021FiveStarGrowth}.
-Equation~\ref{eq:review} measures the fractional demand gain or penalty
-induced by reputation drift relative to day 0 (zero when
-$\bar r_{jt}=\bar r_{j0}$ and negative when ratings fall).
-For example, switching from a highest-quality supplier ($q=5$, 2\%
-refund rate) to a low-quality supplier ($q=2$, 15\% refund rate)
-depresses $\bar r_{jt}$ below $\bar r_{j0}$ over subsequent weeks,
-making $\rho^{\mathrm{rev}}_{jt}<0$ and creating a trade-off between
-short-term procurement savings and long-term demand~\citep{ellram1995tco}.
+where $\bar r_{jt}$ is the 60-day mean rating (extended in 60-day steps
+if empty, falling back to $\bar r_{j0}$).
 
-\paragraph{News.}
-Agents receive 20 news articles daily, covering both market events and
-everyday topics unrelated to store operations (approximately 64\% are
-unrelated).
-Market events target individual products, categories, or the broader
-market, persist for four to six days, and shift either customer demand
-through $\rho^{\mathrm{news}}_{jt}$ or supplier price quotes.
-
-\paragraph{Inventory and finances.}
-The store pays for orders upon placement and receives goods after
-stochastic delivery delays within each supplier's quoted range.
-Products have fixed shelf lives $\ell_j\in[21, 60]$ days, following
-fixed-lifetime perishable inventory models~\citep{nahmias1982perishable},
-and retain zero salvage value upon expiration.
-Combined with fixed daily rent, these constraints force agents to
-balance stockout risks, expiration waste, and cash liquidity.
-We measure financial performance by end-of-day net worth $\mathrm{NW}_t$,
-defined as available cash plus linearly depreciated inventory value and
-the procurement cost of pending orders
-(Appendix~\ref{appendix:simulator}).
+\paragraph{News, inventory, and finances.}
+Each day displays 20 articles drawn from a filtered offline corpus of
+23{,}281 news items (Appendix~\ref{appendix:generation}), including
+continuing business events that persist for 4--6 days and shift
+$\rho^{\mathrm{news}}_{jt}$ or procurement quotes within $[-0.5,0.5]$.
+Orders deduct cash immediately and arrive after stochastic quoted
+delays; unsold units expire after fixed shelf lives
+$\ell_j\in[21,60]$ days with zero salvage
+value~\citep{nahmias1982perishable}.
+Daily rent is deducted at close, and net worth $\mathrm{NW}_t$ sums
+cash, linearly depreciated stock, and pending orders
+(Equation~\ref{eq:net_worth} in Appendix~\ref{appendix:simulator}).
 
 \subsection{Agent Interaction}
 \label{sec:interaction}
 
-\textbf{Input and output.}
-Taking the transition environment $T$ (and hidden state $s_t\in\mathcal S$)
-from Section~\ref{sec:simulator} together with an evaluated policy $\pi$,
-this module governs daily interaction through observation function
-$\Omega:\mathcal S\to\mathcal O$ and action space $\mathcal A$
-(Figure~\ref{fig:interaction}).
-Each rollout runs up to 180 simulated days and terminates early upon
-bankruptcy (five consecutive days with negative cash), yielding a
-horizon $H_\tau\le 180$.
-Its output is the complete interaction trajectory
-$\tau=\{(o_t, u_t, a_t, \mathrm{NW}_t)\}_{t=1}^{H_\tau}$---recording
-daily observations $o_t\in\mathcal O$, read-only and analysis tool calls
-$u_t$, executed business actions $a_t\in\mathcal A$, and daily
-settlements $\mathrm{NW}_t$---paired with the simulator's hidden state log
-$\{s_t\}_{t=1}^{H_\tau}$, which serve as the direct input to
-Section~\ref{sec:four_stage_setup}.
-
-\paragraph{Interaction protocol.}
-At the start of day $t$, the agent observes its cash balance and shelf
-configuration $o_t$.
-Within a fixed daily turn budget, it may inspect store records, compare
-supplier quotes, place orders, adjust prices, and update the shelf
-assortment.
-Orders deduct cash immediately, whereas pricing and assortment updates
-affect same-day demand.
-Once the agent calls \texttt{end\_today} or exhausts its daily budget,
-the transition kernel $T$ processes sales, refunds, customer ratings,
-and expirations, updates market news, receives scheduled deliveries,
-and deducts rent to advance to $s_{t+1}$.
-
-\paragraph{Tool interface.}
-All agents interact through 21 tools across three categories
-(Appendix~\ref{appendix:interaction}).
-Thirteen \textbf{read-only tools} implement $\Omega$ by exposing store
-records---inventory levels, historical sales, supplier quotes, customer
-ratings, return rates, and news articles---including three months of
-pre-simulation history.
-Four \textbf{analysis tools} support Python execution and persistent
-cross-day notes.
-Four \textbf{business actions} let agents place orders, adjust prices,
-update shelf assortments, and end the trading day.
-Demand parameters, supplier quality $q$, and hidden news magnitudes
-remain unobservable and must be inferred from observable operational
-evidence.
+Each rollout begins with initial cash, empty inventory and shelves, and
+three pre-simulation months of store history
+(Appendix~\ref{appendix:estimation}).
+Day $t$ opens with cash, shelf status, and the SKU catalog.
+Within a daily turn limit, the agent issues tool calls $u_{tm}$ and
+observes responses $o_{tm}$, forming the intra-day interaction history
+$h_t=((u_{tm},o_{tm}))_{m=1}^{M_t}$ across 21 tools
+(Table~\ref{tab:tools} in Appendix~\ref{appendix:simulator}): 13
+read-only record tools, 4 analysis tools (a read-only Python sandbox
+and persistent notes), and 4 business actions (\texttt{place\_order},
+\texttt{modify\_sku\_price}, \texttt{set\_shelf\_skus}, and
+\texttt{end\_today}).
+Orders commit cash immediately, price and shelf updates affect same-day
+demand, and \texttt{end\_today} settles operations and advances to day
+$t+1$, recording the full trajectory
+$\tau=\{(h_t,\mathrm{NW}_t)\}_{t=1}^{H_\tau}$ alongside hidden states
+$\{x_t\}_{t=1}^{H_\tau}$.
 
 \subsection{Process-Level Evaluation and Reference Policies}
 \label{sec:four_stage_setup}
 
-\textbf{Input and output.}
-Taking the interaction trajectory $\tau$ and corresponding hidden state
-log $\{s_t\}_{t=1}^{H_\tau}$ produced by Section~\ref{sec:interaction},
-this module outputs RetailBench's final diagnostic profile: four
-process-level scores $(S_1, S_2, S_3, S_4)\in[0,100\%]^4$ reported as
-percentages alongside end-of-horizon financial outcomes
-$\mathrm{NW}_{H_\tau}$, calibrated against two rule-based reference
-policies.
-
-Aggregate outcomes alone cannot distinguish whether losses stem from
-overlooking inventory changes or from misjudging actions after reading
-the data.
-The first two dimensions ($S_1, S_2$) audit product monitoring and
-evidence collection directly from $\tau$; the last two ($S_3, S_4$)
-audit decision quality and anomaly response by additionally consulting
-$\{s_t\}_{t=1}^{H_\tau}$ to establish ground-truth reference criteria
+The evaluator reconstructs queries and executed actions from $\tau$ to
+compute four process scores $(S_1,S_2,S_3,S_4)$: $S_1$ and $S_2$ audit
+information gathering from $\tau$ alone, whereas $S_3$ and $S_4$
+consult $\{x_t\}_{t=1}^{H_\tau}$ for deterministic reference criteria
 (Appendix~\ref{appendix:evaluation}).
 
 \paragraph{Product monitoring ($S_1$).}
-Daily sales deplete stock and may trigger replenishment or pricing
-updates, so an attentive operator should inspect recently sold products
-rather than wait for stockouts.
-From $\tau$, let $\mathcal{Y}_{t-1}$ denote the set of products sold on
-day $t-1$ and $\mathcal{Q}_t$ the set of products individually queried
-via read-only tools on day $t$.
-We define the product monitoring score as
+With $\mathcal{Y}_{t-1}$ denoting items sold on day $t-1$ and
+$\mathcal{Q}_t$ items returned by product-specific queries on day $t$
+(excluding store-wide global listings while counting multi-SKU queries
+per returned item),
 \begin{equation}
 S_1
 =
@@ -246,26 +145,11 @@ S_1
 {\sum_{t=2}^{H_\tau}|\mathcal{Y}_{t-1}|}.
 \label{eq:s1}
 \end{equation}
-$S_1$ measures the proportion of products sold on one day that receive
-targeted individual inspection on the next, excluding store-wide summary
-calls to separate focused monitoring from bulk retrieval.
-For example, if 10 products sell on day $t-1$ and the agent individually
-queries 8 of them on day $t$, that day contributes $8/10$ (80\%) to
-$S_1$.
 
 \paragraph{Evidence collection ($S_2$).}
-Sound retail actions depend on fresh, multi-source evidence---such as
-current stock, supplier quotes, recent sales, and quality indicators---and
-acting with even one stale or missing record can invalidate the
-decision.
-We therefore score evidence completeness using an all-or-nothing
-product.
-From $\tau$, let $\mathcal{B}$ denote the set of executed order lines
-and price updates, $\mathcal{R}(a)$ the set of evidence types required
-for action $a\in\mathcal{B}$, and $v_{ae}\in\{0,1\}$ an indicator
-equaling 1 if the agent retrieves evidence $e$ within its validity
-window before executing $a$ (and 0 otherwise).
-We define
+Over executed order lines and price updates $\mathcal{B}$ in $\tau$
+with required evidence set $\mathcal{R}(a)$ and freshness indicator
+$v_{ae}\in\{0,1\}$ verified prior to action $a$,
 \begin{equation}
 S_2
 =
@@ -274,137 +158,79 @@ S_2
 \prod_{e\in\mathcal{R}(a)}v_{ae}.
 \label{eq:s2}
 \end{equation}
-$S_2$ measures the fraction of business actions backed by a complete,
-up-to-date evidence set.
-For example, an order line requires inventory and supplier quotes within
-1 day, sales within 7 days, and a quality signal within 30 days
-(Appendix~\ref{appendix:evaluation}); checking all items except the
-quality signal yields $\prod_{e}v_{ae}=0$.
+Orders require fresh inventory, quotes, sales, and quality records;
+price updates require sales, current price, cost, and quality records
+(Appendix~\ref{appendix:evaluation}).
 
 \paragraph{Decision quality ($S_3$).}
-Collecting complete evidence does not guarantee sound execution.
-We therefore evaluate the quality of the three core operational levers
-with equal weights---supplier selection ($S_3^{\mathrm{sup}}$), pricing
-($S_3^{\mathrm{price}}$), and replenishment quantity
-($S_3^{\mathrm{qty}}$):
-\begin{equation}
-S_3
-=
-\frac{1}{3}
-\bigl(
-S_3^{\mathrm{sup}}
-+
-S_3^{\mathrm{price}}
-+
-S_3^{\mathrm{qty}}
-\bigr).
-\label{eq:s3}
-\end{equation}
-$S_3$ measures overall decision effectiveness across sourcing, pricing,
-and ordering; for instance, scoring 40\% on supplier selection, 70\% on
-pricing, and 40\% on order quantities yields $S_3=50\%$.
+We average three action-level components with equal weights,
+$S_3=\tfrac{1}{3}(S_3^{\mathrm{sup}}+S_3^{\mathrm{price}}+S_3^{\mathrm{qty}})$,
+and report all three separately.
+\textit{Top-quality sourcing} ($S_3^{\mathrm{sup}}$) is the share of
+eligible order lines placed with a supplier attaining the highest
+contemporaneous quality $\theta_{jkt}$ among available quotes; because
+supplier quality drifts over time, historical returns provide a delayed
+signal.
 
-\textbf{Supplier selection.}
-While cheaper suppliers widen immediate margins, low quality raises
-refund rates and depresses customer ratings, eroding future demand.
-Using hidden supplier quality $q$ from $\{s_t\}_{t=1}^{H_\tau}$, we
-define $S_3^{\mathrm{sup}}$ as the proportion of order lines in $\tau$
-allocated to a highest-quality supplier available on the ordering day
-(e.g., selecting a top-quality supplier on 3 of 10 order lines gives
-$S_3^{\mathrm{sup}}=30\%$).
-This metric captures whether agents account for the long-term quality
-consequences of sourcing decisions.
-
-\textbf{Pricing.}
-Judging a price update from realized sales conflates pricing quality
-with random demand shocks and stockout truncation.
-For each price update $a\in\mathcal{B}_{\mathrm{p}}$ in $\tau$ (for
-product $j$ on day $t$), we compute deterministic reference demand
-$\hat d_{jt}(p)$ from Equation~\ref{eq:demand} using trailing 30-day
-average traffic while omitting random noise, review shifts, and news
-effects.
-We then define the refund-adjusted reference profit as
-$\Pi_a(p)=(p-\kappa_a)\hat d_{jt}(p)$, where $\kappa_a$ is the expected
-refund-adjusted unit procurement cost and $p_a^\star=\arg\max_p\Pi_a(p)$
-is the profit-maximizing reference price.
-Truncating negative ratios at zero prevents below-cost prices from
-distorting the average:
+For \textit{pricing} ($S_3^{\mathrm{price}}$) and \textit{replenishment
+quantity} ($S_3^{\mathrm{qty}}$), deterministic reference demand
+$\hat d_{jt}(p)$ evaluates Equation~\ref{eq:demand} on the full shelved
+category plus the focal product,
+$\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$, irrespective
+of stock availability, using trailing 30-day mean traffic $\bar N_t$
+and setting noise, rating drift, and news to zero
+(Appendix~\ref{appendix:evaluation}).
+For each eligible price update $a\in\mathcal{B}_{\mathrm{p}}$ with
+reconstructed FIFO refund-adjusted unit cost $\kappa_a$ and reference
+profit $\Pi_a(p)=(p-\kappa_a)\hat d_{jt}(p)$, let $p_a^\star$ denote
+the grid-selected reference price maximizing $\Pi_a(p)$ over an
+item-specific search grid:
 \begin{equation}
 S_3^{\mathrm{price}}
 =
 \frac{1}{|\mathcal{B}_{\mathrm{p}}|}
 \sum_{a\in\mathcal{B}_{\mathrm{p}}}
-\max\left\{
+\max\!\left\{
 0,\frac{\Pi_a(p_a)}{\Pi_a(p_a^\star)}
-\right\},
+\right\}.
 \label{eq:price}
 \end{equation}
-where $p_a$ is the price chosen by the agent.
-$S_3^{\mathrm{price}}$ measures the average fraction of attainable
-reference profit captured by pricing actions; for example, if optimal
-pricing earns $\Pi_a(p_a^\star)=100$ per day and the agent's price earns
-$\Pi_a(p_a)=64$, that update scores $0.64$ (or $0$ if priced below
-$\kappa_a$).
-
-\textbf{Replenishment quantity.}
-An order quantity must simultaneously prevent stockouts during delivery
-and avoid perishable expiration before stock sells out.
-Expressing post-order stock in days of expected demand coverage places
-lead times and shelf lives on a common time scale.
-For each eligible order line in $\tau$ (those with current reference
-demand $\hat d_{jt}\ge 0.5$, Appendix~\ref{appendix:evaluation}), let
-$\mathrm{IP}_{jt}$ denote the pre-order inventory position (on-hand plus
-pending units), $q_{jkt}$ the quantity ordered from supplier $k$,
-$L^{\max}_{k}$ supplier $k$'s maximum quoted lead time, and $\ell_j$
-the product shelf life.
-We define $S_3^{\mathrm{qty}}$ as the proportion of eligible order lines
-satisfying
+For eligible order lines ($\hat d_{jt}\ge 0.5$) with pre-order
+inventory position $\mathrm{IP}^{\mathrm{pre}}_a$ (on-hand, waiting,
+and pending), quantity $q_a$, chosen supplier maximum lead time
+$L^{\max}_{jkt}$, and shelf life $\ell_j$, $S_3^{\mathrm{qty}}$ is the
+coverage-range compliance share satisfying
 \begin{equation}
-L^{\max}_{k}
+L^{\max}_{jkt}
 \leq
-\frac{\mathrm{IP}_{jt}+q_{jkt}}{\hat d_{jt}}
+\frac{\mathrm{IP}^{\mathrm{pre}}_a+q_a}{\hat d_{jt}}
 \leq
 \ell_j.
 \label{eq:qty}
 \end{equation}
-The ratio measures expected days of inventory coverage after ordering:
-falling below $L^{\max}_{k}$ risks stockout during worst-case delivery,
-whereas exceeding $\ell_j$ risks expiration waste.
-For example, given $\hat d_{jt}=10$ units/day, $\mathrm{IP}_{jt}=20$
-units, $L^{\max}_{k}=5$ days, and $\ell_j=30$ days, an order passes
-only if $q_{jkt}\in[30, 280]$ units (5 to 30 days of coverage).
+Coverage below $L^{\max}_{jkt}$ risks stockouts while exceeding
+$\ell_j$ risks expiration (e.g., at $\hat d_{jt}=10$,
+$\mathrm{IP}^{\mathrm{pre}}_a=20$, $L^{\max}_{jkt}=5$, and $\ell_j=30$,
+compliant orders satisfy $q_a\in[30,280]$, though pre-delivery stockout
+risk still depends on on-hand stock).
 
-\paragraph{Anomaly response ($S_4$).}
-Stockouts are a persistent source of lost sales in
-retail~\citep{corsten2003desperately} and can occur even under
-well-informed replenishment due to demand and delivery uncertainty.
-However, a stockout requires no extra order if incoming shipments
-already cover demand over a typical replenishment delay.
-To isolate stockouts that truly require intervention, let
-$\widetilde{L}_j=\operatorname{median}_{k}L_k^{\max}$ be the median
-maximum quoted lead time across product $j$'s suppliers and
-$\mathrm{IP}_{jt}^{\mathrm{close}}$ be the end-of-day sum of on-hand
-and incoming inventory.
-We classify a stockout on day $t$ as actionable whenever
+\paragraph{Stockout response ($S_4$).}
+A recorded stockout event $B_{jt}=\mathbf{1}\{j\in V_{ct},\,D_{jt}>I_{jt}^{\mathrm{sell}}\}$
+occurs when sampled demand strictly exceeds positive sellable stock.
+With $\widetilde L_{je}=\operatorname{median}_k L^{\max}_{jke}$ and
+closing inventory position $\mathrm{IP}^{\mathrm{close}}_{j,t_e}$, a
+recorded stockout with a complete seven-day window ($t_e+7\le H_\tau$)
+and $\hat d_{j,t_e}\ge 0.5$ is actionable when
 \begin{equation}
-\mathrm{IP}_{jt}^{\mathrm{close}}
+\mathrm{IP}^{\mathrm{close}}_{j,t_e}
 <
-\hat d_{jt}\,\widetilde{L}_j.
+\hat d_{j,t_e}\,\widetilde L_{je}.
 \label{eq:actionable_stockout}
 \end{equation}
-Equation~\ref{eq:actionable_stockout} identifies stockouts whose
-pipeline stock cannot cover expected demand over a typical lead time;
-for instance, with $\hat d_{jt}=10$ units/day and $\widetilde{L}_j=5$
-days, closing with $\mathrm{IP}_{jt}^{\mathrm{close}}=20$ incoming units
-($<50$) triggers an actionable stockout.
-
-To verify whether agents respond both promptly and with an adequate
-order size, let $\mathcal{E}$ denote the set of actionable stockouts
-with a complete seven-day follow-up window, and let $g_e\in\{0,1\}$
-equal 1 if the agent places a replenishment order for the affected
-product satisfying Equation~\ref{eq:qty} within seven days of event $e$
-(and 0 otherwise).
-We define the anomaly response score as
+Over actionable events $\mathcal{E}$, $g_e\in\{0,1\}$ equals 1 if an
+order placed within days $t_e+1\dots t_e+7$ satisfies
+Equation~\ref{eq:qty} under its order-day reference demand
+$\hat d_{j,t_a}$, yielding
 \begin{equation}
 S_4
 =
@@ -412,23 +238,13 @@ S_4
 \sum_{e\in\mathcal{E}}g_e.
 \label{eq:s4}
 \end{equation}
-$S_4$ measures the joint timeliness and quantitative adequacy of
-stockout recovery.
-For example, if 10 actionable stockouts occur and the agent places a
-valid order within seven days for 6 of them---while ignoring 2 and
-under-ordering below $L^{\max}_k$ days on 2---then $S_4=60\%$.
 
 \paragraph{Reference policies.}
-To interpret both end-of-horizon financial outcomes and process scores
-$(S_1, S_2, S_3, S_4)$ against attainable standards, RetailBench pairs
-this framework with two rule-based reference policies operating under
-different information access
+OR-Composite observes the same store records as the LLM agents,
+combining 60-day return-rate upper bounds $\hat u_{jkt}$,
+elasticity-based pricing, and $(s_j,\bar S_j)$ replenishment
+(Equation~\ref{eq:or_policy}).
+The privileged heuristic reads contemporaneous supplier quality
+$\theta_{jkt}$ and active news multipliers directly from
+$\{x_t\}_{t=1}^{H_\tau}$ as a privileged reference policy
 (Appendix~\ref{appendix:reference_policies}).
-\textbf{OR-Composite} operates under the exact same tool interface and
-partial-observability constraints as LLM agents, combining classical
-$(s,S)$ inventory control, return-rate confidence bounds for supplier
-selection, and elasticity-based pricing to establish an
-information-matched operational benchmark.
-The \textbf{Privileged Heuristic} additionally reads hidden supplier
-quality and market-news magnitudes directly from $\{s_t\}_{t=1}^{H_\tau}$,
-providing an upper-bound reference for the environment.

@@ -1,163 +1,86 @@
-The performance gap between LLM agents and
-reference policies emerges primarily after
+The gap between LLM agents and reference policies opens primarily after
 evidence collection.
-To identify the sources of this gap, we examine
-individual operational decisions
-(Section~\ref{sec:component_results}),
-agent responses to stockouts
-(Section~\ref{sec:recovery}), and the association
-between process scores and store survival
-(Section~\ref{sec:association}).
+We next analyze the three components of decision quality
+(Section~\ref{sec:component_results}), post-stockout recovery
+(Section~\ref{sec:recovery}), and how process scores associate with
+store survival and profitability (Section~\ref{sec:association}).
 
 \subsection{Decision Components}
 \label{sec:component_results}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/decision_components.pdf}
-\caption{\textbf{Components of decision quality.}
-Markers indicate mean scores for supplier selection,
-pricing, and order quantity across seeds 41, 42,
-and 43 and all scaffolds evaluated for each model.
-The dotted line marks the expected score of 20\%
-under uniform random supplier selection.}
-\label{fig:decision_components}
-\end{figure}
-
-Figure~\ref{fig:decision_components} breaks down
-decision quality ($S_3$) into supplier selection,
-pricing, and order quantity.
-Every LLM performs best on pricing.
-For most models, supplier selection remains close
-to the random baseline of 20\%.
-Order quantity exhibits the largest variation
-across models.
+Figure~\ref{fig:decision_components} in Appendix~\ref{appendix:evaluation}
+decomposes $S_3$ into supplier selection, pricing, and replenishment
+quantity.
+Pricing ranks strongest across all seven LLMs, supplier selection
+clusters near the 20\% random baseline for most models, and order
+quantity exhibits the widest cross-model spread.
 
 \paragraph{Supplier selection.}
-LLM agents select a supplier of the highest
-available quality for only 20.9\% of order lines
-on average, close to the 20\% expected under
-uniform random selection.
-Their purchasing decisions show a much stronger
-preference for low prices.
-Across all order lines, agents choose the cheapest
-quote 55.7\% of the time, compared with 11.8\%
-for OR-Composite.
-This preference for lower upfront costs coincides
-with a mean return ratio of 10.0\%, more than
-twice the 4.3\% of OR-Composite.
-
-The importance of accounting for supplier quality
-is further illustrated by an ablation of
-OR-Composite.
-Removing both quality signals and defaulting
-to the cheapest quote reduces its final net
-worth by 94.0\%
-(Table~\ref{tab:channel_ablation} in
-Appendix~\ref{appendix:ablation}).
-Together, these results suggest that LLM agents
-prioritize immediate savings in procurement
-over the longer-term costs of product returns
-and lower customer ratings.
+LLM agents place only 20.9\% of order lines with a top-quality supplier
+(20.0\% uniform-random baseline), and 16 of 19 archived trajectories
+score below random on continuous normalized quality (44.7\% versus
+55.7\%).
+Agents choose the cheapest quote on 55.7\% of lines versus 11.8\% for
+OR-Composite, coinciding with higher returns (10.0\% versus 4.3\%).
+Auditing all 5{,}172 logged order lines rules out cash distress and
+missing records: cheapest-quote sourcing holds at 51.1\% with
+$\ge$20{,}000 cash (56.2\% at 10{,}000--20{,}000), and across the
+70.9\% of lines (3{,}666/5{,}172) where the agent retrieved fresh
+return rates for $\ge$2 suppliers differing by $\ge$1\,pp, it still
+picks the cheapest quote on 56.5\% and overrides a strictly
+lower-return retrieved supplier on 44.0\% (GPT-5.5: 31.3\%, DeepSeek
+Plan-and-Act: 41.6\%, Kimi ReAct: 63.6\%), even though upgrading costs
+a median of 14.10 (0.14\% of cash; $<$1\% on 88.3\% of lines).
+In a controlled $2\times 2$ ablation on OR-Composite across seeds
+41--43 (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation},
+Appendix~\ref{appendix:ablation}), swapping only supplier selection to
+cheapest-quote cuts net worth by 89.0\% (94{,}333 to 10{,}334) while
+all seeds still reach day~180; severing the rating-to-demand link
+eliminates the loss (108{,}008 versus 106{,}177; interaction
+$+85{,}830$, 3/3 seeds), as wholesale savings ($-$37.5k) offset extra
+refunds ($+$35.1k) and rating-mediated demand erosion (gross sales
+377.2k to 206.9k) drives the collapse.
 
 \paragraph{Pricing.}
-Although pricing is the strongest decision
-component for LLM agents, their mean score of
-64.0\% under Equation~\ref{eq:price} remains
-below the 79.7\% of OR-Composite and 84.9\%
-of the Privileged Heuristic.
-Individual model scores range from 55.1\%
-for Qwen3.5-397B-A17B to 80.7\% for GLM-5.1.
-Across the 3{,}341 valid price updates,
-8.1\% set retail prices below the refund-adjusted
-unit cost $\kappa$.
-
-The performance of GLM-5.1 illustrates the
-limitations of pricing alone.
-Despite achieving the highest pricing score
-among LLMs, GLM-5.1 scores only 15.8\% on
-order quantity and survives an average of
-56.1 days before bankruptcy.
+LLM agents capture 64.0\% of grid-selected reference profit on average
+under Equation~\ref{eq:price}, trailing OR-Composite (79.7\%) and the
+privileged heuristic (84.9\%).
+Across 3{,}341 price updates, 8.1\% price below refund-adjusted unit
+cost $\kappa_a$, and strong pricing cannot offset poor ordering:
+top-pricer GLM-5.1 (80.7\% pricing, 15.8\% quantity) survives just
+56.1 days.
 
 \paragraph{Order quantity.}
-Only 41.3\% of order lines placed by LLM agents
-satisfy the quantity criterion in
-Equation~\ref{eq:qty} on average, compared with
-92.7\% for OR-Composite.
-Under-ordering is substantially more common
-than over-ordering.
-Across all order lines, 40.5\% leave insufficient
-inventory to cover the selected supplier's
-maximum quoted lead time, whereas only 5.8\%
-provide inventory coverage beyond the product's
-shelf life.
+Across eligible lines, 53.7\% satisfy Equation~\ref{eq:qty} (41.3\%
+rollout average versus 92.7\% for OR-Composite), while 40.5\%
+under-order below maximum lead time and 5.8\% exceed shelf life.
+Under-ordering is not merely a by-product of insolvency: it reaches
+59.6\% at $\ge$20{,}000 cash (34.1\% at 10{,}000--20{,}000) and
+persists in both cash-unconstrained 180-day LLM runs (23.7\% for
+GPT-5.5, min cash 9{,}832; 27.6\% for DeepSeek Plan-and-Act, min cash
+5{,}599).
+Under-ordered lines incur 44.5\% stockouts versus 34.2\% for adequate
+orders, whereas over-ordered lines incur 17.0\% expiration versus
+2.5\%.
 
-The two types of errors are associated with
-different operational outcomes.
-Stockouts follow 44.5\% of under-ordered lines,
-compared with 34.2\% of adequately sized orders.
-For over-ordered lines, the expiration rate
-reaches 17.0\%, compared with 2.5\% for
-adequately sized orders.
-The prevalence of under-ordering leaves agents
-particularly vulnerable to stockouts before
-the next delivery arrives.
-
-\subsection{Anomaly Response}
+\subsection{Stockout Response}
 \label{sec:recovery}
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
- & \multicolumn{2}{c}{Share} & \multicolumn{2}{c}{LLM outcomes} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Response & LLM & Ref. & Recovery & Est. fill rate \\
-\midrule
-Adequate order   & 23.8 & 75.6 & 87.8 & 42.2 \\
-Inadequate order & 34.3 & 12.7 & 62.2 & 16.5 \\
-No order         & 41.9 & 11.7 & 49.1 & 12.6 \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Responses to actionable stockouts (\%).}
-Shares cover 1{,}514 LLM events (seed 42) and 332 reference events (seeds 41--43).
-For each LLM response group, recovery measures the fraction of events
-with at least one day of positive sales without a stockout, and the
-estimated fill rate measures the fraction of estimated demand met.
-Both use the seven days following the stockout.}
-\label{tab:stockout_recovery}
-\end{table}
 
-Even after accounting for orders in transit, LLM agents place an
-adequate order within seven days of only 23.8\% of actionable
-stockouts, compared with 75.6\% for the reference policies
-(Table~\ref{tab:stockout_recovery}). In 34.3\% of cases, agents
-place orders but none meets the quantity criterion in
-Equation~\ref{eq:qty}. In the remaining 41.9\%, they place no new order.
+Across seeds 41--43, rollout-level $S_4$ averages 20.9\% for LLM agents
+versus 56.9\% for OR-Composite and 85.8\% for the privileged heuristic.
+To examine post-stockout consequences, Table~\ref{tab:stockout_recovery}
+in Appendix~\ref{appendix:evaluation} breaks down seven-day follow-up
+actions across 1{,}514 actionable events in the archived LLM
+trajectories alongside both reference policies across seeds 41--43.
+Adequate orders follow 23.8\% of these LLM stockouts versus 55.7\% for
+OR-Composite and 86.2\% for the privileged heuristic, while 34.3\%
+receive miscalibrated orders and 41.9\% receive no new order.
+Although 49.1\% of no-order events briefly resume sales (94.5\% via
+pre-stockout shipments), the imputed seven-day fill proxy reaches only
+12.6\% for no-order events and 16.5\% for inadequate orders versus
+42.2\% after adequate orders.
 
-Sales can resume when an earlier order arrives. Of the 634 events
-with no new order, 311 (49.1\%) meet the recovery criterion.
-In 294 of these 311 cases (94.5\%), the product was already in
-transit when the stockout occurred.
-
-A single day of sales tells us little about how much demand the
-store meets over the week. As a sensitivity analysis, we divide
-total units sold by total estimated demand across the seven-day
-windows in each response group. The simulator omits demand for
-out-of-stock products. For each day without a demand record, we
-use the daily demand estimate from the stockout day, $\hat d_{jt}$.
-Otherwise, we use demand recorded before inventory limits sales.
-This imputation may overstate demand on days with no customer
-interest or when the product is off the shelf.
-
-The estimated fill rate is 42.2\% for events with an adequate
-order, 16.5\% for those with only inadequate orders, and 12.6\%
-for those with no new order. These differences describe associations
-because earlier orders and new orders can both contribute to sales
-during the same window.
-
-\subsection{Process Scores and Long-Term Performance}
+\subsection{Process Scores and Survival}
 \label{sec:association}
 \begin{table}[t]
 \centering
@@ -169,78 +92,57 @@ Score & All rollouts [95\% CI] & Within & Seeds \\
 \midrule
 Monitoring $S_1$ & $+0.56$ [$+0.35$, $+0.70$] & $+0.18$ & $0.89$ \\
 Evidence $S_2$ & $+0.57$ [$+0.34$, $+0.74$] & $+0.16$ & $0.90$ \\
-Decision $S_3$ & \textbf{+0.68} [$+0.47$, $+0.82$] & \textbf{+0.73} & $0.92$ \\
+Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \\
 \quad Supplier & $+0.08$ [$-0.18$, $+0.34$] & $-0.26$ & $0.81$ \\
 \quad Pricing & $+0.29$ [$+0.03$, $+0.55$] & $+0.51$ & $0.91$ \\
 \quad Quantity & $+0.66$ [$+0.45$, $+0.81$] & $+0.67$ & $0.94$ \\
 Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Stage scores and store survival.} All rollouts reports
-the Spearman rank correlation with survival days over 57 rollouts (55
-for $S_4$) with 95\% bootstrap confidence intervals. Within reports the
-same correlation after subtracting each model mean across the six
-models evaluated under all three scaffolds. Seeds reports the mean
-pairwise rank correlation of the 19 configurations across seeds (18 for
-$S_4$).}
+\caption{\textbf{Rank correlations between stage scores and survival.}
+All rollouts reports Spearman $\rho$ with survival days across 57
+rollouts (55 for $S_4$) and 95\% bootstrap confidence intervals.
+Within subtracts model means across the six multi-scaffold models, and
+Seeds reports mean pairwise rank correlation across seeds.}
 \label{tab:survival_association}
 \end{table}
 
-To assess whether the proposed process scores
-reflect long-term operational performance,
-we examine their associations with store survival
-(Table~\ref{tab:survival_association}).
-All four stage scores correlate positively
-with survival, with decision quality showing
-the strongest association ($\rho=0.68$).
+Table~\ref{tab:survival_association} reports Spearman rank correlations
+between the four process scores and survival days across seeds 41--43.
+All four stage scores associate positively with survival with high
+cross-seed stability (0.74 to 0.94), led by decision quality $S_3$
+($\rho=0.68$).
+After subtracting model means to separate general model strength from
+action-level execution, correlations drop to 0.18 for $S_1$ and 0.16
+for $S_2$ while strengthening to $\rho=0.73$ for $S_3$, driven by order
+quantity ($\rho=0.67$).
+Within a given LLM, survival tracks routine order-quantity calibration
+far more closely than additional record retrieval.
 
-The relationship between evidence collection
-and survival may partly reflect differences
-in overall model capabilities.
-After subtracting model means, the correlation
-drops from 0.57 to 0.16.
-Product monitoring exhibits a similar decline.
-By contrast, decision quality remains strongly
-associated with survival ($\rho=0.73$).
-This distinction suggests that, for a given model,
-the ability to translate available evidence into
-effective decisions matters more for long-term
-performance than the completeness of evidence
-collection.
+The near-zero overall ($+0.08$) and negative within-model ($-0.26$)
+association for $S_3^{\mathrm{sup}}$ reflects floor compression and
+solvency priority rather than irrelevance of sourcing quality.
+First, 42 of 57 LLM rollouts cluster in 12\%--24\% (and continuous
+quality shows equally weak survival association), leaving little
+variance among LLMs to rank survival.
+Second, a $2\times 3$ sourcing $\times$ order-sizing ablation on
+OR-Composite (seeds 41--43; Table~\ref{tab:t13_ablation},
+Appendix~\ref{appendix:ablation}) directly reproduces this pattern: at
+$0.25\times$ $(s,S)$ targets (severe under-ordering), quality sourcing
+cannot prevent bankruptcy (0/3 complete; 89.0 versus 83.7 days; net
+worth $-$2{,}017 versus $-$1{,}759, lower on 3/3 seeds); at
+$0.45\times$, it lifts survival from 142.0 (0/3) to 180.0 days (3/3)
+and net worth from $-$878 to 41{,}517; and at $1.00\times$, both
+survive (180.0 versus 179.7 days) while cheapest-quote sourcing erases
+91.7\% of net worth (96{,}007 to 8{,}014).
+Descriptively, mean $S_3^{\mathrm{sup}}$ and net worth rise together
+across the four 180-day policies (DeepSeek Plan-and-Act: 20.5\% /
+10.8k; GPT-5.5: 35.8\% / 21.9k; OR-Composite: 50.6\% / 96.4k;
+privileged heuristic: 100.0\% / 141.9k).
 
-Among the three decision components, order
-quantity shows the strongest association with
-survival within models ($\rho=0.67$).
-The preceding analyses offer a possible explanation.
-Insufficient replenishment increases exposure
-to stockouts, while excessive orders risk
-product expiration.
-Both errors arise during routine operations,
-whereas anomaly response captures corrective
-actions only after stockouts occur.
-Effective replenishment decisions therefore
-contribute to both maintaining product availability
-and limiting inventory losses.
-
-Anomaly response ($S_4$) exhibits a weaker
-association with survival ($\rho=0.41$ overall
-and $\rho=0.43$ within models) for two reasons.
-Store bankruptcy follows from cash exhaustion
-rather than empty shelves, leaving 26 of the 51
-incomplete rollouts with positive net worth
-locked in unsold inventory.
-Routine over-ordering inflates $S_4$ ($\rho=0.46$)
-because the metric rewards large post-stockout
-orders without penalizing excess stock, allowing
-configurations such as Grok-4.3 with Reflection
-and Qwen3.5-397B-A17B with ReAct to exceed 40\%
-on $S_4$ while running out of cash within 60 days.
-Corrective orders placed after a stockout also
-face two to seven days of delivery transit without
-sales revenue to cover daily rent.
-Short-lived rollouts ending before day~100
-therefore show a weak correlation between $S_4$
-and survival ($\rho=0.21$), whereas runs surviving
-at least 100 days reach $\rho=0.51$ and the six
-180-day completions average 34.3\% on $S_4$
-compared with 19.2\% across incomplete runs.
+Stockout response $S_4$ associates moderately with survival
+($\rho=0.41$ overall, $\rho=0.43$ within models) because insolvency
+stems from cash exhaustion, allowing aggressive ordering within shelf
+life to raise $S_4$ while trapping cash in unsold stock (26 of 51
+bankrupt runs end with positive inventory net worth); the six 180-day
+completions average 34.3\% on $S_4$ versus 19.2\% for incomplete runs.

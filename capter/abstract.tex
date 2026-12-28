@@ -1,21 +1,24 @@
-Large language model (LLM) agents are increasingly studied for
-autonomous business management.
-In retail, agents must anticipate how seasonality, cross-product
-substitution, pricing, supplier selection, and customer reviews
-shape demand.
-Existing benchmarks often simplify these interactions and rely
-on aggregate outcomes that obscure where agents fail.
-We therefore introduce RetailBench, a long-horizon supermarket
-management benchmark grounded in real-world transactions.
-Beyond seasonality and cross-product substitution, it models how
-prices directly affect current demand and how supplier quality
-shapes future demand through customer ratings.
-To diagnose failures, RetailBench pairs two rule-based reference
-policies with metrics for product monitoring, evidence collection,
-decision quality, and anomaly response.
-Across seven LLMs and three scaffolds, the strongest agent,
-GPT-5.5, attains only 22.7\% of an operations research policy's
-mean final net worth under identical information constraints.
-Despite near-perfect monitoring and evidence collection, 
-agents struggle to translate gathered evidence into effective actions, 
-with short-horizon decision and poor quantitative calibration emerging as recurring weaknesses.
+Large language model (LLM) agents are increasingly studied
+for autonomous business management.
+In retail, demand is jointly shaped by seasonality,
+within-category demand interactions, pricing, supplier
+selection, and customer ratings.
+Existing benchmarks often simplify these interactions
+and rely on aggregate outcomes that obscure where agents fail.
+We introduce RetailBench, a long-horizon supermarket
+management benchmark grounded in real-world transaction data.
+RetailBench models these interactions and pairs two
+rule-based reference policies with metrics for product
+monitoring, evidence collection, decision quality,
+and stockout response.
+Experimental results demonstrate that under identical
+information constraints, even the strongest agent, GPT-5.5,
+attains only 22.7\% of the mean final net worth of a
+rule-based reference policy.
+Most models reliably collect evidence yet struggle to
+translate it into sound decisions.
+Poor quantitative calibration leads to inappropriate
+order quantities that threaten early survival, while
+short-sighted reliance on the cheapest supplier erodes
+long-term profitability by lowering customer ratings
+and subsequent demand.

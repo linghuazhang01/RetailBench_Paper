@@ -1,0 +1,317 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{ashraq(2022)}]{ashraq2025financialNewsArticles}
+ashraq. 2022.
+\newblock financial-news-articles.
+\newblock \url{https://huggingface.co/datasets/ashraq/financial-news-articles}.
+\newblock Accessed: 2025-12-01.
+
+\bibitem[{Backlund and
+  Petersson(2025)}]{backlund2025vendingbenchbenchmarklongtermcoherence}
+Axel Backlund and Lukas Petersson. 2025.
+\newblock \href {https://arxiv.org/abs/2502.15840} {{Vending-Bench}: A
+  benchmark for long-term coherence of autonomous agents}.
+\newblock \emph{Preprint}, arXiv:2502.15840.
+
+\bibitem[{Baek et~al.(2026)Baek, Fu, Ma, and
+  Peng}]{baek2026aiagentsinventorycontrol}
+Jackie Baek, Yaopeng Fu, Will Ma, and Tianyi Peng. 2026.
+\newblock \href {https://arxiv.org/abs/2602.12631} {Ai agents for inventory
+  control: Human-llm-or complementarity}.
+\newblock \emph{Preprint}, arXiv:2602.12631.
+
+\bibitem[{Brown et~al.(2001)Brown, Cai, and DasGupta}]{brown2001interval}
+Lawrence~D. Brown, T.~Tony Cai, and Anirban DasGupta. 2001.
+\newblock \href {https://doi.org/10.1214/ss/1009213286} {Interval estimation
+  for a binomial proportion}.
+\newblock \emph{Statistical Science}, 16(2):101--133.
+
+\bibitem[{Chen et~al.(2026)Chen, Narasimhan, and
+  Liu}]{chen2026ceobenchagentsplaylong}
+Haozhe Chen, Karthik Narasimhan, and Zhuang Liu. 2026.
+\newblock \href {https://arxiv.org/abs/2606.18543} {Ceo-bench: Can agents play
+  the long game?}
+\newblock \emph{Preprint}, arXiv:2606.18543.
+
+\bibitem[{Chevalier and Mayzlin(2006)}]{chevalier2006effect}
+Judith~A. Chevalier and Dina Mayzlin. 2006.
+\newblock The effect of word of mouth on sales: Online book reviews.
+\newblock \emph{Journal of Marketing Research}, 43(3):345--354.
+
+\bibitem[{Deb and Krishnan(2026)}]{deb2026stocktakemeasuringgapperception}
+Sagar Deb and Ashwanth Krishnan. 2026.
+\newblock \href {https://arxiv.org/abs/2607.13618} {Stocktake: Measuring the
+  gap between perception and action in llm agents with a fair oracle}.
+\newblock \emph{Preprint}, arXiv:2607.13618.
+
+\bibitem[{DeepSeek-AI et~al.(2025)DeepSeek-AI, Liu, Mei, Lin, Xue, Wang, Xu,
+  Wu, Zhang, Lin, Dong, Lu, Zhao, Deng, Xu, Ruan, Dai, Guo, Yang, Chen, Li,
+  Zhou, Lin, Dai, Hao, Chen, Li, Zhang, Xu, Li, Liang, Wei, Zhang, Luo, Ji,
+  Ding, Tang, Cao, Gao, Qu, Zeng, Huang, Li, Xu, Hu, Chen, Xiang, Yuan, Cheng,
+  Zhu, Ran, Jiang, Qiu, Li, Song, Dong, Gao, Guan, Huang, Zhou, Huang, Yu,
+  Wang, Zhang, Wang, Zhao, Yin, Guo, Luo, Ma, Wang, Zhang, Di, Xu, Zhang,
+  Zhang, Tang, Zhou, Huang, Cong, Wang, Wang, Zhu, Li, Chen, Du, Xu, Ge, Zhang,
+  Pan, Wang, Yin, Xu, Shen, Zhang, Liu, Lu, Zhou, Chen, Cai, Chen, Hu, Liu, Hu,
+  Ma, Wang, Yu, Zhou, Pan, Zhou, Ni, Yun, Pei, Ye, Yue, Zeng, Liu, Liang, Pang,
+  Luo, Gao, Zhang, Gao, Wang, Bi, Liu, Wang, Chen, Zhang, Nie, Cheng, Liu, Xie,
+  Liu, Yu, Li, Yang, Li, Chen, Su, Pan, Lin, Fu, Wang, Zhang, Xu, Ma, Li, Li,
+  Zhao, Sun, Wang, Qian, Yu, Zhang, Ding, Shi, Xiong, He, Zhou, Zhong, Piao,
+  Wang, Chen, Tan, Wei, Ma, Liu, Yang, Guo, Wu, Wu, Cheng, Ou, Xu, Wang, Gong,
+  Wu, Zou, Li, Xiong, Luo, You, Liu, Zhou, Wu, Ren, Zhao, Ren, Sha, Fu, Xu,
+  Xie, Zhang, Hao, Gou, Ma, Yan, Shao, Huang, Wu, Li, Zhang, Xu, Wang, Gu, Zhu,
+  Li, Zhang, Xie, Gao, Pan, Yao, Feng, Li, Cai, Ni, Xu, Li, Tian, Chen, Jin,
+  Li, Zhou, Sun, Li, Jin, Shen, Chen, Song, Zhou, Zhu, Huang, Li, Zheng, Zhu,
+  Ma, Huang, Xu, Zhang, Ji, Liang, Guo, Chen, Xia, Wang, Li, Zhang, Chen, Sun,
+  Wu, Ye, Wang, Xiao, An, Wang, Sun, Wang, Tang, Zha, Zhang, Ju, Zhang, and
+  Qu}]{deepseekai2025deepseekv32pushingfrontieropen}
+DeepSeek-AI, Aixin Liu, Aoxue Mei, Bangcai Lin, Bing Xue, Bingxuan Wang,
+  Bingzheng Xu, Bochao Wu, Bowei Zhang, Chaofan Lin, Chen Dong, Chengda Lu,
+  Chenggang Zhao, Chengqi Deng, Chenhao Xu, Chong Ruan, Damai Dai, Daya Guo,
+  Dejian Yang, and 245 others. 2025.
+\newblock \href {https://arxiv.org/abs/2512.02556} {{DeepSeek-V3.2}: Pushing
+  the frontier of open large language models}.
+\newblock \emph{Preprint}, arXiv:2512.02556.
+
+\bibitem[{Ellram(1995)}]{ellram1995tco}
+Lisa~M. Ellram. 1995.
+\newblock \href {https://doi.org/10.1108/09600039510099928} {Total cost of
+  ownership: An analysis approach for purchasing}.
+\newblock \emph{International Journal of Physical Distribution \& Logistics
+  Management}, 25(8):4--23.
+
+\bibitem[{Erdogan et~al.(2025)Erdogan, Lee, Kim, Moon, Furuta, Anumanchipalli,
+  Keutzer, and Gholami}]{erdogan2025planandactimprovingplanningagents}
+Lutfi~Eren Erdogan, Nicholas Lee, Sehoon Kim, Suhong Moon, Hiroki Furuta,
+  Gopala Anumanchipalli, Kurt Keutzer, and Amir Gholami. 2025.
+\newblock \href {https://proceedings.mlr.press/v267/erdogan25a.html}
+  {{Plan-and-Act}: Improving planning of agents for long-horizon tasks}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 15419--15462. PMLR.
+
+\bibitem[{Fan et~al.(2026)Fan, Shen, Guo, Tu, Su, Zhang, Deng, Wang, Dong,
+  Song, and Liu}]{fan2026ecommercebenchevaluatingllm}
+Wei Fan, Xinjie Shen, Xudong Guo, Jianhong Tu, Yang Su, Yinger Zhang, Lianghao
+  Deng, Fengyu Wang, Baohua Dong, Yangqiu Song, and Dayiheng Liu. 2026.
+\newblock \href {https://arxiv.org/abs/2608.30730} {E-commerce bench:
+  Evaluating llm agents on long-horizon autonomous business operation}.
+\newblock \emph{Preprint}, arXiv:2608.30730.
+
+\bibitem[{Fedewa et~al.(2021)Fedewa, Holder, Teichner, and
+  Wiseman}]{Fedewa2021FiveStarGrowth}
+Dave Fedewa, Chris Holder, Wynn Teichner, and Ben Wiseman. 2021.
+\newblock \href
+  {https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/five-star-growth-using-online-ratings-to-design-better-products}
+  {Five-star growth: Using online ratings to design better products}.
+\newblock \emph{McKinsey \& Company}.
+\newblock Accessed: 2025-11-30.
+
+\bibitem[{Han et~al.(2026)Han, Wang, Qian, Li, Cao, He, Peng, Shen, Xu, Chen,
+  Feng, Huang, Liu, Nie, and Ananiadou}]{han2026llmagentscfosbenchmarking}
+Yi~Han, Yan Wang, Lingfei Qian, Haohang Li, Yupeng Cao, Yueru He, Xueqing Peng,
+  Nanhan Shen, Yitao Xu, Yankai Chen, Dongji Feng, Jimin Huang, Xue Liu,
+  Jian-Yun Nie, and Sophia Ananiadou. 2026.
+\newblock \href {https://arxiv.org/abs/2603.23638} {Can llm agents be cfos?
+  benchmarking long-horizon resource allocation in an uncertain enterprise
+  environment}.
+\newblock \emph{Preprint}, arXiv:2603.23638.
+
+\bibitem[{He et~al.(2026)He, Jain, Kumar, Tu, Bakshi, Patro, and
+  Rajani}]{he2026ycbench}
+Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro,
+  and Nazneen Rajani. 2026.
+\newblock \href {https://openreview.net/forum?id=3RvJRTgAmU} {{YC-Bench}:
+  Benchmarking {AI} agents for long-term planning and consistent execution}.
+\newblock In \emph{Third Conference on Language Modeling}.
+
+\bibitem[{Hou et~al.(2026)Hou, Li, Fu, He, Yan, Chen, and
+  McAuley}]{hou2024bridging}
+Yupeng Hou, Jiacheng Li, Xiangjun Fu, Zhankui He, An~Yan, Xiusi Chen, and
+  Julian McAuley. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.acl-long.147} {Bridging
+  language and items for retrieval and recommendation: Benchmarking {LLMs} as
+  semantic encoders}.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 3251--3265.
+  Association for Computational Linguistics.
+
+\bibitem[{Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan}]{swe-bench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan. 2024.
+\newblock \href {https://arxiv.org/abs/2310.06770} {{SWE-bench}: Can language
+  models resolve real-world {GitHub} issues?}
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}.
+
+\bibitem[{{Kilts Center for Marketing, University of Chicago Booth School of
+  Business}(n.d.)}]{DominicksDataset}
+{Kilts Center for Marketing, University of Chicago Booth School of Business}.
+  n.d.
+\newblock {Dominick's Dataset}.
+\newblock
+  \url{https://www.chicagobooth.edu/research/kilts/research-data/dominicks}.
+\newblock Accessed: 2025-11-01.
+
+\bibitem[{Kwa et~al.(2025)Kwa, West, Becker, Deng, Garcia, Hasin, Jawhar,
+  Kinniment, Rush, Arx, Bloom, Broadley, Du, Goodrich, Jurkovic, Miles, Nix,
+  Lin, Parikh, Rein, Sato, Wijk, Ziegler, Barnes, and
+  Chan}]{kwa2025measuringaiabilitycomplete}
+Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin, Sami
+  Jawhar, Megan Kinniment, Nate Rush, Sydney~Von Arx, Ryan Bloom, Thomas
+  Broadley, Haoxing Du, Brian Goodrich, Nikola Jurkovic, Luke~Harold Miles,
+  Seraphina Nix, Tao Lin, Neev Parikh, and 6 others. 2025.
+\newblock \href {https://doi.org/10.52202/085713-3086} {Measuring {AI} ability
+  to complete long software tasks}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, pages 102382--102435.
+
+\bibitem[{Luo et~al.(2026)Luo, Zhang, Zhang, Wang, Qin, Lu, Ma, He, Xie, Zhou,
+  Hu, Mi, Wang, Tan, Chen, Fung, Yuan, and Shen}]{utltabench}
+Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu,
+  Guozheng Ma, Haiying He, Yingsha Xie, Qiyang Zhou, Zixuan Hu, Hongze Mi, Yibo
+  Wang, Naiqiang Tan, Hong Chen, Yi~R. Fung, Chun Yuan, and Li~Shen. 2026.
+\newblock \href {https://proceedings.mlr.press/v306/luo26ai.html}
+  {{UltraHorizon}: Benchmarking agent capabilities in ultra long-horizon
+  scenarios}.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pages 83084--83136. PMLR.
+
+\bibitem[{McFadden(1974)}]{mcfadden_conditional_1974}
+Daniel McFadden. 1974.
+\newblock Conditional logit analysis of qualitative choice behavior.
+\newblock In Paul Zarembka, editor, \emph{Frontiers in {Econometrics}}, pages
+  105--142. Academic Press, New York.
+
+\bibitem[{Mialon et~al.(2024)Mialon, Fourrier, Swift, Wolf, LeCun, and
+  Scialom}]{mialon2023gaiabenchmarkgeneralai}
+Grégoire Mialon, Clémentine Fourrier, Craig Swift, Thomas Wolf, Yann LeCun,
+  and Thomas Scialom. 2024.
+\newblock \href {https://arxiv.org/abs/2311.12983} {{GAIA}: A benchmark for
+  general {AI} assistants}.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}.
+
+\bibitem[{Nahmias(1982)}]{nahmias1982perishable}
+Steven Nahmias. 1982.
+\newblock \href {https://doi.org/10.1287/opre.30.4.680} {Perishable inventory
+  theory: A review}.
+\newblock \emph{Operations Research}, 30(4):680--708.
+
+\bibitem[{Nakanishi and Cooper(1974)}]{nakanishi1974mci}
+Masao Nakanishi and Lee~G. Cooper. 1974.
+\newblock \href {https://doi.org/10.1177/002224377401100309} {Parameter
+  estimation for a multiplicative competitive interaction model---least squares
+  approach}.
+\newblock \emph{Journal of Marketing Research}, 11(3):303--311.
+
+\bibitem[{Pan et~al.(2026)Pan, Lian, Shi, Li, Xue, Xie, Zhang, and
+  Xing}]{pan2026businessarenabenchmarkingllm}
+Yijun Pan, Yukun Lian, Kunyu Shi, Junbo Li, Hongwei Xue, Sicong Xie, Guannan
+  Zhang, and Xiaoying Xing. 2026.
+\newblock \href {https://arxiv.org/abs/2608.08621} {Business arena:
+  Benchmarking llm agents in a realistic marketplace}.
+\newblock \emph{Preprint}, arXiv:2608.08621.
+
+\bibitem[{Phillips(2021)}]{phillips2021pricing}
+Robert~L. Phillips. 2021.
+\newblock \href {https://doi.org/10.1515/9781503614260} {\emph{Pricing and
+  Revenue Optimization}}, 2nd edition.
+\newblock Stanford University Press.
+
+\bibitem[{Sahoo et~al.(2016)Sahoo, Dellarocas, and
+  Srinivasan}]{sahoo2016reviewreturns}
+Nachiketa Sahoo, Chrysanthos Dellarocas, and Shuba Srinivasan. 2016.
+\newblock The impact of online product reviews on product returns.
+\newblock Working Paper 16-101, Marketing Science Institute.
+
+\bibitem[{Shi et~al.(2026)Shi, Tao, Jin, Kang, Dou, Zhu, Pan, Fu, Wang, Li,
+  Cheng, Weng, and Huo}]{shi2026merchantbenchbenchmarkingllmagents}
+Qiming Shi, Yulong Tao, Linbo Jin, Zhaolu Kang, Yibo Dou, Jiawen Zhu, Tianjun
+  Pan, Shaokang Fu, Chengyu Wang, Siyue Li, Yaping Cheng, Di~Weng, and Chengfu
+  Huo. 2026.
+\newblock \href {https://arxiv.org/abs/2607.28956} {Merchantbench: Benchmarking
+  llm agents for long-term coherence in e-commerce operations}.
+\newblock \emph{Preprint}, arXiv:2607.28956.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Gopinath, Narasimhan, and
+  Yao}]{reflection}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu
+  Yao. 2023.
+\newblock \href {https://arxiv.org/abs/2303.11366} {Reflexion: Language agents
+  with verbal reinforcement learning}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[{Silver et~al.(2017)Silver, Pyke, and Thomas}]{silver2017inventory}
+Edward~A. Silver, David~F. Pyke, and Douglas~J. Thomas. 2017.
+\newblock \href {https://doi.org/10.1201/9781315374406} {\emph{Inventory and
+  Production Management in Supply Chains}}, 4th edition.
+\newblock CRC Press.
+
+\bibitem[{Sugiura et~al.(2026)Sugiura, Hattori, Araragi, Ogawa, Onose, Makino,
+  Usuki, and Ishida}]{sugiura2026coffeebenchbenchmarkinglonghorizonllm}
+Issa Sugiura, Daichi Hattori, Kazuo Araragi, Keita Ogawa, Shota Onose, Taro
+  Makino, Teppei Usuki, and Takashi Ishida. 2026.
+\newblock \href {https://arxiv.org/abs/2606.16613} {Coffeebench: Benchmarking
+  long-horizon llm agents in heterogeneous multi-agent economies}.
+\newblock \emph{Preprint}, arXiv:2606.16613.
+
+\bibitem[{Xia et~al.(2023)Xia, Arian, Narayanamoorthy, and
+  Mabry}]{xia2023retailsynth}
+Yu~Xia, Ali Arian, Sriram Narayanamoorthy, and Joshua Mabry. 2023.
+\newblock \href {https://arxiv.org/abs/2312.14095} {{RetailSynth}: Synthetic
+  data generation for retail {AI} systems evaluation}.
+\newblock \emph{Preprint}, arXiv:2312.14095.
+
+\bibitem[{Xu et~al.(2025)Xu, Song, Li, Tang, Jain, Bao, Wang, Zhou, Guo, Cao,
+  Yang, Lu, Martin, Su, Maben, Mehta, Chi, Jang, Xie, Zhou, and
+  Neubig}]{xu2024theagentcompany}
+Frank~F. Xu, Yufan Song, Boxuan Li, Yuxuan Tang, Kritanjali Jain, Mengxue Bao,
+  Zora~Z. Wang, Xuhui Zhou, Zhitong Guo, Murong Cao, Mingyang Yang, Hao~Yang
+  Lu, Amaad Martin, Zhe Su, Leander Maben, Raj Mehta, Wayne Chi, Lawrence Jang,
+  Yiqing Xie, and 2 others. 2025.
+\newblock \href
+  {https://proceedings.neurips.cc/paper_files/paper/2025/hash/0d744742f6fac4d1134c019b7cef3c8a-Abstract-Datasets_and_Benchmarks_Track.html}
+  {{TheAgentCompany}: Benchmarking {LLM} agents on consequential real world
+  tasks}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38.
+
+\bibitem[{Yao et~al.(2022)Yao, Chen, Yang, and
+  Narasimhan}]{3webshopscalablerealworldweb}
+Shunyu Yao, Howard Chen, John Yang, and Karthik Narasimhan. 2022.
+\newblock \href {https://arxiv.org/abs/2207.01206} {{WebShop}: Towards scalable
+  real-world web interaction with grounded language agents}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35.
+
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao}]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao. 2023.
+\newblock \href {https://arxiv.org/abs/2210.03629} {{ReAct}: Synergizing
+  reasoning and acting in language models}.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}.
+
+\bibitem[{Zhao et~al.(2025)Zhao, Xie, Chen, and
+  Sun}]{aimbenchevaluatingdecisionmakingbiases}
+Xuhua Zhao, Yuxuan Xie, Caihua Chen, and Yuxiang Sun. 2025.
+\newblock \href {https://arxiv.org/abs/2508.11416} {{AIM-Bench}: Evaluating
+  decision-making biases of agentic {LLM} as inventory manager}.
+\newblock \emph{Preprint}, arXiv:2508.11416.
+
+\bibitem[{Zhou et~al.(2024)Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk,
+  Fried, Alon, and Neubig}]{webarenarea}
+Shuyan Zhou, Frank~F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar,
+  Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham
+  Neubig. 2024.
+\newblock \href {https://arxiv.org/abs/2307.13854} {{WebArena}: A realistic web
+  environment for building autonomous agents}.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}.
+
+\end{thebibliography}

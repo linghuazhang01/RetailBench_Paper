@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.16)  27 DEC 2026 17:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.16)  28 DEC 2026 16:41
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **arxiv_main.tex
 (./arxiv_main.tex
@@ -821,7 +822,14 @@ Package cleveref Info: no abbreviation of names on input line 7852.
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count365
 )
-(./arxiv_main.aux)
+(./arxiv_main.aux
+
+LaTeX Warning: Label `tab:benchmark_axes' multiply defined.
+
+
+LaTeX Warning: Label `tab:benchmark_axes@cref' multiply defined.
+
+)
 \openout1 = `arxiv_main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 89.
@@ -842,8 +850,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 89.
 LaTeX Font Info:    ... okay on input line 89.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 89.
 LaTeX Font Info:    ... okay on input line 89.
-
-(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count366
 \scratchdimen=\dimen309
@@ -952,7 +959,7 @@ LaTeX Font Info:    Trying to load font information for U+lasy on input line 90
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
 (./capter/abstract.tex) (./capter/introduction.tex
-<figures/retailbench_figure1.pdf, id=87, 495.07794pt x 187.02936pt>
+<figures/retailbench_figure1.pdf, id=107, 495.07794pt x 187.02936pt>
 File: figures/retailbench_figure1.pdf Graphic file (type pdf)
 <use figures/retailbench_figure1.pdf>
 Package pdftex.def Info: figures/retailbench_figure1.pdf  used on input line 3.
@@ -972,61 +979,86 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 (./table/benchmark_comparison.tex)
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-06.
+27.
 
 (/Users/linghuazhang/Library/texmf/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [2 <./figures/retailbench_figure1.pdf>]) (./capter/related_work.tex
-<figures/retailbench_interaction.pdf, id=210, 456.74641pt x 118.4425pt>
+)
+
+LaTeX Warning: Reference ` sec:component_results' on page 1 undefined on input 
+line 146.
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 140--147
+\T1/ptm/m/n/10.95 (+20) making as two re-cur-ring weak-nesses (Sec-
+ []
+
+) (./capter/related_work.tex
+<figures/retailbench_interaction.pdf, id=206, 456.74641pt x 118.4425pt>
 File: figures/retailbench_interaction.pdf Graphic file (type pdf)
 <use figures/retailbench_interaction.pdf>
 Package pdftex.def Info: figures/retailbench_interaction.pdf  used on input lin
 e 3.
 (pdftex.def)             Requested size: 446.13727pt x 115.69693pt.
-) [3]
-(./capter/environment_construction.tex [4 <./figures/retailbench_interaction.pd
-f>]
-Underfull \hbox (badness 1552) in paragraph at lines 89--102
-\T1/ptm/m/n/10.95 (+20) In Equa-tion [][]3[][], $\OML/cmm/m/it/10.95 G[]=\OT1/c
-mr/m/n/10.95 (1 + \OML/cmm/m/it/10.95 G[]\OT1/cmr/m/n/10.95 )$ \T1/ptm/m/n/10.9
-5 (+20) mea-sures the
- []
 
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 19
-3.
-(/Users/linghuazhang/Library/texmf/tex/latex/inconsolata/t1zi4.fd
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2 <./figures/retailbench_figure1.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3 <./figures/retailbench_interaction.pdf>]) (./capter/environment_constructio
+n.tex
+[4]
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 11
+8.
+ (/Users/linghuazhang/Library/texmf/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 193.
+(Font)              scaled to size 10.95pt on input line 118.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [5] [6{/Users/linghuazhang/Library/texmf/fonts/enc/dvips/inconsolata/i4-t1-0.e
-nc}])
-[7] (./capter/evaluation_protocol.tex) (./capter/experiment.tex
-(./table/aggregate_main_results.tex)
 
-LaTeX Warning: Reference `tab:scaffold_comparison' on page 8 undefined on input
- line 32.
+Underfull \hbox (badness 1048) in paragraph at lines 166--174
+\T1/ptm/m/n/10.95 (+20) level com-po-nents with equal weights, $\OML/cmm/m/it/1
+0.95 S[] \OT1/cmr/m/n/10.95 =
+ []
 
-<figures/four_stage_scores.pdf, id=435, 455.78279pt x 138.5175pt>
+[5{/Users/linghuazhang/Library/texmf/fonts/enc/dvips/inconsolata/i4-t1-0.enc}])
+(./capter/evaluation_protocol.tex) (./capter/experiment.tex
+(./table/aggregate_main_results.tex
+Overfull \hbox (26.80104pt too wide) in paragraph at lines 5--21
+ [][] 
+ []
+
+)
+<figures/four_stage_scores.pdf, id=442, 455.78279pt x 138.5175pt>
 File: figures/four_stage_scores.pdf Graphic file (type pdf)
 <use figures/four_stage_scores.pdf>
-Package pdftex.def Info: figures/four_stage_scores.pdf  used on input line 50.
+Package pdftex.def Info: figures/four_stage_scores.pdf  used on input line 39.
 (pdftex.def)             Requested size: 455.24411pt x 138.35228pt.
-[8]) (./capter/analysis.tex
-<figures/decision_components.pdf, id=454, 218.9781pt x 158.99399pt>
-File: figures/decision_components.pdf Graphic file (type pdf)
-<use figures/decision_components.pdf>
-Package pdftex.def Info: figures/decision_components.pdf  used on input line 17
-.
-(pdftex.def)             Requested size: 219.08614pt x 159.07849pt.
- [9 <./figures/four_stage_scores.pdf>] [10 <./figures/decision_components.pdf>]
-) (./capter/conclusion.tex)
-(./capter/code_availability.tex) (./capter/limitations.tex) [11]
-(./arxiv_main.bbl
+ [6]) (./capter/analysis.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 19--43
+ []\T1/ptm/b/n/10.95 (+20) Supplier se-lec-tion.[] \T1/ptm/m/n/10.95 (+20) LLM 
+agents place only
+ []
+
+[7 <./figures/four_stage_scores.pdf>] [8]) (./capter/conclusion.tex)
+(./capter/limitations.tex) (./capter/code_availability.tex) (./arxiv_main.bbl
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 10.0pt on input line 7.
 
@@ -1047,48 +1079,197 @@ d: 2025-
  []
 
 
-Underfull \hbox (badness 1533) in paragraph at lines 82--89
+Underfull \hbox (badness 1533) in paragraph at lines 68--75
 \T1/ptm/m/n/10 (+20) Wu, Bowei Zhang, Chao-fan Lin, Chen Dong,
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 170--176
+[9]
+Underfull \hbox (badness 10000) in paragraph at lines 150--156
 [][]$\T1/zi4/m/n/10 https : / / www . chicagobooth . edu / research /
  []
 
 
-Underfull \hbox (badness 4072) in paragraph at lines 170--176
+Underfull \hbox (badness 4072) in paragraph at lines 150--156
 \T1/zi4/m/n/10 kilts / research-[]data / dominicks$[][]\T1/ptm/m/n/10 (+20) .  
 Ac-cessed:
  []
 
 
-Underfull \hbox (badness 1337) in paragraph at lines 181--189
+Underfull \hbox (badness 1337) in paragraph at lines 161--169
 \T1/ptm/m/n/10 (+20) Bloom, Thomas Broadley, Haox-ing Du, Brian
  []
 
-[12]) (./capter/appendix_a.tex [13]
+[10]) (./capter/appendix_a.tex (./table/benchmark_comparison.tex)
+Underfull \hbox (badness 3679) in paragraph at lines 40--46
+\T1/ptm/m/n/10.95 (+20) Item-level de-mand pa-ram-e-ters are es-ti-mated
+ []
+
+
+Overfull \hbox (33.11194pt too wide) detected at line 53
+[][][][][][]
+ []
+
+
+Underfull \hbox (badness 6220) in paragraph at lines 134--138
+\T1/ptm/m/n/10.95 (+20) Let $\OML/cmm/m/it/10.95 w[] \OT1/cmr/m/n/10.95 = \OML/
+cmm/m/it/10.95 A[]= [][] A[]$ \T1/ptm/m/n/10.95 (+20) and $\OML/cmm/m/it/10.95 
+v[] \OT1/cmr/m/n/10.95 =
+ []
+
+
+Underfull \vbox (badness 3849) has occurred while \output is active []
+
+
+Underfull \vbox (badness 3849) has occurred while \output is active []
+
+ [11]
+Underfull \hbox (badness 1253) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) the 480 SKU--supplier se-ries fol-low supplier-
+ []
+
+
+Underfull \hbox (badness 1796) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) Each or-der locks in unit cost $\OML/cmm/m/it/10.95 c[]
+$ \T1/ptm/m/n/10.95 (+20) and batch
+ []
+
+
+Overfull \hbox (4.41663pt too wide) in paragraph at lines 167--193
+\OMS/cmsy/m/n/10.95 f\OT1/cmr/m/n/10.95 (1\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10
+.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 30)\OML/cmm/m/it/10.95 ; \OT1/cmr/
+m/n/10.95 (2\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1
+/cmr/m/n/10.95 15)\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 (3\OML/cmm/m/it/10.9
+5 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 10)\OML/cmm/m/i
+t/10.95 ; \OT1/cmr/m/n/10.95 (4\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 0\OML/c
+mm/m/it/10.95 :\OT1/cmr/m/n/10.95 05)\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 (
+5\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10
+.95 02)\OMS/cmsy/m/n/10.95 g$\T1/ptm/m/n/10.95 (-20) :
+ []
+
+
+Underfull \hbox (badness 4205) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) re-stock-ing. In-de-pen-dently, each sold unit
+ []
+
+
+Underfull \hbox (badness 2310) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) gen-er-ates a 1--5 star rat-ing with prob-a-bil-ity
+ []
+
+
+Underfull \hbox (badness 3907) in paragraph at lines 167--193
+\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 05$ \T1/ptm/m/n/10.
+95 (+20) from the ex-po-nen-tially tilted J-shaped
+ []
+
+
+Underfull \hbox (badness 3460) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) dis-tri-bu-tion $\OML/cmm/m/it/10.95 P\OT1/cmr/m/n/10.9
+5 (\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = \OML/cmm/m/it/10.95 m\OT1/cmr/m
+/n/10.95 ) \OMS/cmsy/m/n/10.95 / \OML/cmm/m/it/10.95 p[]\OT1/cmr/m/n/10.95 (\OM
+L/cmm/m/it/10.95 m\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 e[]$\T1/ptm/m/n/10.95
+ (+20) ,
+ []
+
+
+Underfull \hbox (badness 1033) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) where $\OML/cmm/m/it/10.95 p[] \OT1/cmr/m/n/10.95 = (0\
+OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 21\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.
+95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 09\OML/cmm/m/it/10.95 ; \OT1/cmr/m/
+n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 06\OML/cmm/m/it/10.95 ; \OT1/c
+mr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 14\OML/cmm/m/it/10.95 ; \
+OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 50)$ \T1/ptm/m/n/10.
+95 (+20) and
+ []
+
+
+Underfull \hbox (badness 2221) in paragraph at lines 167--193
+\OML/cmm/m/it/10.95 ^^U[] \OMS/cmsy/m/n/10.95 2 \OT1/cmr/m/n/10.95 [\OMS/cmsy/m
+/n/10.95 ^^@\OT1/cmr/m/n/10.95 10\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 10]$ 
+\T1/ptm/m/n/10.95 (+20) is found by bi-sec-tion (50
+ []
+
+
+Underfull \hbox (badness 5077) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) steps, tol. $\OT1/cmr/m/n/10.95 10[]$\T1/ptm/m/n/10.95 
+(+20) ) to ap-prox-i-mate mean $\OML/cmm/m/it/10.95 ^^R[]$\T1/ptm/m/n/10.95 (+2
+0) .
+ []
+
+
+Underfull \hbox (badness 4193) in paragraph at lines 167--193
+\T1/ptm/m/n/10.95 (+20) The cat-e-gory sales map-ping $\OML/cmm/m/it/10.95 f[]$
+ \T1/ptm/m/n/10.95 (+20) in Equa-
+ []
+
+[12]
+Underfull \vbox (badness 3449) has occurred while \output is active []
+
+
+Underfull \vbox (badness 3449) has occurred while \output is active []
+
+
+Underfull \hbox (badness 2088) in paragraph at lines 224--233
+[][]\T1/ptm/m/n/10.95 (+20) 2022[][])) are syn-the-sized of-fline by DeepSeek-
+ []
+
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 57.
+(Font)              scaled to size 7.0pt on input line 258.
+LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
+(Font)              scaled to size 7.0pt on input line 258.
+
+Underfull \hbox (badness 2142) in paragraph at lines 258--258
+\T1/zi4/m/n/7 {"STAR": {star}, "CATEGORY": "{category}", "EMOTION":
+ []
+
 ) (./capter/appendix_b.tex
-Underfull \hbox (badness 10000) in paragraph at lines 67--1
- []\T1/ptm/b/n/10.95 (+20) Generated re-views and news.[] \T1/ptm/m/n/10.95 (+2
-0) DeepSeek-
+Underfull \vbox (badness 2293) has occurred while \output is active []
+
+
+Underfull \vbox (badness 2293) has occurred while \output is active []
+
+ [13]
+Overfull \hbox (20.65779pt too wide) detected at line 34
+[][][][][][]
  []
 
 
-Underfull \hbox (badness 1117) in paragraph at lines 67--1
-\T1/ptm/m/n/10.95 (+20) cat-e-gory, a star rat-ing, and an as-pect (price,
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+)
+(./capter/appendix_c.tex [14] (./table/scaffold_results.tex)
+<figures/decision_components.pdf, id=762, 218.9781pt x 158.99399pt>
+File: figures/decision_components.pdf Graphic file (type pdf)
+<use figures/decision_components.pdf>
+Package pdftex.def Info: figures/decision_components.pdf  used on input line 8.
+
+(pdftex.def)             Requested size: 219.08614pt x 159.07849pt.
+
+Underfull \vbox (badness 2913) has occurred while \output is active []
+
+
+Underfull \vbox (badness 2913) has occurred while \output is active []
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 95--119
+ []\T1/ptm/b/n/10.95 (+20) Sourcing ($\OML/cmm/m/it/10.95 S[]$\T1/ptm/b/n/10.95
+ (+20) ) and re-con-structed pric-ing
  []
 
-
-Underfull \hbox (badness 1622) in paragraph at lines 5--6
- []\T1/ptm/b/n/10.95 (+20) OR-Composite.[] \T1/ptm/m/n/10.95 (+20) OR-Composite
- ob-serves the
+[15 <./figures/decision_components.pdf>]) (./capter/appendix_d.tex
+Overfull \hbox (2.97765pt too wide) in paragraph at lines 8--27
+ [][] 
  []
 
-[14]) (./capter/appendix_c.tex) (./capter/appendix_d.tex) [15]
-(./arxiv_main.aux)
+) (./capter/appendix_e.tex [16]
+Underfull \hbox (badness 5431) in paragraph at lines 52--58
+ []\T1/ptm/b/n/10.95 (+20) Logged prompts and scaf-fold dif-fer-ences.[]
+ []
+
+) [17] [18] (./arxiv_main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1097,40 +1278,49 @@ L3 programming layer <2026-01-19>
 
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `arxiv_main.out' has not changed.
-(rerunfilecheck)             Checksum: F84C99992C38FDB4D490067C5961E96A;2929.
+(rerunfilecheck)             Checksum: C1B4FCB6216F814A8BAEC4878371E75C;4497.
  ) 
 Here is how much of TeX's memory you used:
- 28761 strings out of 467525
- 534486 string characters out of 5418982
- 1018321 words of memory out of 5000000
- 56628 multiletter control sequences out of 15000+600000
- 693385 words of font info for 354 fonts, out of 8000000 for 9000
+ 28891 strings out of 467525
+ 536452 string characters out of 5418982
+ 1028321 words of memory out of 5000000
+ 56692 multiletter control sequences out of 15000+600000
+ 700567 words of font info for 387 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,12n,94p,1741b,645s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,94p,1581b,669s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/linghuazhang/Library/texmf/fonts/type1/public/inconsolata/Inconsolata
--zi4r.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-ex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
-i10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
-6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.
-pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pf
-b></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></u
-sr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/
-local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/loc
-al/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/
-texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/t
-exlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/tex
-live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/linghuazh
-ang/Library/texmf/fonts/type1/urw/helvetic/uhvb8a.pfb></Users/linghuazhang/Libr
-ary/texmf/fonts/type1/urw/times/utmb8a.pfb></Users/linghuazhang/Library/texmf/f
-onts/type1/urw/times/utmr8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/
-urw/times/utmri8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/urw/zapfdi
-ng/uzdr.pfb>
-Output written on arxiv_main.pdf (15 pages, 631235 bytes).
+-zi4b.pfb></Users/linghuazhang/Library/texmf/fonts/type1/public/inconsolata/Inc
+onsolata-zi4r.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr1
+0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.p
+fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/loc
+al/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local
+/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/lingh
+uazhang/Library/texmf/fonts/type1/urw/helvetic/uhvb8a.pfb></Users/linghuazhang/
+Library/texmf/fonts/type1/urw/times/utmb8a.pfb></Users/linghuazhang/Library/tex
+mf/fonts/type1/urw/times/utmr8a.pfb></Users/linghuazhang/Library/texmf/fonts/ty
+pe1/urw/times/utmri8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/urw/za
+pfding/uzdr.pfb>
+Output written on arxiv_main.pdf (18 pages, 740961 bytes).
 PDF statistics:
- 850 PDF objects out of 1000 (max. 8388607)
- 749 compressed objects within 8 object streams
- 132 named destinations out of 1000 (max. 500000)
- 61121 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 957 PDF objects out of 1000 (max. 8388607)
+ 839 compressed objects within 9 object streams
+ 147 named destinations out of 1000 (max. 500000)
+ 69353 words of extra memory for PDF output out of 74296 (max. 10000000)
 

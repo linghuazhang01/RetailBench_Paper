@@ -1,104 +1,125 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/retailbench_figure1.pdf}
-\caption{\textbf{Comparison of RetailBench with existing business benchmarks.}
-(a)~Existing benchmarks model simplified demand from product price alone, whereas RetailBench models data-grounded demand shaped jointly by price, category-level substitution, customer reviews, and market news.
-(b)~Existing benchmarks evaluate only final outcomes, leaving it unclear whether failures stem from missed evidence or poor decisions.
-RetailBench evaluates four decision-making stages and identifies short-horizon decision and poor quantitative calibration as recurring weaknesses behind poor decisions.}
+\caption{\textbf{Comparison of RetailBench with existing
+business benchmarks.}
+(a)~Existing benchmarks often simplify demand dynamics,
+whereas RetailBench models demand using real-world
+transactions and captures the joint effects of pricing,
+within-category demand interactions, customer ratings,
+and market news.
+(b)~Aggregate outcomes alone obscure whether agents overlook
+critical evidence or fail to act on it.
+RetailBench evaluates four stages of decision-making and
+identifies short-sighted decision-making and poor quantitative
+calibration as two recurring weaknesses.}
 \label{fig:motivation}
 \end{figure*}
 
-Large language model (LLM) agents have attracted growing interest
-for their potential to autonomously manage long-horizon business
-operations across startups, corporate finance, supply chains,
-and retail~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking,sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents,fan2026ecommercebenchevaluatingllm}.
-Unlike tasks that end once a single goal is achieved, sustained
-business management requires agents to coordinate interdependent
-decisions under financial and operational constraints.
+Large language model (LLM) agents have attracted growing
+interest for their potential to autonomously manage
+long-horizon business operations across startups, corporate
+finance, supply chains, and
+retail~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
+he2026ycbench,chen2026ceobenchagentsplaylong,
+han2026llmagentscfosbenchmarking,
+sugiura2026coffeebenchbenchmarkinglonghorizonllm,
+shi2026merchantbenchbenchmarkingllmagents,
+fan2026ecommercebenchevaluatingllm}.
+Sustaining a business requires agents to coordinate
+interdependent decisions under financial and operational
+constraints.
 The consequences of these decisions often take time to emerge.
-For example, purchasing cheaper products may ease immediate
-financial pressure, but lower product quality can hurt customer
-satisfaction and reduce future sales.
-Over time, early mistakes can accumulate and leave agents with
-fewer opportunities to recover.
-Understanding why agents struggle to sustain a business therefore
-requires looking beyond survival and profitability to determine
-whether they overlook critical information or fail to translate
-available evidence into sound decisions.
+For example, choosing a cheaper supplier may reduce immediate
+procurement costs, but lower product quality can hurt customer
+ratings and reduce future sales.
+Over time, early mistakes can accumulate and leave agents
+with fewer opportunities to recover.
+Evaluating such agents therefore requires realistic modeling
+of how decisions shape future business conditions and a
+systematic assessment of how agents make these decisions.
 
-Existing benchmarks offer limited insight into this question
+Existing benchmarks fall short in both respects
 (\cref{fig:motivation}).
-Several business benchmarks rely on synthetic demand models
-that account for each product's own price but omit substitution
-among competing products~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,sugiura2026coffeebenchbenchmarkinglonghorizonllm}.
-In real retail markets, customer demand depends jointly on
-seasonality, relative prices, customer ratings, and external
-market events.
-These factors create dependencies among pricing, sourcing,
-and replenishment decisions that simplified demand models
-fail to capture.
-Most business benchmarks also evaluate agents primarily through
-aggregate outcomes such as final net worth and
-survival~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking,sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents}.
-Such outcomes reveal little about where decisions go wrong.
+In retail, demand is jointly shaped by seasonality,
+within-category demand interactions, pricing, supplier
+selection, and customer ratings.
+However, several business benchmarks rely on synthetic demand
+models that account for each product's own price but omit
+substitution among competing
+products~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
+sugiura2026coffeebenchbenchmarkinglonghorizonllm}.
+Inventory management benchmarks similarly overlook how
+pricing and customer feedback influence
+demand~\citep{aimbenchevaluatingdecisionmakingbiases,
+baek2026aiagentsinventorycontrol,
+deb2026stocktakemeasuringgapperception}.
+These simplifications limit the joint evaluation of pricing,
+supplier selection, and replenishment decisions.
+Most business benchmarks also evaluate agents primarily
+through aggregate outcomes such as final net worth and
+survival~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
+he2026ycbench,chen2026ceobenchagentsplaylong,
+han2026llmagentscfosbenchmarking,
+sugiura2026coffeebenchbenchmarkinglonghorizonllm,
+shi2026merchantbenchbenchmarkingllmagents}.
+Such outcomes reveal little about where agents fail.
 For example, an agent may incur similar losses by overlooking
 declining inventory or by misjudging order quantities despite
-having reviewed both inventory and sales records.
-Recent inventory benchmarks provide a more fine-grained
-evaluation of individual replenishment decisions through
-comparisons with operations research
-policies~\citep{aimbenchevaluatingdecisionmakingbiases,baek2026aiagentsinventorycontrol,deb2026stocktakemeasuringgapperception}.
-However, their demand models ignore the effects of retail
-prices and customer feedback on product quality, limiting
-the joint evaluation of sourcing, pricing, and replenishment
-decisions.
+reviewing both inventory and sales records.
+Although recent inventory benchmarks provide finer-grained
+evaluation through comparisons with operations research
+policies, their assessments focus primarily on replenishment
+decisions~\citep{aimbenchevaluatingdecisionmakingbiases,
+baek2026aiagentsinventorycontrol,
+deb2026stocktakemeasuringgapperception}.
 
-To address these limitations, we introduce RetailBench, a
-benchmark grounded in real-world transaction data that captures
-the interactions among supermarket management decisions and
-evaluates agents throughout the decision-making process
+To address these limitations, we introduce RetailBench,
+a long-horizon supermarket management benchmark grounded
+in real-world transaction data
 (\cref{fig:interaction}).
-Agents manage 96 perishable products across 19 categories in
-a partially observable environment for up to 180 trading days.
-To model customer demand, we fit a nested discrete-choice model
-to real-world supermarket transactions~\citep{DominicksDataset},
-capturing product-specific seasonality, price elasticity, and
-within-category substitution.
-RetailBench integrates these demand dynamics with multiple
-suppliers, perishable inventory, customer reviews, and market
-news, allowing current decisions to shape future operating
-conditions through changes in inventory and customer feedback.
-To identify where agents struggle in this process, we evaluate
-their trajectories across four dimensions, covering product
-monitoring, evidence collection, decision quality, and anomaly
-response.
-Two rule-based reference policies provide a basis for comparing
-agents' decision-making capabilities.
-OR-Composite, an operations research policy, operates under
-the same information constraints as the agents, while the
-privileged heuristic has additional access to hidden simulator
-states.
+Agents manage 96 perishable products across 19 categories
+in a partially observable environment for up to 180 trading
+days.
+We fit a demand model to real-world supermarket
+transactions~\citep{DominicksDataset}, capturing
+product-specific seasonality, price sensitivity, and
+within-category demand interactions.
+Pricing directly affects current demand, while supplier
+selection influences future demand through customer ratings.
+Agents must account for these demand dynamics when balancing
+replenishment needs against cash constraints, delivery
+delays, and product perishability.
+To identify where agents struggle, RetailBench evaluates
+four stages of decision-making, covering product monitoring,
+evidence collection, decision quality, and stockout response.
+Two rule-based reference policies provide complementary
+points of comparison.
+OR-Composite combines operations research methods under
+the same information constraints as the agents, while
+the privileged heuristic additionally accesses hidden
+simulator states.
 
-Our evaluation of seven LLMs across three agent scaffolds and
-57 rollouts reveals that current agents struggle to sustain
-long-term business operations
+Our evaluation of seven LLMs across three agent scaffolds
+and 57 rollouts reveals substantial difficulties in
+sustaining long-term business operations
 (\cref{tab:aggregate_main_results}).
-Even the strongest agent, GPT-5.5, attains only 22.7\% of
-OR-Composite's mean final net worth under identical information
-constraints.
-Process-level evaluation identifies a key difficulty in
-translating available evidence into effective business decisions
-(\cref{fig:motivation}).
-Despite near-perfect scores in product monitoring and evidence
-collection, GPT-5.5 substantially trails OR-Composite in
-decision quality and anomaly response.
-Further analysis reveals two recurring weaknesses in agents'
-decisions, namely short-horizon decision and poor quantitative calibration.
-The former is evident in supplier selection, where agents favor
-short-term cost savings at the expense of long-term product quality.
-The latter is reflected in their difficulty in determining
-appropriate replenishment quantities based on historical sales,
-inventory levels, and supplier lead times.
+Even the strongest agent, GPT-5.5, attains only 22.7\%
+of OR-Composite's mean final net worth under identical
+information constraints.
+Process-level evaluation reveals that the performance gap
+emerges primarily after evidence collection.
+Despite near-perfect scores in product monitoring and
+evidence collection, GPT-5.5 substantially trails
+OR-Composite in decision quality and stockout response.
+Further analysis identifies two recurring weaknesses in
+agents' ability to translate evidence into effective decisions.
+\textbf{Poor quantitative calibration} leads to inappropriate
+order quantities that threaten early survival.
+\textbf{Short-sighted decision-making} manifests in a
+preference for the cheapest supplier, which erodes long-term
+profitability through declining customer ratings and
+subsequent demand.
 
 \input{table/benchmark_comparison}
 
@@ -107,18 +128,20 @@ Our contributions are threefold.
     \item We introduce RetailBench, a long-horizon supermarket
     management benchmark grounded in real-world transaction
     data that captures the interactions among pricing,
-    inventory management, supplier quality, and customer
-    feedback
+    supplier selection, replenishment, and customer feedback
     (\cref{sec:simulator,sec:interaction}).
 
-    \item A four-stage evaluation framework and two reference policies
-    with different levels of information access help pinpoint
-    where agents struggle in the decision-making process.
+    \item We develop a four-stage evaluation framework with
+    two rule-based reference policies under different
+    information constraints to pinpoint where agents
+    struggle in the decision-making process
     (\cref{sec:four_stage_setup}).
 
     \item Our evaluation of seven LLMs reveals a persistent
-    gap between evidence collection and effective decision-making
-    and identifies short-horizon decision and poor quantitative
-    calibration as two recurring weaknesses in business decisions
-    (\cref{sec:performance,sec:stage_diagnosis,sec:component_results,sec:recovery}).
+    gap between evidence collection and effective
+    decision-making, highlighting poor quantitative
+    calibration and short-sighted decision-making as two
+    recurring weaknesses
+    (\cref{sec:performance,sec:stage_diagnosis,
+    sec:component_results,sec:recovery}).
 \end{itemize}

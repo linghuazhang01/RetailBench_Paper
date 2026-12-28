@@ -1,15 +1,14 @@
-We present RetailBench, a supermarket management benchmark grounded in
-real-world sales data that links long-horizon store outcomes to the
-operational decisions behind them.
-By pairing a partially observable retail simulator with two reference
-policies, RetailBench evaluates agent trajectories across product
-monitoring, evidence collection, decision quality, and anomaly response.
-Across 57 rollouts of seven LLMs, only six reach day~180, and the
-strongest agent attains less than a quarter of the net worth of
-OR-Composite under identical information constraints.
-Process-level analysis shows that most agents retrieve the relevant
-records effectively, yet they favor the cheapest suppliers, order too
-little, and leave most actionable stockouts without an adequate order.
-Closing this gap between evidence and decisions, for example by training
-agents on order-level feedback from the simulator, is a promising
-direction for future work.
+RetailBench links long-horizon supermarket outcomes to daily operational
+decisions through a transaction-grounded simulator, a partially
+observable tool interface, and a four-stage diagnostic protocol anchored
+by two reference policies.
+Across 57 rollouts of seven LLMs, only six survive all 180 days, and
+GPT-5.5 attains just 22.7\% of OR-Composite's mean final net worth
+using the same observable store records.
+Trajectory auditing shows that most models monitor sold items and
+collect required records reliably, yet falter when translating evidence
+into actions: miscalibrated order quantities govern early survival,
+while cheapest-quote sourcing erodes long-horizon net worth through
+rating-mediated demand losses.
+Future work can test whether process-level training and explicit
+forecasting tools narrow this execution gap.

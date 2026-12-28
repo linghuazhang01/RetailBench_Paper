@@ -1,0 +1,19 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/retailbench_interaction.pdf}
+\caption{\textbf{Interaction between agent and store.} The agent reads store records through read-only tools, processes them with analysis tools, and changes the store only through business actions. Latent demand and supplier quality stay hidden from the agent.}
+\label{fig:interaction}
+\end{figure*}
+
+\paragraph{Long-horizon agent benchmarks.}
+Interactive benchmarks evaluate LLM agents across web navigation~\citep{3webshopscalablerealworldweb,webarenarea}, software engineering~\citep{swe-bench}, general assistance~\citep{mialon2023gaiabenchmarkgeneralai}, and workplace tasks~\citep{xu2024theagentcompany}, recently scaling to extended horizons and hundreds of tool calls~\citep{kwa2025measuringaiabilitycomplete,utltabench}.
+Whereas most episodic benchmarks terminate once a single goal is reached, sustained retail management carries irreversible state transitions across cash, inventory, and reputation, requiring diagnosis of how daily errors compound over time.
+
+\paragraph{Business operation benchmarks.}
+Recent benchmarks evaluate long-horizon management across vending machines, startups, corporate finance, coffee shops, and e-commerce~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,he2026ycbench,chen2026ceobenchagentsplaylong,han2026llmagentscfosbenchmarking,sugiura2026coffeebenchbenchmarkinglonghorizonllm,shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm} (Table~\ref{tab:benchmark_axes} in Appendix~\ref{appendix:simulator}).
+Synthetic-demand environments omit real transaction calibration, within-category demand interactions, and rating feedback~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,sugiura2026coffeebenchbenchmarkinglonghorizonllm}, while online retail benchmarks exclude replenishment and perishable expiration or lack transaction-fitted item-level price responses~\citep{shi2026merchantbenchbenchmarkingllmagents,pan2026businessarenabenchmarkingllm,fan2026ecommercebenchevaluatingllm}.
+Evaluations also rely mainly on final survival, net worth, or isolated sub-task scores~\citep{he2026ycbench,han2026llmagentscfosbenchmarking,chen2026ceobenchagentsplaylong}, whereas RetailBench audits monitoring, evidence collection, decision quality, and anomaly response under transaction-grounded endogenous demand.
+
+\paragraph{Inventory decision benchmarks.}
+Classical inventory control balances stockout risk, holding cost, and perishable waste via reorder-point policies~\citep{silver2017inventory,nahmias1982perishable}, inspiring benchmarks that compare LLM orders against hindsight optima, operations research rules, or Bayesian oracles~\citep{aimbenchevaluatingdecisionmakingbiases,baek2026aiagentsinventorycontrol,deb2026stocktakemeasuringgapperception}.
+Demand in those settings remains exogenous to retail prices, competing products, and supplier quality, whereas RetailBench embeds observable-record and privileged reference policies in an endogenous demand loop to jointly diagnose sourcing, pricing, and replenishment.

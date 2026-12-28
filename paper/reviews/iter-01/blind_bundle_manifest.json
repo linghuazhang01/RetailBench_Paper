@@ -1,0 +1,40 @@
+{
+  "bundle": "/Users/linghuazhang/.cache/llm-paper-review-blind/95190a34843b/paper",
+  "source_pdf": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/paper/main.pdf",
+  "pdf_text": true,
+  "paper_files": [
+    "paper.pdf",
+    "paper.txt",
+    "tex/figures/decision_components.pdf",
+    "tex/figures/four_stage_scores.pdf",
+    "tex/figures/retailbench_figure1.pdf",
+    "tex/figures/retailbench_interaction.pdf",
+    "tex/main.tex",
+    "tex/sections/abstract.tex",
+    "tex/sections/analysis.tex",
+    "tex/sections/appendix_a.tex",
+    "tex/sections/appendix_b.tex",
+    "tex/sections/appendix_c.tex",
+    "tex/sections/appendix_d.tex",
+    "tex/sections/appendix_e.tex",
+    "tex/sections/code_availability.tex",
+    "tex/sections/conclusion.tex",
+    "tex/sections/environment_construction.tex",
+    "tex/sections/evaluation_protocol.tex",
+    "tex/sections/experiment.tex",
+    "tex/sections/introduction.tex",
+    "tex/sections/limitations.tex",
+    "tex/sections/related_work.tex",
+    "tex/tables/aggregate_main_results.tex",
+    "tex/tables/benchmark_comparison.tex",
+    "tex/tables/scaffold_results.tex"
+  ],
+  "prior_reviews": [],
+  "prior_reviews_left_out": [],
+  "public_literature": {
+    "anchors": 0,
+    "compare": 0,
+    "literature": 0
+  },
+  "built": "2026-12-28T15:54:07"
+}

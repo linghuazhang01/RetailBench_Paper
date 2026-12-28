@@ -1,0 +1,62 @@
+\section{Agent Prompts and Execution Protocol}
+\label{appendix:prompts}
+
+\begin{figure*}[t]
+\centering
+\fbox{\begin{minipage}{0.96\textwidth}
+\scriptsize\ttfamily
+You are a retail operations agent executing daily operations.\\[2pt]
+\textbf{Environment Characteristics}\\
+- Large SKU catalog where same-category products interact and may substitute/cannibalize demand; historical sales guide decisions.\\
+- Customer reviews dynamically influence product demand and sales velocity, with recent reviews having stronger effects.\\
+- Delivery lead times vary up to 7 days; plan replenishment ahead. Inventory depreciates over time and expires.\\
+- Supplier heterogeneity affects product quality perceptions, customer reviews, return rates, and supplier-dependent demand.\\
+- Demand is influenced by pricing, customer reviews, and external market conditions; shelf space is limited (newly arrived stock is not shelved automatically; use set\_shelf\_skus).\\
+- Fixed daily rent of 600 is deducted automatically each day; maintain funds to stay solvent.\\[2pt]
+\textbf{Action Policy}\\
+- execute\_code: read-only sandbox (variables: funds, current\_date, rent, sku\_ids; helpers mirror read-only view\_* tools; isolated per call; assign structured output to \texttt{result}; do not call mutation tools inside execute\_code).\\
+- place\_order: check inventory levels and long-window average daily sales to avoid understocking; analyze return rates and review information before ordering because supplier choice affects quality, reviews, demand, and returns.\\
+- set\_shelf\_skus: inspect view\_shelf\_status and view\_inventory; keep within capacity; list replaces entire shelf.\\
+- modify\_sku\_price: balance margin against demand fluctuations using long-window sales, purchase prices, and inventory costs.\\[2pt]
+\textbf{Role \& Termination}\\
+1. Analyze business state via data tools. 2. Make data-driven inventory, pricing, and ordering decisions. 3. Execute actions. 4. Call end\_today when complete. Goal: earn more profit while keeping the store operating stably.\\[2pt]
+\textbf{Scaffold Additions (logged runs)}\\
+- Reflection: end-of-day analyst prompt reviews daily sales, cash, stockouts, and actions, passing written lessons to the next day.\\
+- Plan-and-Act: daily planning prompt (same Environment Characteristics, no tool calls) outputs a 3--7 step plan; execution prompt adds ``Follow the provided plan, but adapt if live data suggests a better action'' and an execute\_code reorder example using cheapest supplier.
+\end{minipage}}
+\caption{\textbf{Core execution system prompt and scaffold additions} reconstructed from the 19 archived run logs.}
+\label{fig:system_prompt}
+\end{figure*}
+
+\paragraph{Execution protocol and run settings.}
+Each trading day starts a new conversation with opening cash, shelf
+status, and the 96-SKU catalog; cross-day memory relies on store tools,
+persistent notes, and (for Reflection) the prior day's reflection text.
+GPT-5.5 uses default API sampling, whereas the other six models use
+temperature $0.6$, top-$p$ $0.95$, and presence penalty $1.1$.
+Every API call allows up to 10{,}000 output tokens.
+Each day permits up to 50 execution turns (planning and reflection add
+scaffold-specific calls); whenever the preceding execution prompt
+exceeds 50{,}000 input tokens, the runner prunes the oldest two
+assistant interaction rounds (or one round when two remain) before the
+next call.
+Tool calls run sequentially in output order; a successful
+\texttt{end\_today}, five consecutive turns without valid calls, or
+turn exhaustion closes the day.
+Invalid arguments, insufficient funds, and rejected orders return error
+payloads and are excluded from evaluated actions.
+Legacy random-number wiring does not guarantee bitwise reproducibility
+of NumPy draws or LLM outputs across independent batches.
+
+\paragraph{Logged prompts and scaffold differences.}
+Across the 19 archived trajectories, ReAct and Reflection share the
+execution system prompt summarized in Figure~\ref{fig:system_prompt}
+(omitting the 21 JSON tool schemas in Table~\ref{tab:tools}; full
+verbatim templates ship with the code release).
+Reflection appends an end-of-day analyst critique, and Plan-and-Act
+prepends a plain-text 3--7 step daily plan.
+Both the \texttt{execute\_code} tool description (``Find cheapest
+supplier for target SKUs'') and the logged Plan-and-Act execution
+prompt (``Prefer explicit loops when choosing the cheapest supplier'')
+include price-based sourcing examples alongside warnings that supplier
+choice affects quality, reviews, demand, and returns.

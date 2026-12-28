@@ -1,0 +1,68 @@
+\subsection{Operational Performance}
+\label{sec:performance}
+
+\input{tables/aggregate_main_results}
+
+To evaluate whether LLM agents can sustain long-horizon operations, we
+compare all 57 LLM rollouts against both reference policies over 180
+days (Table~\ref{tab:aggregate_main_results}).
+Most LLM runs go bankrupt early, and even surviving runs trail both
+references by a wide margin.
+Only 6 of 57 LLM rollouts reach day~180, whereas OR-Composite and the
+privileged heuristic complete every seed.
+Accounting for half of those completions, GPT-5.5 finishes with a mean
+net worth of 21{,}881, below the 30{,}000 initial capital and just
+22.7\% of OR-Composite's 96{,}383 under identical information access
+(15.4\% of the privileged heuristic).
+
+At the operational level, GPT-5.5 sells 132.2k units (64.3\% of
+OR-Composite's 205.7k) and incurs higher returns (6.5\% versus 4.3\%);
+it also logs demand-truncation stockouts on 71.5\% of days versus
+41.7\% for OR-Composite (though the privileged heuristic similarly logs
+70.7\% under its six-day reorder trigger).
+
+Comparing ReAct, Reflection, and Plan-and-Act across the six
+multi-scaffold models tests whether prompting structure explains these
+failures (Table~\ref{tab:scaffold_results} in
+Appendix~\ref{appendix:evaluation}).
+Mean survival spans 95.7 days across models (43.3 to 139.0) versus only
+17.1 days across scaffolds (67.9 to 85.0), and mean stage scores $S_1$
+through $S_4$ vary by under eight percentage points across scaffolds,
+confirming that bottlenecks lie in base model decisions rather than
+scaffolding.
+
+\subsection{Stage Diagnosis}
+\label{sec:stage_diagnosis}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/four_stage_scores.pdf}
+\caption{\textbf{Performance across the four decision stages.}
+Bars show mean scores across seeds 41, 42, and 43 and all evaluated
+scaffolds per model.
+Red highlights the top-scoring LLM at each stage.
+Both reference policies attain 100\% on monitoring and evidence
+collection by construction.}
+\label{fig:four_stage_scores}
+\end{figure*}
+
+Decomposing trajectories across $S_1$ through $S_4$ locates where agent
+execution breaks down (Figure~\ref{fig:four_stage_scores}).
+Performance drops sharply between information gathering and action
+execution, averaging 75.4\% on monitoring ($S_1$) and 68.0\% on evidence
+collection ($S_2$) before falling to 42.1\% on decision quality ($S_3$)
+and 20.9\% on anomaly response ($S_4$).
+
+Cross-model comparison confirms that thorough retrieval does not
+guarantee sound decisions.
+Five of seven LLMs exceed 70\% on both $S_1$ and $S_2$, yet Kimi-K2.6
+(97.5\% on $S_2$) and GLM-5.1 (31.5\% on $S_2$, a 66.0-point gap) achieve
+nearly identical decision quality at 43.8\% and 43.3\%.
+
+Even GPT-5.5 exhibits this bottleneck, pairing near-ceiling monitoring
+(99.9\%) and evidence collection (98.6\%) with 60.9\% on decision
+quality and 31.8\% on anomaly response, trailing OR-Composite by 13.5
+and 25.1 points.
+Translating retrieved records into calibrated actions, especially after
+stockouts, remains the primary barrier examined in
+Section~\ref{sec:analysis}.
