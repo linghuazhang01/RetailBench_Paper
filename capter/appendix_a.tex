@@ -60,12 +60,11 @@ where $N_{sw}$ sums daily store traffic over week $w$.
 SKUs are filtered for negative baseline price slope ($\beta_j<0$) and
 selected per category by seasonal magnitude $|\beta^s_j|+|\beta^c_j|$
 and residual standard deviation $\sigma_j$.
-Across all 96 released SKUs, $\beta_j+\sqrt{(\beta^s_j)^2+(\beta^c_j)^2}\le -0.329<0$,
+Across all 96 released SKUs, $\beta_j+\sqrt{(\beta^s_j)^2+(\beta^c_j)^2}\le -0.328<0$,
 so seasonal terms never invert price slope.
 Daily simulation draws independent Gaussian noise
 $\epsilon_{jt}\sim\mathcal{N}(0,\sigma_j^2/25)$ and uses pre-scaled
-daily traffic ($7\times$ Store~12 daily counts stored under directory
-\texttt{15}) so weekly purchase odds act at daily order of magnitude.
+daily traffic ($7\times$ Store~12 daily counts) so weekly purchase odds act at daily order of magnitude.
 Each rollout starts on 1991-09-07 with empty inventory, empty shelves,
 uniformly initialized retail prices within historical bounds, and three
 months of pre-simulation history (1991-06-06 to 1991-09-06) in the store
@@ -76,8 +75,9 @@ database.
 
 Because Dominick's records are weekly, we evaluate the weekly demand
 specification (Equations~\ref{eq:attraction}--\ref{eq:demand} without
-ratings, news, or $7\times$ scaling) on 38 held-out stores (M-set,
-84/96 SKUs with valid observations).
+ratings, news, or $7\times$ scaling) on the 38-store M-set (84/96 SKUs
+with valid observations) under both a 50/50 store split (19 held-out
+stores) and a temporal split across all 38 stores.
 Held-out replays closely match within-category shares (KS $=0.063$),
 week-to-week log changes (KS $=0.057\text{--}0.058$), centered
 distributional shapes (KS $=0.027\text{--}0.050$), and cross-product
@@ -99,21 +99,12 @@ yields the analytical cross-price elasticity
 \label{eq:cross_elast}
 \end{equation}
 Since $\tilde\beta_{it}<0$, $\eta_{ji,t}>0$ (substitution) whenever
-$w_{it}>v_{it}/(1+G_{ct})$, and $\eta_{ji,t}<0$ (category-expansion
-spillover) otherwise.
+$w_{it}>v_{it}/(1+G_{ct})$, $\eta_{ji,t}=0$ at equality, and
+$\eta_{ji,t}<0$ (category-expansion spillover) otherwise.
 In small-attraction regimes ($G_{ct}\ll 1$) with two shelved items, the
 cubic weight $v_{it}$ amplifies the higher-attraction item's category
 expansion, producing roughly equal shares of positive and negative
 sensitivities.
-Evaluating Equation~\ref{eq:cross_elast} (noise, ratings, and news off)
-at actual observed states across seeds 41--43 confirms this pattern:
-across 17{,}118 ordered SKU-pair-days on OR-Composite trajectories,
-50.00\% have $\eta_{ji,t}>0$ (median $+0.314$) and 50.00\% have
-$\eta_{ji,t}<0$ (median $-0.273$); across 16{,}316 pair-days on
-privileged heuristic trajectories, 50.15\% are positive (median
-$+0.367$) and 49.85\% are negative (median $-0.287$).
-These opposite-sign sensitivities reflect category-expansion mechanics
-rather than consumer preference complementarity.
 
 \subsection{Simulator Mechanics, Settlement, and Corpora}
 \label{appendix:mechanics}

@@ -23,7 +23,7 @@ reveal two recurring weaknesses.
 LLM agents frequently prioritize immediate procurement savings
 over product quality.
 The cheapest quote accounts for 55.7\% of their orders,
-compared with 11.8\% for OR-Composite.
+compared with 12.8\% for OR-Composite.
 This preference coincides with a return rate more than twice
 that of OR-Composite (10.0\% versus 4.4\%).
 
@@ -49,7 +49,8 @@ loss (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation}
 in Appendix~\ref{appendix:ablation}).
 
 \paragraph{Pricing.}
-LLM agents capture 64.0\% of the reference profit defined
+Across all 57 rollouts, LLM agents achieve a mean pricing
+score of 64.0\% relative to the reference profit defined
 in Equation~\ref{eq:price}, compared with 80.5\% for
 OR-Composite and 83.7\% for the privileged heuristic.
 GLM-5.1 achieves the highest pricing score among LLMs at
@@ -60,7 +61,7 @@ undermine effective pricing.
 
 \paragraph{Order quantity.}
 LLM agents struggle to match replenishment quantities to
-anticipated demand, averaging 41.3\% on
+anticipated demand, averaging 41.3\% across all 57 rollouts on
 $S_3^{\mathrm{qty}}$ compared with 92.4\% for OR-Composite.
 Under-ordering accounts for 40.5\% of eligible order lines,
 far exceeding the 5.8\% attributed to over-ordering.
@@ -75,6 +76,7 @@ increases from 2.5\% to 17.0\% for oversized orders.
 
 Difficulties in calibrating replenishment quantities extend
 to stockout recovery.
+Across the 55 rollouts with eligible events,
 LLM agents average 20.9\% on $S_4$, compared with 57.8\%
 for OR-Composite and 85.9\% for the privileged heuristic.
 
@@ -154,7 +156,7 @@ supplier quality.
 At intermediate replenishment levels, quality-based sourcing
 extends mean survival from 138 to 180 days.
 Once replenishment is sufficient, both sourcing policies
-survive for nearly 180 days, but choosing the cheapest
+complete all 180 days, but choosing the cheapest
 supplier reduces final net worth by 87.7\%.
 Accurate replenishment thus helps sustain daily operations,
 while supplier quality becomes increasingly important for
