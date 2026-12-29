@@ -182,7 +182,7 @@ DeepSeek-V3.2~\citep{deepseekai2025deepseekv32pushingfrontieropen}
 without stating hidden numerical labels and frozen before evaluation.
 Figure~\ref{fig:synthesis_prompts} gives the exact prompt templates used
 for offline review and news synthesis, and Table~\ref{tab:tools} lists
-the 21 agent tools.
+the 22 agent tools.
 
 \begin{figure*}[t]
 \centering
@@ -239,7 +239,7 @@ Braced placeholders denote catalog entries, target attributes, and reference exe
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Tool interface.} The 13 read-only tools, 4 analysis tools, and 4 business actions exposed to every agent.}
+\caption{\textbf{Tool interface.} The 14 read-only tools, 4 analysis tools, and 4 business actions exposed to every agent.}
 \label{tab:tools}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -247,7 +247,7 @@ Braced placeholders denote catalog entries, target attributes, and reference exe
 \toprule
 Category & Tools \\
 \midrule
-Read-only & \texttt{view\_funds\_and\_date}, \texttt{view\_inventory}, \texttt{view\_shelf\_status}, \texttt{view\_sku\_prices}, \texttt{view\_sku\_inventory\_cost}, \texttt{view\_sales\_profit\_history}, \texttt{view\_current\_date\_supplier\_prices}, \texttt{view\_supplier\_price\_history}, \texttt{view\_sku\_avg\_ratings}, \texttt{view\_supplier\_returns\_avg\_rate}, \texttt{view\_today\_news}, \texttt{view\_news\_detail}, \texttt{view\_news\_history} \\
+Read-only & \texttt{view\_funds\_and\_date}, \texttt{view\_inventory}, \texttt{view\_shelf\_status}, \texttt{view\_sku\_prices}, \texttt{view\_sku\_inventory\_cost}, \texttt{view\_sales\_profit\_history}, \texttt{view\_current\_date\_supplier\_prices}, \texttt{view\_supplier\_price\_history}, \texttt{view\_sku\_avg\_ratings}, \texttt{view\_sku\_reviews},  \texttt{view\_supplier\_returns\_avg\_rate}, \texttt{view\_today\_news}, \texttt{view\_news\_detail}, \texttt{view\_news\_history} \\
 Analysis & \texttt{execute\_code}, \texttt{view\_notes}, \texttt{add\_note}, \texttt{remove\_note} \\
 Business & \texttt{place\_order}, \texttt{modify\_sku\_price}, \texttt{set\_shelf\_skus}, \texttt{end\_today} \\
 \bottomrule

@@ -167,7 +167,7 @@ long-term profitability.
 
 To quantify the individual and joint effects of these
 purchasing decisions, we conduct a $2\times 2$ intervention
-on DeepSeek-V4-Pro with ReAct across seeds 41--43
+on DeepSeek-V4-Pro and Kimi-K2.6 with ReAct across seeds 41--43
 (Table~\ref{tab:llm_intervention} in
 Appendix~\ref{appendix:llm_intervention}).
 The intervention adjusts order quantities, supplier selection,
@@ -176,17 +176,20 @@ Information gathering, product assortment, pricing, and
 order timing remain under LLM control.
 
 Quantity calibration reduces the expiration rate from
-6.2\% to 1.6\% and extends mean survival from 147.0
-to 177.7 days.
+6.2\% to 1.6\% on DeepSeek-V4-Pro and from 4.1\% to 1.5\%
+on Kimi-K2.6, extending mean survival from 147.0 to 177.7
+and from 133.0 to 171.3 days, respectively.
 Improved supplier selection more than halves the return
-rate to 4.7\% and raises final net worth to 12{,}736.
+rate for both models (to 4.7\% and 5.2\%) and raises mean
+final net worth to 12{,}736 and 14{,}283.
 These improvements address complementary sources of
 operational losses.
 
-Combining both interventions enables all three runs to
-complete 180 days and raises mean final net worth to 52{,}418.
+Combining both interventions enables all runs of both models
+to complete 180 days and raises mean final net worth to
+52{,}418 and 41{,}672.
 The joint gain exceeds the sum of the individual gains
-by 26{,}463, indicating that accurate replenishment and
-better supplier selection reinforce each other.
-Together, these interventions close 55.6\% of the net worth
-gap between the original agent and OR-Composite.
+by 26{,}463 and 18{,}012, indicating that accurate replenishment
+and better supplier selection reinforce each other.
+Together, these interventions close 55.6\% and 43.9\% of the
+net worth gap between the original agents and OR-Composite.

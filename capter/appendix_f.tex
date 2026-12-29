@@ -4,10 +4,10 @@
 \begin{table*}[t]
 \centering
 \caption{\textbf{Interventions on the ordering
-decisions of DeepSeek-V4-Pro with ReAct.}
+decisions of DeepSeek-V4-Pro and Kimi-K2.6 with ReAct.}
 Values report means across seeds 41--43.
 Bold values indicate the best result among the four LLM
-conditions.}
+conditions within each model.}
 \label{tab:llm_intervention}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
@@ -22,6 +22,7 @@ Intervention
 & $S_3^{\mathrm{qty}}$ (\%) $\uparrow$
 & $S_3^{\mathrm{sup}}$ (\%) $\uparrow$ \\
 \midrule
+\multicolumn{8}{@{}l}{\textbf{DeepSeek-V4-Pro (ReAct)}} \\
 Original
 & 147.0 & $-$1{,}737 & 131.6 & 9.7 & 6.2 & 61.5 & 18.7 \\
 $+$ Quantity calibration
@@ -33,6 +34,17 @@ $+$ Both calibrations
 & \textbf{178.6} & \textbf{4.5} & \textbf{1.3}
 & \textbf{91.2} & \textbf{50.1} \\
 \midrule
+\multicolumn{8}{@{}l}{\textbf{Kimi-K2.6 (ReAct)}} \\
+Original
+& 133.0 & $-$631 & 86.3 & 12.3 & 4.1 & 58.7 & 16.4 \\
+$+$ Quantity calibration
+& 171.3 & 8{,}746 & 119.5 & 12.1 & 1.5 & 88.6 & 17.2 \\
+$+$ Supplier calibration
+& 162.7 & 14{,}283 & 115.8 & 5.2 & 3.9 & 60.3 & 48.7 \\
+$+$ Both calibrations
+& \textbf{180.0} & \textbf{41{,}672} & \textbf{157.4}
+& \textbf{4.8} & \textbf{1.3} & \textbf{90.5} & \textbf{49.4} \\
+\midrule
 OR-Composite (reference)
 & 180.0 & 95{,}653 & 207.6 & 4.4 & 1.1 & 92.4 & 49.6 \\
 \bottomrule
@@ -41,11 +53,7 @@ OR-Composite (reference)
 
 To examine how decision quality affects business outcomes,
 we conduct a $2\times 2$ factorial experiment on
-DeepSeek-V4-Pro with ReAct.
-Despite strong product monitoring ($S_1=96.9\%$) and
-evidence collection ($S_2=92.4\%$), the agent scores
-61.5\% in replenishment quantity and 18.7\% in supplier
-selection.
+DeepSeek-V4-Pro and Kimi-K2.6 with ReAct across seeds 41--43.
 We intervene in these two decisions individually and
 jointly to assess their contributions to store survival
 and profitability.
@@ -74,23 +82,29 @@ Only agent-initiated queries contribute to $S_1$ and $S_2$.
 
 \paragraph{Individual effects.}
 The results in Table~\ref{tab:llm_intervention}
-show distinct benefits from the two interventions.
+show distinct benefits from the two interventions across
+both models.
 Quantity calibration raises $S_3^{\mathrm{qty}}$ from
-61.5\% to 89.4\%, reduces the expiration rate from
-6.2\% to 1.6\%, and extends mean survival by 30.7 days.
+61.5\% to 89.4\% on DeepSeek-V4-Pro and from 58.7\% to
+88.6\% on Kimi-K2.6, reduces expiration rates from 6.2\%
+to 1.6\% and from 4.1\% to 1.5\%, and extends mean survival
+by 30.7 and 38.3 days, respectively.
 Supplier calibration raises $S_3^{\mathrm{sup}}$ from
-18.7\% to 49.2\% and reduces the return rate from
-9.7\% to 4.7\%.
-Both interventions yield positive mean final net worth.
+18.7\% to 49.2\% and from 16.4\% to 48.7\%, while reducing
+return rates from 9.7\% to 4.7\% and from 12.3\% to 5.2\%.
+Both interventions yield positive mean final net worth for
+each model.
 
 \paragraph{Joint effects.}
-Combining both interventions enables the agent to complete
-all 180 days across three seeds, with mean final net worth
-of 52{,}418.
-Together, they close 55.6\% of the net-worth gap and
-61.8\% of the unit-sales gap between the original agent
-and OR-Composite.
+Combining both interventions enables both agents to complete
+all 180 days across seeds 41--43, raising mean final net
+worth to 52{,}418 on DeepSeek-V4-Pro and 41{,}672 on
+Kimi-K2.6.
+Together, they close 55.6\% and 43.9\% of the net-worth
+gap and 61.8\% and 58.6\% of the unit-sales gap between
+the original agents and OR-Composite, respectively.
 The joint gain in mean final net worth exceeds the sum
-of the individual gains by 26{,}463, suggesting that
-replenishment quantity and supplier selection play
-complementary roles in long-horizon retail management.
+of the individual gains by 26{,}463 and 18{,}012,
+suggesting that replenishment quantity and supplier
+selection play complementary roles in long-horizon retail
+management.
