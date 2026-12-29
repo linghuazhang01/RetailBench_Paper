@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "created": "2026-12-29T16:22:17",
+    "source_pdf": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/build/main.pdf",
+    "source_pdf_mtime": "2026-12-29T16:06:51",
+    "source_pdf_bytes": 788496,
+    "blind_dir": "/Users/linghuazhang/.cache/retailbench-pdf-only-review/20261229-main-pdf",
+    "blind_files": [
+      "main.pdf",
+      "main.txt"
+    ]
+  },
+  "results": {
+    "fable": {
+      "command": "start",
+      "round": 1,
+      "status": "ok",
+      "conversation_id": "21795bca-ff22-4deb-8aee-ff398a20c21a",
+      "model": "claude-fable-5-2",
+      "cwd": "/Users/linghuazhang/.cache/retailbench-pdf-only-review/20261229-main-pdf",
+      "response_file": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/reviews/pdf-only-20261229/fable/round-01-response.md",
+      "reviewer": "fable",
+      "label": "Claude Fable 5.2",
+      "started": "2026-12-29T16:22:17",
+      "finished": "2026-12-29T16:31:31",
+      "scope_violations": []
+    },
+    "astra": {
+      "command": "start",
+      "round": 1,
+      "status": "ok",
+      "conversation_id": "01a2c0e4-9d0a-79f2-9a2c-b327f01c87e6",
+      "model": "gpt-6.3-astra",
+      "cwd": "/Users/linghuazhang/.cache/retailbench-pdf-only-review/20261229-main-pdf",
+      "response_file": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/reviews/pdf-only-20261229/astra/round-01-response.md",
+      "reviewer": "astra",
+      "label": "Codex 6.3 Astra",
+      "started": "2026-12-29T16:22:17",
+      "finished": "2026-12-29T16:33:01",
+      "scope_violations": []
+    },
+    "carbon": {
+      "command": "start",
+      "round": 1,
+      "status": "ok",
+      "conversation_id": "94fda4ca-99ae-4097-91a7-0633296ade31",
+      "model": "gemini-4-carbon-high",
+      "cwd": "/Users/linghuazhang/.cache/retailbench-pdf-only-review/20261229-main-pdf",
+      "response_file": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/reviews/pdf-only-20261229/carbon/round-01-response.md",
+      "reviewer": "carbon",
+      "label": "Gemini 4 Carbon",
+      "started": "2026-12-29T16:22:17",
+      "finished": "2026-12-29T16:36:34",
+      "scope_violations": []
+    }
+  }
+}

@@ -3,32 +3,25 @@
 
 \input{table/aggregate_main_results}
 
-To evaluate whether LLM agents can sustain long-horizon operations, we
-compare all 57 LLM rollouts against both reference policies over 180
-days (Table~\ref{tab:aggregate_main_results}).
-Most LLM runs go bankrupt early, and even surviving runs trail both
-references by a wide margin.
-Only 6 of 57 LLM rollouts reach day~180, whereas OR-Composite and the
-privileged heuristic complete every seed.
-Accounting for half of those completions, GPT-5.5 finishes with a mean
-net worth of 21{,}881, below the 30{,}000 initial capital and just
-22.9\% of OR-Composite's 95{,}653 under identical information access
-(15.9\% of the privileged heuristic).
+Only 6 of 57 LLM rollouts reach day~180, whereas both reference
+policies complete all three seeds
+(Table~\ref{tab:aggregate_main_results}).
+GPT-5.5 accounts for three completions but achieves a mean final
+net worth of 21{,}881, below the initial capital of 30{,}000 and
+just 22.9\% of OR-Composite's 95{,}653 under identical information
+access (15.9\% of the Privileged Heuristic).
+It sells 63.7\% as many units as OR-Composite
+(132.2k vs.\ 207.6k) and incurs a higher return rate
+(6.5\% vs.\ 4.4\%).
 
-At the operational level, GPT-5.5 sells 132.2k units (63.7\% of
-OR-Composite's 207.6k) and incurs higher returns (6.5\% versus 4.4\%).
-Comparing ReAct, Reflection, and Plan-and-Act across the six
-multi-scaffold models tests whether prompting structure explains these
-failures (Table~\ref{tab:scaffold_results} in
+Among the six models evaluated under all three scaffolds,
+mean survival varies more across models (43.3--139.0 days)
+than across scaffolds (67.9--85.0 days).
+Mean process scores differ by fewer than eight percentage
+points across scaffolds, suggesting that model choice has
+a greater influence on performance than prompting structure
+(Table~\ref{tab:scaffold_results} in
 Appendix~\ref{appendix:evaluation}).
-Across the six models evaluated under all three scaffolds,
-mean survival ranges from 43.3 to 139.0 days across models,
-compared with 67.9 to 85.0 days across scaffolds.
-Mean process scores vary by fewer than eight percentage
-points across scaffolds.
-These results suggest that model choice accounts for
-larger performance differences than the prompting
-scaffolds evaluated here.
 
 \subsection{Stage Diagnosis}
 \label{sec:stage_diagnosis}
@@ -37,32 +30,27 @@ scaffolds evaluated here.
 \centering
 \includegraphics[width=\textwidth]{figures/four_stage_scores.pdf}
 \caption{\textbf{Performance across the four decision stages.}
-Bars show mean scores across seeds 41, 42, and 43 and all evaluated
-scaffolds per model.
-Red highlights the top-scoring LLM at each stage.}
+Scores are averaged over three seeds and all evaluated scaffolds
+for each model. Red highlights the best LLM at each stage.}
 \label{fig:four_stage_scores}
 \end{figure*}
 
-Decomposing trajectories across $S_1$ through $S_4$ locates where agent
-execution breaks down (Figure~\ref{fig:four_stage_scores}).
-LLM agents achieve substantially higher scores on
-information gathering than on operational decisions.
-Averaged over all 57 LLM rollouts (55 with eligible events for
-$S_4$), scores reach 75.4\% for product
-monitoring ($S_1$) and 68.0\% for evidence collection
-($S_2$), compared with 42.1\% for decision quality
-($S_3$) and 20.9\% for stockout response ($S_4$).
+LLM agents perform substantially better at gathering information
+than at acting on it (Figure~\ref{fig:four_stage_scores}).
+Across 57 rollouts (55 eligible for $S_4$), mean scores decline
+from 75.4\% for product monitoring ($S_1$) and 68.0\% for evidence
+collection ($S_2$) to 42.1\% for decision quality ($S_3$) and
+20.9\% for stockout response ($S_4$).
 
-Cross-model comparison confirms that thorough retrieval does not
-guarantee sound decisions.
-Five of seven LLMs exceed 70\% on both $S_1$ and $S_2$, yet Kimi-K2.6
-(97.5\% on $S_2$) and GLM-5.1 (31.5\% on $S_2$, a 66.0-point gap) achieve
-nearly identical decision quality at 43.8\% and 43.3\%.
+Five of seven models exceed 70\% on both $S_1$ and $S_2$,
+yet thorough evidence collection does not guarantee sound decisions.
+Despite a 66.0-point gap in $S_2$ (97.5\% vs.\ 31.5\%),
+Kimi-K2.6 and GLM-5.1 achieve nearly identical $S_3$ scores
+(43.8\% vs.\ 43.3\%).
 
-Even GPT-5.5 exhibits this bottleneck, pairing near-ceiling monitoring
-(99.9\%) and evidence collection (98.6\%) with 60.9\% on decision
-quality and 31.8\% on stockout response, trailing OR-Composite by 13.3
-and 26.0 points.
-Translating retrieved records into calibrated actions, especially after
-stockouts, remains the primary barrier examined in
-Section~\ref{sec:analysis}.
+Even GPT-5.5 achieves near-perfect monitoring (99.9\%) and
+evidence collection (98.6\%) but scores only 60.9\% on decision
+quality and 31.8\% on stockout response, trailing OR-Composite
+by 13.3 and 26.0 percentage points, respectively.
+Section~\ref{sec:analysis} examines why agents struggle to
+translate evidence into effective decisions.

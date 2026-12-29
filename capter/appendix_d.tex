@@ -3,6 +3,13 @@
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Supplier-signal and sourcing-rule ablations on seeds 41--43.}
+Values report mean $\pm$ SD across seeds 41--43 under the five-day
+bankruptcy rule (matched controls from an independent ablation batch).
+Paired $\Delta$ averages per-seed percentage net-worth changes relative
+to each policy's original control; Return reports the mean unit return
+ratio.}
+\label{tab:channel_ablation}
 \scriptsize
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}lrrr@{}}
@@ -20,13 +27,6 @@ Supplier-rating proxy & 93{,}285 $\pm$ 11{,}656 & $-2.3 \pm 2.4$ & 4.1 \\
 Cheapest (masked returns) & 15{,}796 $\pm$ 7{,}069 & $-84.0 \pm 5.6$ & 13.2 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Supplier-signal and sourcing-rule ablations on seeds 41--43.}
-Values report mean $\pm$ SD across seeds 41--43 under the five-day
-bankruptcy rule (matched controls from an independent ablation batch).
-Paired $\Delta$ averages per-seed percentage net-worth changes relative
-to each policy's original control; Return reports the mean unit return
-ratio.
-\label{tab:channel_ablation}
 \end{table}
 
 Table~\ref{tab:channel_ablation} tests how sourcing rules and quality
@@ -47,6 +47,14 @@ to sourcing behavior rather than isolating a pure information effect.
 
 \begin{table*}[t]
 \centering
+\caption{\textbf{Controlled $2\times 2$ sourcing $\times$ rating-feedback ablation on OR-Composite (seeds 41--43).}
+Pricing and replenishment rules remain unchanged; only the supplier at
+\texttt{place\_order} is swapped to the lowest visible quote, and the
+rating-to-demand channel ($\rho^{\mathrm{rev}}_{jt}$) is switched on or
+off while returns and refunds remain active.
+Mean net-worth interaction is $+84{,}181$ (positive on 3/3 seeds:
+79{,}314, 84{,}045, 89{,}184).}
+\label{tab:t11_ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrrrrrr@{}}
@@ -59,18 +67,19 @@ OR quality-first & Off & 180.0 $\pm$ 0.0 & 106{,}759 $\pm$ 12{,}777 & 398{,}182 
 Cheapest quote   & Off & 180.0 $\pm$ 0.0 & 107{,}051 $\pm$ 8{,}368  & 400{,}345 & 54{,}937 & 169{,}295 & 13.8 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Controlled $2\times 2$ sourcing $\times$ rating-feedback ablation on OR-Composite (seeds 41--43).}
-Pricing and replenishment rules remain unchanged; only the supplier at
-\texttt{place\_order} is swapped to the lowest visible quote, and the
-rating-to-demand channel ($\rho^{\mathrm{rev}}_{jt}$) is switched on or
-off while returns and refunds remain active.
-Mean net-worth interaction is $+84{,}181$ (positive on 3/3 seeds:
-79{,}314, 84{,}045, 89{,}184).}
-\label{tab:t11_ablation}
 \end{table*}
 
 \begin{table*}[t]
 \centering
+\caption{\textbf{Controlled $2\times 3$ sourcing $\times$ order-sizing ablation on OR-Composite (seeds 41--43).}
+The $(s,S)$ reorder point and order-up-to target are scaled by
+$0.25\times$, $0.45\times$, or $1.00\times$ while holding pricing rules
+fixed.
+Quality-first sourcing improves final net worth across
+all three seeds at $0.45\times$ and $1.00\times$,
+while both sourcing rules lead to early bankruptcy
+at $0.25\times$.}
+\label{tab:t13_ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -87,12 +96,6 @@ $1.00\times$ (calibrated OR)  & OR quality-first & 180.0 $\pm$ 0.0 (3/3) & 95{,}
 $1.00\times$ (calibrated OR)  & Cheapest quote   & 180.0 $\pm$ 0.0 (3/3) & 11{,}763 $\pm$ 7{,}103   & 122{,}672 & 13.4 & \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Controlled $2\times 3$ sourcing $\times$ order-sizing ablation on OR-Composite (seeds 41--43).}
-The $(s,S)$ reorder point and order-up-to target are scaled by
-$0.25\times$, $0.45\times$, or $1.00\times$ while holding pricing rules
-fixed.
-All paired deltas hold in sign on 3/3 seeds.}
-\label{tab:t13_ablation}
 \end{table*}
 
 \paragraph{Isolating rating-mediated demand erosion.}

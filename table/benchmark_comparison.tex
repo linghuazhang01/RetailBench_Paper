@@ -1,36 +1,81 @@
 \begin{table*}[t]
 \centering
+\caption{\textbf{Comparison of RetailBench with related business
+and inventory benchmarks.}
+The three column groups cover store operations, demand modeling,
+and agent evaluation, respectively.
+Agent evaluation compares non-LLM reference policies and process
+metrics for evidence collection, decision quality, and stockout
+response.
+Reference policies use observable records (Vis.), hidden states
+(Priv.), generative parameters (Param.), bargaining bounds
+(Sub-task), or realized outcomes (Hindsight).
+\cmark{}, \pmark{}, and \xmark{} denote full, partial,
+and no support, respectively.}
+\label{tab:benchmark_axes}
 \scriptsize
 \setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccccc cccc cccc@{}}
+\begin{tabular*}{\textwidth}
+{@{\extracolsep{\fill}}l ccccc|cccc|cccc@{}}
 \toprule
-& \multicolumn{5}{c}{\textbf{Store Operations}} & \multicolumn{4}{c}{\textbf{Demand Modeling}} & \multicolumn{4}{c}{\textbf{Agent Evaluation}} \\
-\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
-Benchmark & Price & Source & Restock & Expiry & Cash & Sales & Cross-price & Review & Events & Ref.\ Policy & Evid. & Decis. & Stock. \\
+\textbf{Benchmark}
+& Price & Source & Restock & Expiry & Cash
+& Sales & Cross & Review & Events
+& Ref.\ Policy & Evid. & Decis. & Stock. \\
 \midrule
 \multicolumn{14}{@{}l}{\textbf{Business operation benchmarks}} \\
-Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence} & \cmark & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark & \xmark & \pmark & \xmark & \xmark & \xmark & \xmark \\
-YC-Bench~\citep{he2026ycbench} & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark & Visible & \xmark & \xmark & \xmark \\
-EnterpriseArena~\citep{han2026llmagentscfosbenchmarking} & \xmark & \xmark & \xmark & \xmark & \cmark & \pmark & \xmark & \xmark & \pmark & \xmark & \xmark & \xmark & \xmark \\
-CEO-Bench~\citep{chen2026ceobenchagentsplaylong} & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \pmark & \cmark & Priv. & \xmark & \pmark & \xmark \\
-CoffeeBench~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm} & \cmark & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark & \cmark & Visible & \xmark & \xmark & \xmark \\
-MerchantBench~\citep{shi2026merchantbenchbenchmarkingllmagents} & \cmark & \pmark & \xmark & \xmark & \pmark & \cmark & \xmark & \cmark & \cmark & Visible & \xmark & \pmark & \xmark \\
-Business Arena~\citep{pan2026businessarenabenchmarkingllm} & \cmark & \cmark & \cmark & \xmark & \pmark & \pmark & \xmark & \pmark & \cmark & Visible & \xmark & \pmark & \xmark \\
-E-Commerce Bench~\citep{fan2026ecommercebenchevaluatingllm} & \cmark & \cmark & \cmark & \xmark & \cmark & \pmark & \pmark & \pmark & \cmark & Sub-task & \xmark & \pmark & \pmark \\
+Vending-Bench~\citep{backlund2025vendingbenchbenchmarklongtermcoherence}
+& \cmark & \xmark & \cmark & \xmark & \cmark
+& \xmark & \xmark & \xmark & \pmark
+& \xmark & \xmark & \xmark & \xmark \\
+YC-Bench~\citep{he2026ycbench}
+& \xmark & \xmark & \xmark & \xmark & \cmark
+& \xmark & \xmark & \xmark & \xmark
+& Vis. & \xmark & \xmark & \xmark \\
+EnterpriseArena~\citep{han2026llmagentscfosbenchmarking}
+& \xmark & \xmark & \xmark & \xmark & \cmark
+& \pmark & \xmark & \xmark & \pmark
+& \xmark & \xmark & \xmark & \xmark \\
+CEO-Bench~\citep{chen2026ceobenchagentsplaylong}
+& \cmark & \xmark & \xmark & \xmark & \cmark
+& \xmark & \xmark & \pmark & \cmark
+& Priv. & \xmark & \pmark & \xmark \\
+CoffeeBench~\citep{sugiura2026coffeebenchbenchmarkinglonghorizonllm}
+& \cmark & \cmark & \cmark & \cmark & \cmark
+& \xmark & \xmark & \xmark & \cmark
+& Vis. & \xmark & \xmark & \xmark \\
+MerchantBench~\citep{shi2026merchantbenchbenchmarkingllmagents}
+& \cmark & \pmark & \xmark & \xmark & \pmark
+& \cmark & \xmark & \cmark & \cmark
+& Vis. & \xmark & \pmark & \xmark \\
+Business Arena~\citep{pan2026businessarenabenchmarkingllm}
+& \cmark & \cmark & \cmark & \xmark & \pmark
+& \pmark & \xmark & \pmark & \cmark
+& Vis. & \xmark & \pmark & \xmark \\
+E-Commerce Bench~\citep{fan2026ecommercebenchevaluatingllm}
+& \cmark & \cmark & \cmark & \xmark & \cmark
+& \pmark & \pmark & \pmark & \cmark
+& Sub-task & \xmark & \pmark & \pmark \\
 \midrule
 \multicolumn{14}{@{}l}{\textbf{Inventory decision benchmarks}} \\
-AIM-Bench~\citep{aimbenchevaluatingdecisionmakingbiases} & \xmark & \pmark & \cmark & \pmark & \xmark & \xmark & \xmark & \xmark & \xmark & Hindsight & \xmark & \cmark & \xmark \\
-InventoryBench~\citep{baek2026aiagentsinventorycontrol} & \xmark & \xmark & \cmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & Visible & \xmark & \pmark & \xmark \\
-STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception} & \xmark & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & Param. & \pmark & \pmark & \pmark \\
+AIM-Bench~\citep{aimbenchevaluatingdecisionmakingbiases}
+& \xmark & \pmark & \cmark & \pmark & \xmark
+& \xmark & \xmark & \xmark & \xmark
+& Hindsight & \xmark & \cmark & \xmark \\
+InventoryBench~\citep{baek2026aiagentsinventorycontrol}
+& \xmark & \xmark & \cmark & \xmark & \xmark
+& \cmark & \xmark & \xmark & \xmark
+& Vis. & \xmark & \pmark & \xmark \\
+STOCKTAKE~\citep{deb2026stocktakemeasuringgapperception}
+& \xmark & \cmark & \cmark & \xmark & \xmark
+& \xmark & \xmark & \xmark & \cmark
+& Param. & \pmark & \pmark & \pmark \\
 \midrule
-\textbf{RetailBench (Ours)} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \textbf{Vis.\ + Priv.} & \cmark & \cmark & \cmark \\
+\textbf{RetailBench (Ours)}
+& \cmark & \cmark & \cmark & \cmark & \cmark
+& \cmark & \cmark & \cmark & \cmark
+& \textbf{Vis.\ + Priv.} & \cmark & \cmark & \cmark \\
 \bottomrule
 \end{tabular*}
-\caption{\textbf{Comparison of RetailBench with related business and inventory benchmarks.}
-\emph{Store Operations} covers pricing, sourcing under unobserved supplier quality/reliability (Source), replenishment, expiration, and cash-flow solvency.
-\emph{Demand Modeling} covers product-level real-sales calibration (Sales; \pmark{} macro/catalog), within-store cross-price effects (\pmark{} shared category cap), quality-driven rating feedback (Review), and external shocks.
-\emph{Agent Evaluation} lists non-LLM reference policies (Vis.: observable records; Param.: generative parameters; Priv.: hidden state; Sub-task: bargaining bounds; Hindsight: realized outcomes) and process metrics for evidence, decisions, and stockout response.
-Symbols: \cmark{} supported, \pmark{} partial, \xmark{} absent.}
-\label{tab:benchmark_axes}
 \vspace{-2mm}
 \end{table*}

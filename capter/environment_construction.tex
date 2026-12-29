@@ -45,7 +45,7 @@ Let $N_t$ denote daily customer traffic, obtained by scaling
 historical traffic counts to the simulated store
 (Appendix~\ref{appendix:simulator}).
 We aggregate product attraction within each category using a
-fixed exponent of $3$.
+fixed exponent of $3$ (Appendix~\ref{appendix:cross_price}).
 The category purchase probability $G_{ct}/(1+G_{ct})$ and
 conditional product share
 $A_{jt}/\sum_{i\in V_{ct}}A_{it}$ jointly determine expected
@@ -58,9 +58,10 @@ Daily category demand is drawn from
 $\operatorname{Binomial}(N_t,G_{ct}/(1+G_{ct}))$ and allocated across
 $V_{ct}$ by a multinomial draw, giving sampled demand $D_{jt}$ and
 realized sales $Y_{jt}=\min(D_{jt},I_{jt}^{\mathrm{sell}})$.
-In held-out weekly replays on 38 Dominick's stores, within-category
-shares attain a Kolmogorov--Smirnov (KS) distance of 0.063 under both
-store and time splits (Appendix~\ref{appendix:calibration}).
+In store- and time-split held-out weekly replays on the
+38-store Dominick's M-set, within-category shares attain a
+Kolmogorov--Smirnov (KS) distance of 0.063
+(Appendix~\ref{appendix:calibration}).
 
 \paragraph{Supply and rating feedback.}
 Five suppliers serve each product with quoted lead times of 2--7 days
@@ -122,7 +123,7 @@ $t+1$, recording the full trajectory
 $\tau=\{(h_t,\mathrm{NW}_t)\}_{t=1}^{H_\tau}$ alongside hidden states
 $\{x_t\}_{t=1}^{H_\tau}$.
 
-\subsection{Process-Level Evaluation and Reference Policies}
+\subsection{Process-Level Evaluation}
 \label{sec:four_stage_setup}
 
 The evaluator reconstructs queries and executed actions from $\tau$ to
@@ -234,12 +235,55 @@ S_4
 \label{eq:s4}
 \end{equation}
 
-\paragraph{Reference policies.}
-OR-Composite observes the same store records as the LLM agents,
-combining 60-day return-rate upper bounds $\hat u_{jkt}$,
-elasticity-based pricing, and $(s_j,\bar S_j)$ replenishment
+\subsection{Reference Policies}
+\label{sec:ref_policies}
+
+We introduce two rule-based reference policies to evaluate LLM agents
+under different levels of information access.
+OR-Composite operates on the same observable store records as LLM
+agents, while the Privileged Heuristic additionally accesses hidden
+simulator states.
+Implementation details are provided in
+Appendix~\ref{appendix:reference_policies}.
+
+\paragraph{OR-Composite.}
+OR-Composite integrates supplier risk estimation, elasticity-based
+pricing, and inventory control.
+It initially shelves the two products per category with the highest
+historical contribution over the preceding 60 days.
+Every seven days, it estimates supplier return risk using a one-sided
+95\% Jeffreys upper bound $\hat u_{jkt}$ on sales and returns over
+the past 60 days~\citep{brown2001interval}
+(Equation~\ref{eq:jeffreys}).
+Suppliers are ranked by increasing return risk, with lower quotes
+and shorter midpoint lead times breaking ties.
+Retail prices follow a constant-elasticity markup
+rule~\citep{phillips2021pricing}, using store-level own-price
+elasticity estimates $\hat\varepsilon_j$ shrunk toward the
+category mean,
+\begin{equation}
+p_j = \frac{c_j}{1-\hat u_{jkt}}
+\cdot\frac{\hat\varepsilon_j}{\hat\varepsilon_j-1},
+\label{eq:or_markup}
+\end{equation}
+subject to historical price bounds.
+For replenishment, OR-Composite estimates demand mean and standard
+deviation from the most recent 30 stockout-free days and applies
+a shelf-life-capped $(s_j,\bar S_j)$
+policy~\citep{silver2017inventory}
 (Equation~\ref{eq:or_policy}).
-The privileged heuristic reads contemporaneous supplier quality
-$\theta_{jkt}$ and active news multipliers directly from
-$\{x_t\}_{t=1}^{H_\tau}$ as a privileged reference policy
-(Appendix~\ref{appendix:reference_policies}).
+It excludes orders with non-positive margins, reserves one day of
+rent, and prioritizes orders by expected margin and inventory
+shortfall when cash is limited.
+
+\paragraph{Privileged Heuristic.}
+The Privileged Heuristic leverages current supplier quality
+$\theta_{jkt}$ and active news multipliers to guide operational
+decisions.
+It initially shelves the two products per category with the highest
+cumulative profit before the simulation.
+For each order, it selects the highest-quality supplier and sets
+retail prices to their historical profit-maximizing levels over
+the preceding 30 days.
+When on-hand inventory falls to six days of demand, it orders six
+days of news-adjusted demand, net of pending shipments.

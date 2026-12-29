@@ -8,36 +8,35 @@
 \label{fig:interaction}
 \end{figure*}
 
-\begin{table}[t]
+Figure~\ref{fig:interaction} illustrates the agent--store interaction
+loop, and Table~\ref{tab:env_setting} summarizes simulator parameters.
+
+\begin{table}[h!]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Parameter & Value & Source \\
-\midrule
-Demand slopes $(\alpha_j,\beta_j,\beta^s_j,\beta^c_j,\sigma_j)$ & 96 SKUs, 19 cats. & Est.\ (scanner) \\
-Daily customer traffic $N_t$ & Store 12 $\times 7$ & Est.\ + scaled \\
-Initial cash, daily rent & 30{,}000, 600 & Designed \\
-Warehouse, shelf capacity & 15{,}000 units, 40 SKUs & Designed \\
-Horizon, bankruptcy & 180 d, 5 neg.-cash d & Designed \\
-Shelf life $\ell_j$, lead time & 21--60 d, 2--7 d & Designed \\
-Suppliers, quality cycles & 5/SKU, 120--180 d & Designed \\
-Category exponent (Eq.~\ref{eq:category}) & 3 & Designed \\
-Review prob., lookback & 0.05/unit, 60 d & Designed \\
-News/day, scale, abs.\ cap & 20, 0.8, 0.5 & Designed \\
-Review \& news text corpora & 93{,}727 / 23{,}281* & Synthesized \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Environment configuration and parameter provenance.}
+\caption{\textbf{Environment configuration.}
 All agents and reference policies share these settings.
 *Filtered candidate pool from 29{,}343 synthesized news articles.}
 \label{tab:env_setting}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Demand slopes $(\alpha_j,\beta_j,\beta^s_j,\beta^c_j,\sigma_j)$ & 96 SKUs, 19 cats. \\
+Daily customer traffic $N_t$ & Store 12 $\times 7$ \\
+Initial cash, daily rent & 30{,}000, 600 \\
+Warehouse, shelf capacity & 15{,}000 units, 40 SKUs \\
+Horizon, bankruptcy & 180 d, 5 neg.-cash d \\
+Shelf life $\ell_j$, lead time & 21--60 d, 2--7 d \\
+Suppliers, quality cycles & 5/SKU, 120--180 d \\
+Category exponent (Eq.~\ref{eq:category}) & 3 \\
+Review prob., lookback & 0.05/unit, 60 d \\
+News/day, scale, abs.\ cap & 20, 0.8, 0.5 \\
+Review \& news text corpora & 93{,}727 / 23{,}281* \\
+\bottomrule
+\end{tabular}
 \end{table}
-
-Figure~\ref{fig:interaction} illustrates the agent--store interaction
-loop, and Table~\ref{tab:env_setting} summarizes simulator parameters
-and provenance.
 
 \subsection{Demand Estimation and Initialization}
 \label{appendix:estimation}
@@ -63,8 +62,9 @@ and residual standard deviation $\sigma_j$.
 Across all 96 released SKUs, $\beta_j+\sqrt{(\beta^s_j)^2+(\beta^c_j)^2}\le -0.328<0$,
 so seasonal terms never invert price slope.
 Daily simulation draws independent Gaussian noise
-$\epsilon_{jt}\sim\mathcal{N}(0,\sigma_j^2/25)$ and uses pre-scaled
-daily traffic ($7\times$ Store~12 daily counts) so weekly purchase odds act at daily order of magnitude.
+$\epsilon_{jt}\sim\mathcal{N}(0,\sigma_j^2/25)$ and scales daily
+customer traffic to $7\times$ Store~12 daily counts to match the
+simulated store's operating throughput and rent scale.
 Each rollout starts on 1991-09-07 with empty inventory, empty shelves,
 uniformly initialized retail prices within historical bounds, and three
 months of pre-simulation history (1991-06-06 to 1991-09-06) in the store
@@ -104,7 +104,9 @@ $\eta_{ji,t}<0$ (category-expansion spillover) otherwise.
 In small-attraction regimes ($G_{ct}\ll 1$) with two shelved items, the
 cubic weight $v_{it}$ amplifies the higher-attraction item's category
 expansion, producing roughly equal shares of positive and negative
-sensitivities.
+sensitivities; these opposite-sign sensitivities reflect
+category-expansion mechanics rather than consumer preference
+complementarity.
 
 \subsection{Simulator Mechanics, Settlement, and Corpora}
 \label{appendix:mechanics}
@@ -237,6 +239,8 @@ Braced placeholders denote catalog entries, target attributes, and reference exe
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Tool interface.} The 13 read-only tools, 4 analysis tools, and 4 business actions exposed to every agent.}
+\label{tab:tools}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.75\columnwidth}@{}}
@@ -248,6 +252,4 @@ Analysis & \texttt{execute\_code}, \texttt{view\_notes}, \texttt{add\_note}, \te
 Business & \texttt{place\_order}, \texttt{modify\_sku\_price}, \texttt{set\_shelf\_skus}, \texttt{end\_today} \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Tool interface.} The 13 read-only tools, 4 analysis tools, and 4 business actions exposed to every agent (individual review texts are not exposed).}
-\label{tab:tools}
 \end{table}

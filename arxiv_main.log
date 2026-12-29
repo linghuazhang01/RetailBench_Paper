@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.16)  28 DEC 2026 23:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.16)  29 DEC 2026 15:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -794,7 +794,7 @@ File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
 \zifour@ocount=\count364
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 61.
+Package hyperref Info: Option `colorlinks' set `true' on input line 63.
 
 (/Users/linghuazhang/Library/texmf/tex/latex/cleveref/cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
@@ -824,24 +824,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 (./arxiv_main.aux)
 \openout1 = `arxiv_main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
 
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -911,18 +911,18 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 76.
+Package hyperref Info: Link coloring ON on input line 78.
 (./arxiv_main.out) (./arxiv_main.out)
 \@outlinefile=\write4
 \openout4 = `arxiv_main.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 76.
-Package microtype Info: Applying patch `item' on input line 76.
-Package microtype Info: Applying patch `toc' on input line 76.
-Package microtype Info: Applying patch `eqnum' on input line 76.
-Package microtype Info: Applying patch `footnote' on input line 76.
-Package microtype Info: Applying patch `verbatim' on input line 76.
-LaTeX Info: Redefining \microtypesetup on input line 76.
+LaTeX Info: Redefining \microtypecontext on input line 78.
+Package microtype Info: Applying patch `item' on input line 78.
+Package microtype Info: Applying patch `toc' on input line 78.
+Package microtype Info: Applying patch `eqnum' on input line 78.
+Package microtype Info: Applying patch `footnote' on input line 78.
+Package microtype Info: Applying patch `verbatim' on input line 78.
+LaTeX Info: Redefining \microtypesetup on input line 78.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -945,7 +945,7 @@ tim
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+lasy on input line 77
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 79
 .
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ulasy.fd
@@ -972,7 +972,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 (./table/benchmark_comparison.tex)
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-27.
+26.
 
 (/Users/linghuazhang/Library/texmf/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
@@ -985,59 +985,55 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2 <./figures/retailbench_figure1.pdf>]) (./capter/environment_construction.te
 x
-Underfull \vbox (badness 5345) has occurred while \output is active []
+Underfull \vbox (badness 4913) has occurred while \output is active []
 
 
-Underfull \vbox (badness 5345) has occurred while \output is active []
+Underfull \vbox (badness 4913) has occurred while \output is active []
 
  [3]
-Underfull \hbox (badness 6078) in paragraph at lines 56--70
-\T1/ptm/m/n/10.95 (+20) category sub-sti-tu-tion and category-level de-
+Underfull \hbox (badness 10000) in paragraph at lines 56--65
+\T1/ptm/m/n/10.95 (+20) Daily cat-e-gory de-mand is drawn from
  []
 
-
-Underfull \hbox (badness 1194) in paragraph at lines 56--70
-\T1/ptm/m/n/10.95 (+20) the fo-cal prod-uct's mar-ket share and can at-
- []
-
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 12
-2.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 11
+7.
 (/Users/linghuazhang/Library/texmf/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 122.
+(Font)              scaled to size 10.95pt on input line 117.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+
+Underfull \vbox (badness 1838) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1838) has occurred while \output is active []
+
  [4{/Users/linghuazhang/Library/texmf/fonts/enc/dvips/inconsolata/i4-t1-0.enc}]
 
-Underfull \hbox (badness 1048) in paragraph at lines 170--178
+Underfull \hbox (badness 1048) in paragraph at lines 165--173
 \T1/ptm/m/n/10.95 (+20) level com-po-nents with equal weights, $\OML/cmm/m/it/1
 0.95 S[] \OT1/cmr/m/n/10.95 =
  []
 
 ) (./capter/evaluation_protocol.tex [5]) (./capter/experiment.tex
 (./table/aggregate_main_results.tex
-Overfull \hbox (26.80104pt too wide) in paragraph at lines 5--21
+Overfull \hbox (26.80104pt too wide) in paragraph at lines 7--23
  [][] 
  []
 
 )
-<figures/four_stage_scores.pdf, id=433, 455.78279pt x 138.5175pt>
+<figures/four_stage_scores.pdf, id=436, 455.78279pt x 138.5175pt>
 File: figures/four_stage_scores.pdf Graphic file (type pdf)
 <use figures/four_stage_scores.pdf>
 Package pdftex.def Info: figures/four_stage_scores.pdf  used on input line 38.
 (pdftex.def)             Requested size: 455.24411pt x 138.35228pt.
-) (./capter/analysis.tex [6]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7 <./figures/four_stage_scores.pdf>]) (./capter/conclusion.tex) [8]
-(./capter/limitations.tex) (./capter/code_availability.tex) (./arxiv_main.bbl
+) (./capter/analysis.tex [6] [7 <./figures/four_stage_scores.pdf>])
+(./capter/conclusion.tex) [8] (./capter/limitations.tex)
+(./capter/code_availability.tex) (./arxiv_main.bbl
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 10.0pt on input line 7.
 
@@ -1079,19 +1075,19 @@ Underfull \hbox (badness 1337) in paragraph at lines 147--155
  []
 
 [9]) [10] (./capter/appendix_a.tex
-<figures/retailbench_interaction.pdf, id=675, 456.74641pt x 118.4425pt>
+<figures/retailbench_interaction.pdf, id=676, 456.74641pt x 118.4425pt>
 File: figures/retailbench_interaction.pdf Graphic file (type pdf)
 <use figures/retailbench_interaction.pdf>
 Package pdftex.def Info: figures/retailbench_interaction.pdf  used on input lin
 e 6.
 (pdftex.def)             Requested size: 446.13727pt x 115.69693pt.
 
-Underfull \hbox (badness 3679) in paragraph at lines 45--51
+Underfull \hbox (badness 3679) in paragraph at lines 44--50
 \T1/ptm/m/n/10.95 (+20) Item-level de-mand pa-ram-e-ters are es-ti-mated
  []
 
 
-Underfull \hbox (badness 1308) in paragraph at lines 123--151
+Underfull \hbox (badness 1308) in paragraph at lines 115--143
 \T1/ptm/m/n/10.95 (+20) 4 poly-no-mial $\OML/cmm/m/it/10.95 P[]$ \T1/ptm/m/n/10
 .95 (+20) through $\OMS/cmsy/m/n/10.95 f\OT1/cmr/m/n/10.95 (1\OML/cmm/m/it/10.9
 5 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 30)\OML/cmm/m/i
@@ -1100,7 +1096,7 @@ mm/m/it/10.95 :\OT1/cmr/m/n/10.95 15)\OML/cmm/m/it/10.95 ;
  []
 
 
-Underfull \hbox (badness 3039) in paragraph at lines 123--151
+Underfull \hbox (badness 3039) in paragraph at lines 115--143
 [][]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 P[]\OT1/cmr/m/n/10.95 ([][](\OML/cm
 m/m/it/10.95 ^^R[]\OT1/cmr/m/n/10.95 )))$ \T1/ptm/m/n/10.95 (+20) (de-fault $\O
 T1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 08$ \T1/ptm/m/n/10.95
@@ -1110,20 +1106,20 @@ T1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 08$ \T1/ptm/m/n/10.95
 [11
 
 ]
-Underfull \vbox (badness 5711) has occurred while \output is active []
+Underfull \vbox (badness 3826) has occurred while \output is active []
 
 
-Underfull \vbox (badness 5711) has occurred while \output is active []
+Underfull \vbox (badness 3826) has occurred while \output is active []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 185--194
+Underfull \hbox (badness 2088) in paragraph at lines 177--186
 [][]\T1/ptm/m/n/10.95 (+20) 2022[][])) are syn-the-sized of-fline by DeepSeek-
  []
 
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 7.0pt on input line 219.
+(Font)              scaled to size 7.0pt on input line 211.
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 7.0pt on input line 219.
+(Font)              scaled to size 7.0pt on input line 211.
 ) (./capter/appendix_b.tex [12 <./figures/retailbench_interaction.pdf>])
 (./capter/appendix_c.tex [13] (./table/scaffold_results.tex)
 <figures/decision_components.pdf, id=756, 218.9781pt x 158.99399pt>
@@ -1139,12 +1135,18 @@ Underfull \hbox (badness 2707) in paragraph at lines 93--113
  []
 
 [14 <./figures/decision_components.pdf>]) (./capter/appendix_d.tex
-Overfull \hbox (1.67763pt too wide) in paragraph at lines 8--33
+Overfull \hbox (1.67763pt too wide) in paragraph at lines 20--35
  [][] 
  []
 
-) (./capter/appendix_e.tex [15]) (./capter/appendix_f.tex [16]) [17]
-(./arxiv_main.aux)
+) (./capter/appendix_e.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15])
+(./capter/appendix_f.tex [16]) [17] (./arxiv_main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1153,13 +1155,13 @@ Package rerunfilecheck Info: File `arxiv_main.out' has not changed.
 (rerunfilecheck)             Checksum: BA1BDD06199E54C1C68188FFB8EFCB6F;4930.
  ) 
 Here is how much of TeX's memory you used:
- 28909 strings out of 467525
- 536622 string characters out of 5418982
- 1018321 words of memory out of 5000000
- 56696 multiletter control sequences out of 15000+600000
- 700983 words of font info for 395 fonts, out of 8000000 for 9000
+ 28905 strings out of 467525
+ 536617 string characters out of 5418982
+ 1018372 words of memory out of 5000000
+ 56698 multiletter control sequences out of 15000+600000
+ 700729 words of font info for 391 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,12n,94p,1581b,637s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,94p,1581b,639s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/linghuazhang/Library/texmf/fonts/type1/public/inconsolata/Inconsolata
 -zi4b.pfb></Users/linghuazhang/Library/texmf/fonts/type1/public/inconsolata/Inc
 onsolata-zi4r.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
@@ -1186,10 +1188,10 @@ rary/texmf/fonts/type1/urw/times/utmb8a.pfb></Users/linghuazhang/Library/texmf/
 fonts/type1/urw/times/utmr8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1
 /urw/times/utmri8a.pfb></Users/linghuazhang/Library/texmf/fonts/type1/urw/zapfd
 ing/uzdr.pfb>
-Output written on arxiv_main.pdf (17 pages, 790960 bytes).
+Output written on arxiv_main.pdf (17 pages, 789286 bytes).
 PDF statistics:
- 971 PDF objects out of 1000 (max. 8388607)
- 840 compressed objects within 9 object streams
+ 969 PDF objects out of 1000 (max. 8388607)
+ 839 compressed objects within 9 object streams
  148 named destinations out of 1000 (max. 500000)
  69369 words of extra memory for PDF output out of 74296 (max. 10000000)
 

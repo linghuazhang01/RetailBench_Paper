@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-29T16:22:17",
+  "source_pdf": "/Users/linghuazhang/Desktop/Project/RetailBench_Paper/build/main.pdf",
+  "source_pdf_mtime": "2026-12-29T16:06:51",
+  "source_pdf_bytes": 788496,
+  "blind_dir": "/Users/linghuazhang/.cache/retailbench-pdf-only-review/20261229-main-pdf",
+  "blind_files": [
+    "main.pdf",
+    "main.txt"
+  ]
+}

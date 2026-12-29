@@ -16,6 +16,16 @@ five suppliers with a unique quality maximum.}
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Seven-day responses to actionable stockouts.}
+*Event-level LLM breakdown covers 1{,}514 actionable events across the
+fully LLM trajectories; OR-Composite (OR-C, 139 events) and
+privileged heuristic (Priv., 219 events) span seeds 41--43.
+Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
+averages 20.9\% (LLM), 57.8\% (OR-C), and 85.9\% (Priv.).
+Recovery tracks events with at least one stockout-free sales day within
+seven days; Fill proxy is the imputed seven-day fill proxy defined in
+text.}
+\label{tab:stockout_recovery}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -29,16 +39,6 @@ Inadequate order & 34.3 & 34.5 & 5.5  & 62.2 & 16.5 \\
 No order         & 41.9 & 9.4  & 9.6  & 49.1 & 12.6 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Seven-day responses to actionable stockouts.}
-*Event-level LLM breakdown covers 1{,}514 actionable events across the
-fully LLM trajectories; OR-Composite (OR-C, 139 events) and
-privileged heuristic (Priv., 219 events) span seeds 41--43.
-Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
-averages 20.9\% (LLM), 57.8\% (OR-C), and 85.9\% (Priv.).
-Recovery tracks events with at least one stockout-free sales day within
-seven days; Fill proxy is the imputed seven-day fill proxy defined in
-text.}
-\label{tab:stockout_recovery}
 \end{table}
 
 \paragraph{Monitoring ($S_1$) and evidence windows ($S_2$).}
@@ -49,6 +49,10 @@ within the freshness windows in Table~\ref{tab:evidence_windows}.
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Freshness windows for evidence collection ($S_2$).}
+Orders need inventory, quotes, sales, and quality; price updates need
+sales, retail price, cost/quote, and quality.}
+\label{tab:evidence_windows}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lr@{\hspace{10pt}}lr@{}}
@@ -61,10 +65,6 @@ Current retail price & 1 d & Avg.\ ratings / returns & 30 d \\
 Sales history & 7 d & \multicolumn{2}{l}{(Price: any cost/quote tool)} \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Freshness windows for evidence collection ($S_2$).}
-Orders need inventory, quotes, sales, and quality; price updates need
-sales, retail price, cost/quote, and quality.}
-\label{tab:evidence_windows}
 \end{table}
 
 \paragraph{Reference demand $\hat d_{jt}(p)$ and competitor sensitivity.}

@@ -41,36 +41,30 @@ systematic assessment of how agents make these decisions.
 
 Existing benchmarks fall short in both respects
 (\cref{fig:motivation}).
-In retail, demand is jointly shaped by seasonality,
-within-category demand interactions, pricing, supplier
-selection, and customer ratings.
-However, several business benchmarks rely on synthetic demand
-models that account for each product's own price but omit
-substitution among competing
-products~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
-sugiura2026coffeebenchbenchmarkinglonghorizonllm}.
-Inventory management benchmarks similarly overlook how
-pricing and customer feedback influence
-demand~\citep{aimbenchevaluatingdecisionmakingbiases,
+In retail, demand is jointly shaped by pricing, seasonality,
+within-category interactions, supplier selection, and
+customer ratings.
+However, several business benchmarks overlook substitution
+among competing products~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
+sugiura2026coffeebenchbenchmarkinglonghorizonllm},
+while inventory benchmarks often neglect the effects of
+pricing and customer feedback on demand~\citep{aimbenchevaluatingdecisionmakingbiases,
 baek2026aiagentsinventorycontrol,
 deb2026stocktakemeasuringgapperception}.
 These simplifications limit the joint evaluation of pricing,
 supplier selection, and replenishment decisions.
-Most business benchmarks also evaluate agents primarily
-through aggregate outcomes such as final net worth and
+Moreover, most business benchmarks rely primarily on
+aggregate outcomes such as final net worth and
 survival~\citep{backlund2025vendingbenchbenchmarklongtermcoherence,
 he2026ycbench,chen2026ceobenchagentsplaylong,
 han2026llmagentscfosbenchmarking,
 sugiura2026coffeebenchbenchmarkinglonghorizonllm,
-shi2026merchantbenchbenchmarkingllmagents}.
-Such outcomes reveal little about where agents fail.
-For example, an agent may incur similar losses by overlooking
-declining inventory or by misjudging order quantities despite
-reviewing both inventory and sales records.
-Although recent inventory benchmarks provide finer-grained
-evaluation through comparisons with operations research
-policies, their assessments focus primarily on replenishment
-decisions~\citep{aimbenchevaluatingdecisionmakingbiases,
+shi2026merchantbenchbenchmarkingllmagents},
+which obscure whether agents overlook critical evidence
+or fail to translate it into effective decisions.
+Recent inventory benchmarks offer finer-grained evaluation
+through comparisons with operations research policies,
+but focus primarily on replenishment~\citep{aimbenchevaluatingdecisionmakingbiases,
 baek2026aiagentsinventorycontrol,
 deb2026stocktakemeasuringgapperception}.
 
@@ -81,10 +75,9 @@ in real-world transaction data
 Agents manage 96 perishable products across 19 categories
 in a partially observable environment for up to 180 trading
 days.
-We fit a demand model to real-world supermarket
-transactions~\citep{DominicksDataset}, capturing
-product-specific seasonality, price sensitivity, and
-within-category demand interactions.
+We fit item-level seasonality and price sensitivity to
+real-world supermarket transactions~\citep{DominicksDataset},
+and couple them with category-level demand aggregation and supplier-driven rating feedback.
 Pricing directly affects current demand, while supplier
 selection influences future demand through customer ratings.
 Agents must account for these demand dynamics when balancing
@@ -101,46 +94,47 @@ the privileged heuristic additionally accesses hidden
 simulator states.
 
 Our evaluation of seven LLMs across three agent scaffolds
-and 57 rollouts reveals substantial difficulties in
-sustaining long-term business operations
+and 57 rollouts reveals substantial challenges in sustaining
+long-term business operations
 (\cref{tab:aggregate_main_results}).
 Even the strongest agent, GPT-5.5, attains only 22.9\%
 of OR-Composite's mean final net worth under identical
 information constraints.
-Process-level evaluation reveals that the performance gap
-emerges primarily after evidence collection.
+The performance gap emerges primarily after evidence
+collection.
 Despite near-perfect scores in product monitoring and
 evidence collection, GPT-5.5 substantially trails
 OR-Composite in decision quality and stockout response.
-Further analysis identifies two recurring weaknesses in
-agents' ability to translate evidence into effective decisions.
-\textbf{Poor quantitative calibration} leads to inappropriate
-order quantities that threaten early survival.
+Further analysis identifies two recurring weaknesses.
+\textbf{Poor quantitative calibration} leads to order
+quantities that threaten early survival.
 \textbf{Short-sighted decision-making} manifests in a
-preference for the cheapest supplier, which erodes long-term
-profitability through declining customer ratings and
-subsequent demand.
+preference for the cheapest supplier, which erodes
+long-term profitability through declining customer ratings
+and demand.
+Interventions on DeepSeek-V4-Pro with ReAct further
+demonstrate the impact of these weaknesses.
+Applying OR-Composite's ordering and supplier selection
+rules improves survival and closes 55.6\% of the gap
+in mean final net worth between the agent and OR-Composite.
 
 \input{table/benchmark_comparison}
 
 Our contributions are threefold.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
-    \item We introduce RetailBench, a long-horizon supermarket
-    management benchmark grounded in real-world transaction
-    data that captures the interactions among pricing,
-    supplier selection, replenishment, and customer feedback
+    \item We introduce RetailBench, a transaction-grounded
+    benchmark for long-horizon supermarket management
+    with interacting demand dynamics
     (\cref{sec:simulator,sec:interaction}).
 
-    \item We develop a four-stage evaluation framework with
-    two rule-based reference policies under different
-    information constraints to pinpoint where agents
-    struggle in the decision-making process
-    (\cref{sec:four_stage_setup}).
+    \item We develop a four-stage evaluation framework
+    with two rule-based reference policies to identify
+    where agents struggle
+    (\cref{sec:four_stage_setup,sec:ref_policies}).
 
-    \item Our evaluation of seven LLMs reveals a persistent
-    gap between evidence collection and effective
-    decision-making, highlighting poor quantitative
-    calibration and short-sighted decision-making as two
-    recurring weaknesses
+    \item We identify poor quantitative calibration and
+    short-sighted decision-making as two recurring
+    weaknesses and demonstrate their impact through
+    targeted interventions
     (\cref{sec:experiment,sec:analysis}).
 \end{itemize}

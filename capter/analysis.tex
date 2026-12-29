@@ -36,17 +36,16 @@ rate in 44.0\% of cases.
 Switching to such a supplier would cost a median of just
 0.14\% of available cash.
 
-A controlled $2\times 2$ ablation on OR-Composite identifies
-customer ratings as the primary channel through which
-low-cost sourcing affects long-term profitability.
-Switching to the cheapest quote reduces final net worth
-by 87.7\%.
-Although procurement savings largely offset additional
-refunds, declining customer ratings depress subsequent
-demand, reducing gross sales from 380.9k to 206.1k.
-Removing the effect of ratings on demand eliminates this
-loss (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation}
-in Appendix~\ref{appendix:ablation}).
+Under the simulator's rating-feedback channel
+(Equation~\ref{eq:review}), a controlled $2\times 2$ ablation
+on OR-Composite isolates how low-cost sourcing erodes long-term
+profitability (Table~\ref{tab:t11_ablation} in
+Appendix~\ref{appendix:ablation}; see
+Table~\ref{tab:channel_ablation} for signal ablations).
+Switching to the cheapest quote cuts final net worth by 87.7\%
+and gross sales revenue from 380.9k to 206.1k, whereas
+disabling rating-to-demand feedback eliminates this penalty as
+procurement savings offset extra refunds.
 
 \paragraph{Pricing.}
 Across all 57 rollouts, LLM agents achieve a mean pricing
@@ -63,8 +62,9 @@ undermine effective pricing.
 LLM agents struggle to match replenishment quantities to
 anticipated demand, averaging 41.3\% across all 57 rollouts on
 $S_3^{\mathrm{qty}}$ compared with 92.4\% for OR-Composite.
-Under-ordering accounts for 40.5\% of eligible order lines,
-far exceeding the 5.8\% attributed to over-ordering.
+Pooled across all eligible order lines (53.7\% adequate),
+under-ordering accounts for 40.5\%, far exceeding the 5.8\%
+attributed to over-ordering.
 
 These errors carry distinct operational costs.
 The stockout rate rises from 34.2\% for adequate orders
@@ -80,8 +80,8 @@ Across the 55 rollouts with eligible events,
 LLM agents average 20.9\% on $S_4$, compared with 57.8\%
 for OR-Composite and 85.9\% for the privileged heuristic.
 
-An analysis of 1{,}514 actionable stockouts reveals two
-recurring failures.
+At the event level, pooling all 1{,}514 actionable stockouts
+reveals two recurring failures.
 LLM agents place incorrectly sized orders after 34.3\%
 of stockouts and place no new orders after another 41.9\%.
 Only 23.8\% of stockouts receive adequate replenishment.
@@ -100,6 +100,14 @@ Appendix~\ref{appendix:evaluation}).
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Rank correlations between process scores and survival.}
+The All rollouts column reports Spearman's $\rho$ across
+57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
+intervals.
+Within reports correlations after subtracting model means
+for the six LLMs evaluated with multiple scaffolds.
+Seeds reports mean pairwise rank correlations across seeds.}
+\label{tab:survival_association}
 \small
 \setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lcrr@{}}
@@ -115,14 +123,6 @@ Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \
 Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Rank correlations between process scores and survival.}
-The All rollouts column reports Spearman's $\rho$ across
-57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
-intervals.
-Within reports correlations after subtracting model means
-for the six LLMs evaluated with multiple scaffolds.
-Seeds reports mean pairwise rank correlations across seeds.}
-\label{tab:survival_association}
 \end{table}
 
 Decision quality $S_3$ exhibits the strongest association
