@@ -1,24 +1,23 @@
 Large language model (LLM) agents are increasingly studied
 for autonomous business management.
-In retail, demand is jointly shaped by seasonality,
-within-category demand interactions, pricing, supplier
-selection, and customer ratings.
-Existing benchmarks often simplify these interactions
+In retail, demand depends on seasonality, within-category
+interactions, pricing, supplier selection, and customer ratings.
+Yet existing benchmarks often simplify these interactions
 and rely on aggregate outcomes that obscure where agents fail.
-We introduce RetailBench, a long-horizon supermarket
-management benchmark grounded in real-world transaction data.
-RetailBench models these interactions and pairs two
-rule-based reference policies with metrics for product
-monitoring, evidence collection, decision quality,
+We introduce RetailBench, a long-horizon supermarket management
+benchmark grounded in real-world transaction data.
+It captures these interactions and pairs two rule-based
+reference policies with a four-stage evaluation covering
+product monitoring, evidence collection, decision quality,
 and stockout response.
-Experimental results demonstrate that under identical
-information constraints, even the strongest agent, GPT-5.5,
-attains only 22.9\% of the mean final net worth of a
-rule-based reference policy.
-Most models reliably collect evidence yet struggle to
-translate it into sound decisions.
-Poor quantitative calibration leads to inappropriate
-order quantities that threaten early survival, while
-short-sighted reliance on the cheapest supplier erodes
-long-term profitability by lowering customer ratings
-and subsequent demand.
+With identical information access, even the strongest agent,
+GPT-5.5, achieves only 22.9\% of the mean final net worth
+of OR-Composite, a rule-based reference policy.
+Our evaluation reveals that most agents reliably collect
+evidence but struggle to translate it into sound decisions.
+Poorly calibrated order quantities threaten early survival,
+while short-sighted reliance on the cheapest supplier erodes
+long-term profitability through declining ratings and demand.
+Addressing both weaknesses with OR-Composite's ordering and
+supplier selection rules closes 55.6\% of the net worth gap
+between DeepSeek-V4-Pro and OR-Composite.

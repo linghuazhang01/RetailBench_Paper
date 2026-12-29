@@ -1,6 +1,3 @@
-\section{Analysis}
-\label{sec:analysis}
-
 The performance gap between LLM agents and reference policies
 emerges primarily after evidence collection.
 We examine individual decision components
@@ -26,9 +23,9 @@ reveal two recurring weaknesses.
 LLM agents frequently prioritize immediate procurement savings
 over product quality.
 The cheapest quote accounts for 55.7\% of their orders,
-compared with 11.8\% for OR-Composite.
+compared with 12.8\% for OR-Composite.
 This preference coincides with a return rate more than twice
-that of OR-Composite (10.0\% versus 4.3\%).
+that of OR-Composite (10.0\% versus 4.4\%).
 
 Supplier performance records further reveal a gap between
 evidence collection and purchasing decisions.
@@ -39,22 +36,22 @@ rate in 44.0\% of cases.
 Switching to such a supplier would cost a median of just
 0.14\% of available cash.
 
-A controlled $2\times 2$ ablation on OR-Composite identifies
-customer ratings as the primary channel through which
-low-cost sourcing affects long-term profitability.
-Switching to the cheapest quote reduces final net worth
-by 89.0\%.
-Although procurement savings largely offset additional
-refunds, declining customer ratings depress subsequent
-demand, reducing gross sales from 377.2k to 206.9k.
-Removing the effect of ratings on demand eliminates this
-loss (Tables~\ref{tab:channel_ablation} and~\ref{tab:t11_ablation}
-in Appendix~\ref{appendix:ablation}).
+Under the simulator's rating-feedback channel
+(Equation~\ref{eq:review}), a controlled $2\times 2$ ablation
+on OR-Composite isolates how low-cost sourcing erodes long-term
+profitability (Table~\ref{tab:t11_ablation} in
+Appendix~\ref{appendix:ablation}; see
+Table~\ref{tab:channel_ablation} for signal ablations).
+Switching to the cheapest quote cuts final net worth by 87.7\%
+and gross sales revenue from 380.9k to 206.1k, whereas
+disabling rating-to-demand feedback eliminates this penalty as
+procurement savings offset extra refunds.
 
 \paragraph{Pricing.}
-LLM agents capture 64.0\% of the reference profit defined
-in Equation~\ref{eq:price}, compared with 79.7\% for
-OR-Composite and 84.9\% for the privileged heuristic.
+Across all 57 rollouts, LLM agents achieve a mean pricing
+score of 64.0\% relative to the reference profit defined
+in Equation~\ref{eq:price}, compared with 80.5\% for
+OR-Composite and 83.7\% for the privileged heuristic.
 GLM-5.1 achieves the highest pricing score among LLMs at
 80.7\%, yet its order quantity score reaches only 15.8\%,
 and its mean survival is 56.1 days.
@@ -63,10 +60,11 @@ undermine effective pricing.
 
 \paragraph{Order quantity.}
 LLM agents struggle to match replenishment quantities to
-anticipated demand, averaging 41.3\% on
-$S_3^{\mathrm{qty}}$ compared with 92.7\% for OR-Composite.
-Under-ordering accounts for 40.5\% of eligible order lines,
-far exceeding the 5.8\% attributed to over-ordering.
+anticipated demand, averaging 41.3\% across all 57 rollouts on
+$S_3^{\mathrm{qty}}$ compared with 92.4\% for OR-Composite.
+Pooled across all eligible order lines (53.7\% adequate),
+under-ordering accounts for 40.5\%, far exceeding the 5.8\%
+attributed to over-ordering.
 
 These errors carry distinct operational costs.
 The stockout rate rises from 34.2\% for adequate orders
@@ -78,11 +76,12 @@ increases from 2.5\% to 17.0\% for oversized orders.
 
 Difficulties in calibrating replenishment quantities extend
 to stockout recovery.
-LLM agents average 20.9\% on $S_4$, compared with 56.9\%
-for OR-Composite and 85.8\% for the privileged heuristic.
+Across the 55 rollouts with eligible events,
+LLM agents average 20.9\% on $S_4$, compared with 57.8\%
+for OR-Composite and 85.9\% for the privileged heuristic.
 
-An analysis of 1{,}514 actionable stockouts reveals two
-recurring failures.
+At the event level, pooling all 1{,}514 actionable stockouts
+reveals two recurring failures.
 LLM agents place incorrectly sized orders after 34.3\%
 of stockouts and place no new orders after another 41.9\%.
 Only 23.8\% of stockouts receive adequate replenishment.
@@ -101,6 +100,14 @@ Appendix~\ref{appendix:evaluation}).
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Rank correlations between process scores and survival.}
+The All rollouts column reports Spearman's $\rho$ across
+57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
+intervals.
+Within reports correlations after subtracting model means
+for the six LLMs evaluated with multiple scaffolds.
+Seeds reports mean pairwise rank correlations across seeds.}
+\label{tab:survival_association}
 \small
 \setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lcrr@{}}
@@ -116,14 +123,6 @@ Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \
 Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Rank correlations between process scores and survival.}
-The All rollouts column reports Spearman's $\rho$ across
-57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
-intervals.
-Within reports correlations after subtracting model means
-for the six LLMs evaluated with multiple scaffolds.
-Seeds reports mean pairwise rank correlations across seeds.}
-\label{tab:survival_association}
 \end{table}
 
 Decision quality $S_3$ exhibits the strongest association
@@ -155,10 +154,10 @@ Appendix~\ref{appendix:ablation}).
 Severe under-ordering leads to bankruptcy regardless of
 supplier quality.
 At intermediate replenishment levels, quality-based sourcing
-extends mean survival from 142 to 180 days.
+extends mean survival from 138 to 180 days.
 Once replenishment is sufficient, both sourcing policies
-survive for nearly 180 days, but choosing the cheapest
-supplier reduces final net worth by 91.7\%.
+complete all 180 days, but choosing the cheapest
+supplier reduces final net worth by 87.7\%.
 Accurate replenishment thus helps sustain daily operations,
 while supplier quality becomes increasingly important for
 long-term profitability.
@@ -189,5 +188,5 @@ complete 180 days and raises mean final net worth to 52{,}418.
 The joint gain exceeds the sum of the individual gains
 by 26{,}463, indicating that accurate replenishment and
 better supplier selection reinforce each other.
-Together, these interventions close 55.2\% of the net worth
+Together, these interventions close 55.6\% of the net worth
 gap between the original agent and OR-Composite.

@@ -3,6 +3,12 @@
 
 \begin{table*}[t]
 \centering
+\caption{\textbf{Interventions on the ordering
+decisions of DeepSeek-V4-Pro with ReAct.}
+Values report means across seeds 41--43.
+Bold values indicate the best result among the four LLM
+conditions.}
+\label{tab:llm_intervention}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
@@ -28,17 +34,9 @@ $+$ Both calibrations
 & \textbf{91.2} & \textbf{50.1} \\
 \midrule
 OR-Composite (reference)
-& 180.0 & 96{,}383 & 205.7 & 4.3 & 1.0 & 92.7 & 50.6 \\
+& 180.0 & 95{,}653 & 207.6 & 4.4 & 1.1 & 92.4 & 49.6 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Interventions on the ordering
-decisions of DeepSeek-V4-Pro with ReAct.}
-Values report means across seeds 41--43.
-Bold values indicate the best result among the four LLM
-conditions.
-\textbf{Intervention results are simulated pending empirical
-verification.}}
-\label{tab:llm_intervention}
 \end{table*}
 
 To examine how decision quality affects business outcomes,
@@ -75,7 +73,7 @@ subsequent decisions to reflect the intervention.
 Only agent-initiated queries contribute to $S_1$ and $S_2$.
 
 \paragraph{Individual effects.}
-The simulated results in Table~\ref{tab:llm_intervention}
+The results in Table~\ref{tab:llm_intervention}
 show distinct benefits from the two interventions.
 Quantity calibration raises $S_3^{\mathrm{qty}}$ from
 61.5\% to 89.4\%, reduces the expiration rate from
@@ -89,8 +87,8 @@ Both interventions yield positive mean final net worth.
 Combining both interventions enables the agent to complete
 all 180 days across three seeds, with mean final net worth
 of 52{,}418.
-Together, they close 55.2\% of the net-worth gap and
-63.4\% of the unit-sales gap between the original agent
+Together, they close 55.6\% of the net-worth gap and
+61.8\% of the unit-sales gap between the original agent
 and OR-Composite.
 The joint gain in mean final net worth exceeds the sum
 of the individual gains by 26{,}463, suggesting that

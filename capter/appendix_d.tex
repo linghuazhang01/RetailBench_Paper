@@ -3,6 +3,13 @@
 
 \begin{table}[t]
 \centering
+\caption{\textbf{Supplier-signal and sourcing-rule ablations on seeds 41--43.}
+Values report mean $\pm$ SD across seeds 41--43 under the five-day
+bankruptcy rule (matched controls from an independent ablation batch).
+Paired $\Delta$ averages per-seed percentage net-worth changes relative
+to each policy's original control; Return reports the mean unit return
+ratio.}
+\label{tab:channel_ablation}
 \scriptsize
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}lrrr@{}}
@@ -12,20 +19,14 @@ Policy / sourcing rule & Net worth & Paired $\Delta$ (\%) & Return (\%) \\
 \multicolumn{4}{@{}l}{\textbf{Privileged Heuristic}} \\
 Original (contemporaneous $\theta$) & 137{,}891 $\pm$ 15{,}043 & -- & 2.0 \\
 Supplier-rating proxy & 78{,}865 $\pm$ 11{,}970 & $-42.5 \pm 9.5$ & 5.8 \\
-Cheapest-quote sourcing & 8{,}684 $\pm$ 5{,}042 & $-93.8 \pm 3.6$ & 14.6 \\
+Cheapest (masked quality) & 8{,}684 $\pm$ 5{,}042 & $-93.8 \pm 3.6$ & 14.6 \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{OR-Composite}} \\
 Original (return upper bound) & 95{,}653 $\pm$ 14{,}012 & -- & 4.4 \\
 Supplier-rating proxy & 93{,}285 $\pm$ 11{,}656 & $-2.3 \pm 2.4$ & 4.1 \\
-Cheapest-quote sourcing & 15{,}796 $\pm$ 7{,}069 & $-84.0 \pm 5.6$ & 13.2 \\
+Cheapest (masked returns) & 15{,}796 $\pm$ 7{,}069 & $-84.0 \pm 5.6$ & 13.2 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Supplier-signal and sourcing-rule ablations on seeds 41--43.}
-Values report mean $\pm$ SD across seeds 41--43 under the five-day
-bankruptcy rule (matched controls from an independent ablation batch).
-Paired $\Delta$ averages per-seed percentage net-worth changes relative
-to each policy's original control; Return reports the mean return ratio.}
-\label{tab:channel_ablation}
 \end{table}
 
 Table~\ref{tab:channel_ablation} tests how sourcing rules and quality
@@ -46,6 +47,14 @@ to sourcing behavior rather than isolating a pure information effect.
 
 \begin{table*}[t]
 \centering
+\caption{\textbf{Controlled $2\times 2$ sourcing $\times$ rating-feedback ablation on OR-Composite (seeds 41--43).}
+Pricing and replenishment rules remain unchanged; only the supplier at
+\texttt{place\_order} is swapped to the lowest visible quote, and the
+rating-to-demand channel ($\rho^{\mathrm{rev}}_{jt}$) is switched on or
+off while returns and refunds remain active.
+Mean net-worth interaction is $+84{,}181$ (positive on 3/3 seeds:
+79{,}314, 84{,}045, 89{,}184).}
+\label{tab:t11_ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrrrrrr@{}}
@@ -58,23 +67,24 @@ OR quality-first & Off & 180.0 $\pm$ 0.0 & 106{,}759 $\pm$ 12{,}777 & 398{,}182 
 Cheapest quote   & Off & 180.0 $\pm$ 0.0 & 107{,}051 $\pm$ 8{,}368  & 400{,}345 & 54{,}937 & 169{,}295 & 13.8 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Controlled $2\times 2$ sourcing $\times$ rating-feedback ablation on OR-Composite (seeds 41--43).}
-Pricing and replenishment rules remain unchanged; only the supplier at
-\texttt{place\_order} is swapped to the lowest visible quote, and the
-rating-to-demand channel ($\rho^{\mathrm{rev}}_{jt}$) is switched on or
-off while returns and refunds remain active.
-Mean net-worth interaction is $+84{,}181$ (positive on 3/3 seeds:
-79{,}314, 84{,}045, 89{,}184).}
-\label{tab:t11_ablation}
 \end{table*}
 
 \begin{table*}[t]
 \centering
+\caption{\textbf{Controlled $2\times 3$ sourcing $\times$ order-sizing ablation on OR-Composite (seeds 41--43).}
+The $(s,S)$ reorder point and order-up-to target are scaled by
+$0.25\times$, $0.45\times$, or $1.00\times$ while holding pricing rules
+fixed.
+Quality-first sourcing improves final net worth across
+all three seeds at $0.45\times$ and $1.00\times$,
+while both sourcing rules lead to early bankruptcy
+at $0.25\times$.}
+\label{tab:t13_ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
-Order-sizing scale & Sourcing rule & Days (180d) & Net worth & Sales & Return (\%) & OR $-$ Cheapest ($\Delta$ days / $\Delta$ NW) \\
+Order-sizing scale & Sourcing rule & Days (180d) & Net worth & Units sold & Return (\%) & OR $-$ Cheapest ($\Delta$ days / $\Delta$ NW) \\
 \midrule
 $0.25\times$ (severe under)   & OR quality-first &  88.7 $\pm$ 7.4 (0/3) & $-$1{,}963 $\pm$ 402     &  27{,}302 &  3.8 & \multirow{2}{*}{$+$4.0 / $+$78} \\
 $0.25\times$ (severe under)   & Cheapest quote   &  84.7 $\pm$ 7.2 (0/3) & $-$2{,}041 $\pm$ 330     &  23{,}625 & 14.4 & \\
@@ -82,16 +92,10 @@ $0.25\times$ (severe under)   & Cheapest quote   &  84.7 $\pm$ 7.2 (0/3) & $-$2{
 $0.45\times$ (moderate under) & OR quality-first & 180.0 $\pm$ 0.0 (3/3) & 41{,}133 $\pm$ 18{,}185  & 145{,}560 &  4.6 & \multirow{2}{*}{$+$42.0 / $+$42{,}323} \\
 $0.45\times$ (moderate under) & Cheapest quote   & 138.0 $\pm$ 21.0 (0/3) & $-$1{,}190 $\pm$ 471    &  66{,}906 & 14.2 & \\
 \midrule
-$1.00\times$ (calibrated OR)  & OR quality-first & 180.0 $\pm$ 0.0 (3/3) & 95{,}653 $\pm$ 14{,}012  & 207{,}615 &  4.4 & \multirow{2}{*}{$+$0.0 / $+$83{,}889} \\
+$1.00\times$ (calibrated OR)  & OR quality-first & 180.0 $\pm$ 0.0 (3/3) & 95{,}653 $\pm$ 14{,}012  & 207{,}615 &  4.4 & \multirow{2}{*}{0.0 / $+$83{,}889} \\
 $1.00\times$ (calibrated OR)  & Cheapest quote   & 180.0 $\pm$ 0.0 (3/3) & 11{,}763 $\pm$ 7{,}103   & 122{,}672 & 13.4 & \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Controlled $2\times 3$ sourcing $\times$ order-sizing ablation on OR-Composite (seeds 41--43).}
-The $(s,S)$ reorder point and order-up-to target are scaled by
-$0.25\times$, $0.45\times$, or $1.00\times$ while holding pricing rules
-fixed.
-All paired deltas hold in sign on 3/3 seeds.}
-\label{tab:t13_ablation}
 \end{table*}
 
 \paragraph{Isolating rating-mediated demand erosion.}
@@ -115,7 +119,7 @@ positive on 10/10 seeds).
 
 \paragraph{Sourcing versus order-sizing interaction.}
 Table~\ref{tab:t13_ablation} crosses supplier selection with proportional
-scaling of OR-Composite's $(s,S)$ targets across seeds 41--43.
+scaling of OR-Composite's $(s_j,\bar S_j)$ targets across seeds 41--43.
 Under severe under-ordering ($0.25\times$),
 both sourcing rules lead to early bankruptcy,
 with mean survival times of 88.7 and 84.7 days
