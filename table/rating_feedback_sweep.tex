@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Controlled $3\times 4$ sourcing-rule $\times$ rating-feedback sweep on OR-Composite (seeds 41--43).}
+Pricing, replenishment, and cash-allocation rules remain fixed to OR-Composite; only the executed supplier at \texttt{place\_order} is switched among quality-first (lowest 95\% Jeffreys return-rate upper bound), risk-adjusted margin (maximizing $p_{jt}(1-\hat u_{jkt})-c_{jkt}$), and cheapest visible quote, while scaling the rating-to-demand term by $\lambda \in \{0.00, 0.25, 0.50, 1.00\}$ in $[1+\lambda\rho^{\mathrm{rev}}_{jt}+\rho^{\mathrm{news}}_{jt}]_+$.
+All 36 runs complete 180 days.
+$\Delta$\,NW is the percentage change in mean net worth relative to quality-first at the same $\lambda$; Rating is the mean star rating of reviews generated during the episode; Zero-attr.\ is the share of attraction evaluations clipped to zero.
+Bold marks the highest mean net worth at each $\lambda$.}
+\label{tab:t11_ablation}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}clrrrrrrrr@{}}
+\toprule
+$\lambda$ & Sourcing rule & Net worth (mean $\pm$ SD) & $\Delta$\,NW (\%) & Gross (k) & Refunds (k) & Buy (k) & Return (\%) & Rating & Zero-attr.\ (\%) \\
+\midrule
+\multirow{3}{*}{$0.00$}
+ & Quality-first        & 106{,}759 $\pm$ 12{,}777 & --       & 398.2 & 20.6 & 203.5 &  5.2 & 4.11 & 0.00 \\
+ & Risk-adjusted margin & \textbf{112{,}868} $\pm$ 11{,}313 & $+$5.7  & 396.8 & 26.3 & 189.5 &  6.7 & 3.80 & 0.00 \\
+ & Cheapest quote       & 107{,}051 $\pm$  8{,}368 & $+$0.3  & 400.3 & 54.9 & 169.3 & 13.8 & 2.38 & 0.00 \\
+\midrule
+\multirow{3}{*}{$0.25$}
+ & Quality-first        & 103{,}155 $\pm$ 12{,}057 & --       & 395.7 & 19.7 & 205.0 &  5.0 & 4.15 & 0.00 \\
+ & Risk-adjusted margin & \textbf{106{,}084} $\pm$  9{,}696 & $+$2.8  & 385.1 & 25.2 & 185.8 &  6.6 & 3.82 & 0.00 \\
+ & Cheapest quote       &  86{,}820 $\pm$  7{,}779 & $-$15.8 & 362.2 & 50.4 & 155.8 & 13.9 & 2.35 & 0.00 \\
+\midrule
+\multirow{3}{*}{$0.50$}
+ & Quality-first        & \textbf{102{,}857} $\pm$ 11{,}829 & --       & 390.2 & 18.3 & 201.0 &  4.7 & 4.21 & 0.03 \\
+ & Risk-adjusted margin &  98{,}801 $\pm$ 11{,}540 & $-$3.9  & 372.9 & 23.5 & 182.5 &  6.4 & 3.86 & 0.05 \\
+ & Cheapest quote       &  62{,}712 $\pm$  9{,}064 & $-$39.0 & 313.1 & 43.2 & 137.3 & 13.8 & 2.37 & 0.24 \\
+\midrule
+\multirow{3}{*}{$1.00$}
+ & Quality-first        &  \textbf{95{,}653} $\pm$ 14{,}012 & --       & 380.9 & 17.0 & 200.1 &  4.4 & 4.28 & 2.68 \\
+ & Risk-adjusted margin &  83{,}785 $\pm$ 14{,}307 & $-$12.4 & 342.0 & 20.4 & 168.6 &  6.2 & 3.89 & 4.62 \\
+ & Cheapest quote       &  11{,}763 $\pm$  7{,}103 & $-$87.7 & 206.1 & 27.8 &  92.8 & 13.4 & 2.46 & 10.42 \\
+\bottomrule
+\end{tabular}
+\end{table*}

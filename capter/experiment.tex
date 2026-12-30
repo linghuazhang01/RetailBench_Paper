@@ -37,20 +37,20 @@ for each model. Red highlights the best LLM at each stage.}
 
 LLM agents perform substantially better at gathering information
 than at acting on it (Figure~\ref{fig:four_stage_scores}).
-Across 57 rollouts (55 eligible for $S_4$), mean scores decline
+Across 57 rollouts (54 eligible for $S_4$), mean scores decline
 from 75.4\% for product monitoring ($S_1$) and 68.0\% for evidence
-collection ($S_2$) to 42.1\% for decision quality ($S_3$) and
-20.9\% for stockout response ($S_4$).
+collection ($S_2$) to 43.6\% for decision quality ($S_3$) and
+28.0\% for stockout response ($S_4$).
 
 Five of seven models exceed 70\% on both $S_1$ and $S_2$,
 yet thorough evidence collection does not guarantee sound decisions.
 Despite a 66.0-point gap in $S_2$ (97.5\% vs.\ 31.5\%),
 Kimi-K2.6 and GLM-5.1 achieve nearly identical $S_3$ scores
-(43.8\% vs.\ 43.3\%).
+(46.8\% vs.\ 44.8\%).
 
 Even GPT-5.5 achieves near-perfect monitoring (99.9\%) and
-evidence collection (98.6\%) but scores only 60.9\% on decision
-quality and 31.8\% on stockout response, trailing OR-Composite
-by 13.3 and 26.0 percentage points, respectively.
+evidence collection (98.6\%) but scores only 62.6\% on decision
+quality and 37.9\% on stockout response, trailing OR-Composite
+by 11.8 and 31.0 percentage points, respectively.
 Section~\ref{sec:analysis} examines why agents struggle to
 translate evidence into effective decisions.

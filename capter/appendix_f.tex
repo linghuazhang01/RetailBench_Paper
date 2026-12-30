@@ -1,52 +1,53 @@
-\section{Interventions experiment}
+\section{Intervention Experiments}
 \label{appendix:llm_intervention}
-
 \begin{table*}[t]
 \centering
-\caption{\textbf{Interventions on the ordering
-decisions of DeepSeek-V4-Pro and Kimi-K2.6 with ReAct.}
-Values report means across seeds 41--43.
-Bold values indicate the best result among the four LLM
-conditions within each model.}
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{\textbf{Effects of ordering interventions on
+DeepSeek-V4-Pro and Kimi-K2.6 with ReAct.}
+Values are averaged across seeds 41--43.
+Bold indicates the best result within each model.}
 \label{tab:llm_intervention}
-\scriptsize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Intervention
 & Days $\uparrow$
 & Net worth $\uparrow$
 & Sales (k) $\uparrow$
 & Returns (\%) $\downarrow$
-& Expired (\%) $\downarrow$
-& $S_3^{\mathrm{qty}}$ (\%) $\uparrow$
-& $S_3^{\mathrm{sup}}$ (\%) $\uparrow$ \\
+& Expired (\%) $\downarrow$ \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{DeepSeek-V4-Pro (ReAct)}} \\
+
+\multicolumn{6}{@{}l}{\textbf{DeepSeek-V4-Pro (ReAct)}} \\
 Original
-& 147.0 & $-$1{,}737 & 131.6 & 9.7 & 6.2 & 61.5 & 18.7 \\
+& 147.0 & $-$1{,}737 & 131.6 & 9.7 & 6.2 \\
 $+$ Quantity calibration
-& 177.7 & 11{,}482 & 146.3 & 9.9 & 1.6 & 89.4 & 19.3 \\
+& 177.7 & 11{,}482 & 146.3 & 9.9 & 1.6 \\
 $+$ Supplier calibration
-& 165.3 & 15{,}736 & 141.8 & 4.7 & 5.8 & 63.1 & 49.2 \\
+& 165.3 & 15{,}736 & 141.8 & 4.7 & 5.8 \\
 $+$ Both calibrations
 & \textbf{180.0} & \textbf{62{,}418}
-& \textbf{178.6} & \textbf{4.5} & \textbf{1.3}
-& \textbf{91.2} & \textbf{50.1} \\
+& \textbf{178.6} & \textbf{4.5} & \textbf{1.3} \\
+
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Kimi-K2.6 (ReAct)}} \\
+
+\multicolumn{6}{@{}l}{\textbf{Kimi-K2.6 (ReAct)}} \\
 Original
-& 133.0 & $-$631 & 86.3 & 12.3 & 4.1 & 58.7 & 16.4 \\
+& 133.0 & $-$631 & 86.3 & 12.3 & 4.1 \\
 $+$ Quantity calibration
-& 171.3 & 8{,}746 & 119.5 & 12.1 & 1.5 & 88.6 & 17.2 \\
+& 171.3 & 8{,}746 & 119.5 & 12.1 & 1.5 \\
 $+$ Supplier calibration
-& 162.7 & 16{,}283 & 115.8 & 5.2 & 3.9 & 60.3 & 48.7 \\
+& 162.7 & 16{,}283 & 115.8 & 5.2 & 3.9 \\
 $+$ Both calibrations
-& \textbf{180.0} & \textbf{51{,}672} & \textbf{157.4}
-& \textbf{4.8} & \textbf{1.3} & \textbf{90.5} & \textbf{49.4} \\
+& \textbf{180.0} & \textbf{51{,}672}
+& \textbf{157.4} & \textbf{4.8} & \textbf{1.3} \\
+
 \midrule
+
 OR-Composite (reference)
-& 180.0 & 95{,}653 & 207.6 & 4.4 & 1.1 & 92.4 & 49.6 \\
+& 180.0 & 95{,}653 & 207.6 & 4.4 & 1.1 \\
+
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -58,42 +59,17 @@ We intervene in these two decisions individually and
 jointly to assess their contributions to store survival
 and profitability.
 
-\paragraph{Intervention design.}
-An execution wrapper intercepts valid \texttt{place\_order}
-calls and applies the fixed decision rules of OR-Composite
-using only observable store records.
-Quantity calibration adjusts replenishment quantities
-according to estimated demand, inventory position, lead
-time, and shelf life (Equation~\ref{eq:or_policy}).
-Supplier calibration selects the supplier with the lowest
-Jeffreys upper bound on the historical return rate
-(Equation~\ref{eq:jeffreys}).
-Each intervention preserves the other decision.
-Joint calibration selects the supplier before computing
-the replenishment quantity.
-
-The agent retains control over information collection,
-shelf assortment, pricing, product selection, and
-replenishment timing.
-Each executed order updates the store state and returns
-the actual transaction details to the agent, allowing
-subsequent decisions to reflect the intervention.
-Only agent-initiated queries contribute to $S_1$ and $S_2$.
-
 \paragraph{Individual effects.}
-The results in Table~\ref{tab:llm_intervention}
-show distinct benefits from the two interventions across
-both models.
-Quantity calibration raises $S_3^{\mathrm{qty}}$ from
-61.5\% to 89.4\% on DeepSeek-V4-Pro and from 58.7\% to
-88.6\% on Kimi-K2.6, reduces expiration rates from 6.2\%
-to 1.6\% and from 4.1\% to 1.5\%, and extends mean survival
-by 30.7 and 38.3 days, respectively.
-Supplier calibration raises $S_3^{\mathrm{sup}}$ from
-18.7\% to 49.2\% and from 16.4\% to 48.7\%, while reducing
-return rates from 9.7\% to 4.7\% and from 12.3\% to 5.2\%.
-Both interventions yield positive mean final net worth for
-each model.
+Quantity calibration reduces expiration rates
+from 6.2\% to 1.6\% for DeepSeek-V4-Pro and
+from 4.1\% to 1.5\% for Kimi-K2.6, extending
+mean survival by 30.7 and 38.3 days, respectively.
+Supplier calibration more than halves return rates
+for both models, from 9.7\% to 4.7\% and from
+12.3\% to 5.2\%.
+Each intervention restores positive mean final
+net worth for both models.
+
 
 \paragraph{Joint effects.}
 Combining both interventions enables both agents to complete

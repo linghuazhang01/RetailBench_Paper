@@ -11,7 +11,7 @@ to each policy's original control; Return reports the mean unit return
 ratio.}
 \label{tab:channel_ablation}
 \scriptsize
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Policy / sourcing rule & Net worth & Paired $\Delta$ (\%) & Return (\%) \\
@@ -38,36 +38,18 @@ OR-Composite; shrunk supplier mean rating for the privileged heuristic,
 which differs from the SKU-level average ratings exposed to LLM agents);
 the final variant replaces quality-based selection with cheapest-quote
 sourcing.
-Switching to cheapest-quote sourcing removes 84.0\% of OR-Composite's
-net worth and 93.8\% of the privileged heuristic's net worth while
-raising return ratios to 13.2--14.6\%.
-Because this intervention jointly removes quality cues and imposes a
-cheapest-quote rule, it quantifies the benchmark's economic sensitivity
-to sourcing behavior rather than isolating a pure information effect.
+Switching to cheapest-quote sourcing leads to an average per-seed
+net-worth reduction of 84.0\% for OR-Composite (mean net worth 15{,}796)
+and 93.8\% for the privileged heuristic, while raising return ratios to
+13.2--14.6\%.
+In OR-Composite, masking return records sets the estimated return rate to
+zero and passes the cheapest quote's unit cost and lead time into
+downstream markup pricing, profitability filtering, and replenishment
+calculations; the resulting lower retail prices partially cushion
+rating-driven demand losses compared with the execution-only supplier
+swap in Table~\ref{tab:t11_ablation}.
 
-\begin{table*}[t]
-\centering
-\caption{\textbf{Controlled $2\times 2$ sourcing $\times$ rating-feedback ablation on OR-Composite (seeds 41--43).}
-Pricing and replenishment rules remain unchanged; only the supplier at
-\texttt{place\_order} is swapped to the lowest visible quote, and the
-rating-to-demand channel ($\rho^{\mathrm{rev}}_{jt}$) is switched on or
-off while returns and refunds remain active.
-Mean net-worth interaction is $+84{,}181$ (positive on 3/3 seeds:
-79{,}314, 84{,}045, 89{,}184).}
-\label{tab:t11_ablation}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrrrr@{}}
-\toprule
-Sourcing rule & Rating $\to$ demand & Days & Net worth & Gross sales & Refunds & Purchase cost & Return (\%) \\
-\midrule
-OR quality-first & On  & 180.0 $\pm$ 0.0 & 95{,}653 $\pm$ 14{,}012 & 380{,}890 & 17{,}032 & 200{,}124 & 4.4 \\
-Cheapest quote   & On  & 180.0 $\pm$ 0.0 & 11{,}763 $\pm$ 7{,}103  & 206{,}117 & 27{,}808 &  92{,}832 & 13.4 \\
-OR quality-first & Off & 180.0 $\pm$ 0.0 & 106{,}759 $\pm$ 12{,}777 & 398{,}182 & 20{,}623 & 203{,}459 & 5.2 \\
-Cheapest quote   & Off & 180.0 $\pm$ 0.0 & 107{,}051 $\pm$ 8{,}368  & 400{,}345 & 54{,}937 & 169{,}295 & 13.8 \\
-\bottomrule
-\end{tabular}
-\end{table*}
+\input{table/rating_feedback_sweep}
 
 \begin{table*}[t]
 \centering
@@ -98,24 +80,30 @@ $1.00\times$ (calibrated OR)  & Cheapest quote   & 180.0 $\pm$ 0.0 (3/3) & 11{,}
 \end{tabular}
 \end{table*}
 
-\paragraph{Isolating rating-mediated demand erosion.}
-To remove pricing-rule confounding present when return records are
-masked, Table~\ref{tab:t11_ablation} keeps OR-Composite's pricing and
-replenishment rules identical and swaps only the executed supplier to
-the lowest visible quote while toggling the simulator's rating-to-demand
-link ($\rho^{\mathrm{rev}}_{jt}$).
-With rating feedback active, cheapest-quote sourcing cuts net worth by
-87.7\% (95{,}653 to 11{,}763) while all three seeds still complete 180
-days.
-With rating feedback off, cheapest-quote sourcing incurs no net-worth
-penalty (107{,}051 versus 106{,}759): extra refunds ($+$34.3k) are
-offset by lower purchase outlays ($-$34.2k).
-Thus, the profit penalty operates through rating-mediated demand erosion
-(gross sales dropping from 380.9k to 206.1k) rather than direct refund
-losses.
-Extending this factorial to ten environment seeds (41--50) confirms the
-same pattern (net-worth interaction $+85{,}526$, 95\% CI [$+$82{,}171, $+$88{,}718],
-positive on 10/10 seeds).
+\paragraph{Sensitivity to rating feedback and sourcing trade-offs.}
+Table~\ref{tab:t11_ablation} compares three execution-time sourcing rules
+under varying rating-to-demand feedback strengths
+$\lambda\in\{0.00,0.25,0.50,1.00\}$, keeping OR-Composite's
+quality-first pricing, replenishment, and cash-allocation rules fixed
+and swapping only the executed supplier at \texttt{place\_order}.
+Relative to quality-first sourcing, cheapest-quote sourcing
+reduces mean final net worth by 15.8\% at $\lambda=0.25$
+and 39.0\% at $\lambda=0.50$, with zero-attraction clipping
+rates of only 0.00\% and 0.24\%, respectively.
+At the default strength ($\lambda=1.00$), mean final net worth falls by
+87.7\% (from 95{,}653 to 11{,}763), with gross sales revenue dropping
+from 380.9k to 206.1k.
+
+The preferred sourcing strategy shifts with feedback strength.
+Risk-adjusted margin outperforms quality-first sourcing by
+5.7\% and 2.8\% at $\lambda=0.00$ and $0.25$, respectively,
+but trails it by 3.9\% and 12.4\% at $\lambda=0.50$ and $1.00$.
+As feedback strengthens, preserving customer ratings and
+long-term demand becomes increasingly valuable.
+Across ten seeds (41--50), enabling full rating feedback
+increases the net-worth advantage of quality-first over
+cheapest-quote sourcing by 85{,}526 on average
+(95\% CI [82{,}171, 88{,}718]), consistently across all seeds.
 
 \paragraph{Sourcing versus order-sizing interaction.}
 Table~\ref{tab:t13_ablation} crosses supplier selection with proportional
@@ -127,5 +115,5 @@ and comparable final net worth ($-$1{,}963 versus $-$2{,}041).
 At moderate under-ordering ($0.45\times$), quality-first sourcing
 separates 180-day completion (41{,}133 net worth) from late insolvency
 (138.0 days, $-$1{,}190 net worth), and under calibrated ordering
-($1.00\times$), both survive while cheapest-quote sourcing destroys
-87.7\% of net worth.
+($1.00\times$), both survive while cheapest-quote sourcing reduces
+final net worth by 87.7\%.

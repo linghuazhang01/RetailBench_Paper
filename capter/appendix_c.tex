@@ -17,11 +17,11 @@ five suppliers with a unique quality maximum.}
 \begin{table}[t]
 \centering
 \caption{\textbf{Seven-day responses to actionable stockouts.}
-*Event-level LLM breakdown covers 1{,}514 actionable events across the
-fully LLM trajectories; OR-Composite (OR-C, 139 events) and
-privileged heuristic (Priv., 219 events) span seeds 41--43.
+*Event-level LLM breakdown covers 1{,}282 actionable events across the
+fully LLM trajectories; OR-Composite (OR-C, 158 events) and
+privileged heuristic (Priv., 289 events) span seeds 41--43.
 Across all evaluated rollouts on seeds 41--43, rollout-level $S_4$
-averages 20.9\% (LLM), 57.8\% (OR-C), and 85.9\% (Priv.).
+averages 28.0\% (LLM), 68.9\% (OR-C), and 80.0\% (Priv.).
 Recovery tracks events with at least one stockout-free sales day within
 seven days; Fill proxy is the imputed seven-day fill proxy defined in
 text.}
@@ -34,9 +34,9 @@ text.}
 \cmidrule(lr){2-4}\cmidrule(l){5-6}
 Response & LLM* & OR-C & Priv. & Recovery & Fill proxy \\
 \midrule
-Adequate order   & 23.8 & 56.1 & 84.9 & 87.8 & 42.2 \\
-Inadequate order & 34.3 & 34.5 & 5.5  & 62.2 & 16.5 \\
-No order         & 41.9 & 9.4  & 9.6  & 49.1 & 12.6 \\
+Adequate order   & 31.7 & 67.7 & 78.2 & 83.5 & 42.6 \\
+Inadequate order & 28.9 & 25.3 & 10.4 & 53.6 & 13.8 \\
+No order         & 39.3 & 7.0  & 11.4 & 39.7 & 12.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -68,26 +68,41 @@ Sales history & 7 d & \multicolumn{2}{l}{(Price: any cost/quote tool)} \\
 \end{table}
 
 \paragraph{Reference demand $\hat d_{jt}(p)$ and competitor sensitivity.}
-On action or event day $t$ with full shelved category
-$\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$,
-noise-free attraction $a_{it}(p)=\exp(\alpha_i+\tilde\beta_{it}p)$,
-and $p_{jt}\!=\!p$ for the focal item,
+We use deterministic, state-conditioned reference demand
+$\hat d_{jt}(p)$ to evaluate $S_3^{\mathrm{price}}$,
+$S_3^{\mathrm{qty}}$, and $S_4$.
+On action or event day $t$, we consider the full shelved category
+$\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$
+and compute noise-free attraction following
+Equation~\ref{eq:attraction},
+$a_{it}(p)=\exp(\alpha_i+\tilde\beta_{it}p)
+[1+\rho^{\mathrm{rev}}_{it}+\rho^{\mathrm{news}}_{it}]_+$,
+using ratings from the preceding 60 days and realized day-$t$
+news shocks.
+Setting $p_{jt}=p$ for the focal item yields
 \begin{equation}
 \begin{aligned}
 \hat d_{jt}(p)
-&= \bar N_t\,\frac{\widehat G_{ct}^{(+j)}(p)}{1+\widehat G_{ct}^{(+j)}(p)} \\
-&\quad \times \frac{a_{jt}(p)}{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
+&= \bar N_t\,\frac{\widehat G_{ct}^{(+j)}(p)}
+{1+\widehat G_{ct}^{(+j)}(p)} \\
+&\quad \times \frac{a_{jt}(p)}
+{\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})},
 \end{aligned}
 \label{eq:ref_demand}
 \end{equation}
-where $\widehat G_{ct}^{(+j)}(p)=\bigl(\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})^3\bigr)^{1/3}$
-and $\bar N_t$ averages available traffic over $t-29,\dots,t$ (computed
-offline by the evaluator; missing traffic yields N/A).
-Retaining temporarily out-of-stock shelved competitors provides a
-standardized reference; restricting competitors solely to items
-participating in the realized demand draw changes actionability for
-11 of 415 complete-window stockouts on OR-Composite (2.65\%) and
-47 of 815 on the privileged heuristic (5.77\%) across seeds 41--43.
+where $\widehat G_{ct}^{(+j)}(p)=
+\bigl(\sum_{i\in\widehat V_{ct}^{(+j)}}a_{it}(p_{it})^3\bigr)^{1/3}$
+and $\bar N_t$ averages available traffic over $t-29,\dots,t$,
+computed offline by the evaluator (N/A if unavailable).
+We set $\hat d_{jt}(p)=0$ whenever the focal attraction
+or total category attraction vanishes.
+
+Retaining temporarily out-of-stock shelved competitors provides
+a standardized reference.
+Restricting competitors to items participating in the realized
+demand draw changes actionability for only 6 of 415 complete-window
+stockouts under OR-Composite (1.45\%) and 40 of 815 under the
+privileged heuristic (4.91\%) across seeds 41--43.
 
 \paragraph{Sourcing ($S_3^{\mathrm{sup}}$) and reconstructed pricing ($S_3^{\mathrm{price}}$).}
 $S_3^{\mathrm{sup}}$ scores 1 when chosen quality satisfies
@@ -111,9 +126,20 @@ $\Pi_a(p_a^\star)\le 0$ are excluded).
 Because $p_a^\star$ is grid-selected rather than a continuous optimum,
 ratios can exceed 1 by $<10^{-6}$.
 
-\paragraph{Stockout event boundaries ($S_4$) and fill proxy.}
-Eligible events are
-$\mathcal{E}=\{(j,t_e): B_{j,t_e}=1,\,t_e+7\le H_\tau,\,\hat d_{j,t_e}\ge 0.5,\,\mathrm{IP}^{\mathrm{close}}_{j,t_e}<\hat d_{j,t_e}\widetilde L_{je}\}$.
+\paragraph{Stockout event eligibility and response ($S_4$).}
+We define eligible stockout events as
+\begin{equation}
+\begin{aligned}
+\mathcal{E}=\{(j,t_e):\;& B_{j,t_e}=1,\quad t_e+7\le H_\tau,\\
+&\hat d_{j,t_e}\ge 0.5,\\
+&\mathrm{IP}^{\mathrm{close}}_{j,t_e}
+<\hat d_{j,t_e}\widetilde L_{je}\}.
+\end{aligned}
+\end{equation}
+A stockout response succeeds ($g_e=1$) if at least one order
+for SKU $j$ within the next seven days ($t_e+1,\dots,t_e+7$)
+satisfies Equation~\ref{eq:qty} using the state-conditioned
+reference demand $\hat d_{j,t_a}$ on the order day.
 Five implementation rules govern $\mathcal{E}$:
 (1) event date $t_e$ subtracts one day from \texttt{end\_today}'s
 post-advance timestamp;

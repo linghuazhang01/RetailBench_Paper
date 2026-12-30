@@ -15,9 +15,8 @@ of purchasing decisions to this gap
 Figure~\ref{fig:decision_components} in
 Appendix~\ref{appendix:evaluation} decomposes decision quality
 $S_3$ into supplier selection, pricing, and order quantity.
-Pricing consistently receives the highest scores across all
-seven LLMs, while supplier selection and order quantity
-reveal two recurring weaknesses.
+Pricing scores are generally high across LLMs, 
+while supplier selection and order quantity reveal two recurring weaknesses.
 
 \paragraph{Supplier selection.}
 LLM agents frequently prioritize immediate procurement savings
@@ -36,62 +35,67 @@ rate in 44.0\% of cases.
 Switching to such a supplier would cost a median of just
 0.14\% of available cash.
 
-Under the simulator's rating-feedback channel
-(Equation~\ref{eq:review}), a controlled $2\times 2$ ablation
-on OR-Composite isolates how low-cost sourcing erodes long-term
-profitability (Table~\ref{tab:t11_ablation} in
-Appendix~\ref{appendix:ablation}; see
-Table~\ref{tab:channel_ablation} for signal ablations).
-Switching to the cheapest quote cuts final net worth by 87.7\%
-and gross sales revenue from 380.9k to 206.1k, whereas
-disabling rating-to-demand feedback eliminates this penalty as
-procurement savings offset extra refunds.
+To examine how rating feedback shapes sourcing
+outcomes, we evaluate three sourcing rules under
+four feedback strengths in OR-Composite
+(Table~\ref{tab:t11_ablation} in
+Appendix~\ref{appendix:ablation}).
+Relative to quality-first sourcing, cheapest-quote
+sourcing yields comparable mean final net worth
+without feedback but reduces it by 15.8\%, 39.0\%,
+and 87.7\% as $\lambda$ increases to 0.25, 0.50,
+and 1.00, respectively.
+Risk-adjusted margin achieves the highest mean
+final net worth at $\lambda\in\{0,0.25\}$, while
+quality-first sourcing performs best at
+$\lambda\in\{0.50,1.00\}$.
 
 \paragraph{Pricing.}
 Across all 57 rollouts, LLM agents achieve a mean pricing
-score of 64.0\% relative to the reference profit defined
-in Equation~\ref{eq:price}, compared with 80.5\% for
-OR-Composite and 83.7\% for the privileged heuristic.
+score of 63.8\% relative to the reference profit defined
+in Equation~\ref{eq:price}, compared with 80.7\% for
+OR-Composite and 83.9\% for the privileged heuristic.
 GLM-5.1 achieves the highest pricing score among LLMs at
-80.7\%, yet its order quantity score reaches only 15.8\%,
+80.2\%, yet its order quantity score reaches only 20.9\%,
 and its mean survival is 56.1 days.
 This disparity illustrates how replenishment errors can
 undermine effective pricing.
 
 \paragraph{Order quantity.}
 LLM agents struggle to match replenishment quantities to
-anticipated demand, averaging 41.3\% across all 57 rollouts on
-$S_3^{\mathrm{qty}}$ compared with 92.4\% for OR-Composite.
-Pooled across all eligible order lines (53.7\% adequate),
-under-ordering accounts for 40.5\%, far exceeding the 5.8\%
+anticipated demand, averaging 46.2\% across all 57 rollouts on
+$S_3^{\mathrm{qty}}$ compared with 92.9\% for OR-Composite.
+Pooled across all eligible order lines (58.8\% adequate),
+under-ordering accounts for 28.8\%, exceeding the 12.5\%
 attributed to over-ordering.
 
-These errors carry distinct operational costs.
-The stockout rate rises from 34.2\% for adequate orders
-to 44.5\% for undersized orders, while the expiration rate
-increases from 2.5\% to 17.0\% for oversized orders.
+Over-ordering carries a sharp operational cost:
+the complete-window expiration rate increases from 1.6\%
+for adequate orders to 10.3\% for oversized orders,
+whereas undersized and adequate orders show comparable
+lead-time stockout rates (39.7\% versus 40.8\%).
 
 \subsection{Stockout Response}
 \label{sec:recovery}
 
 Difficulties in calibrating replenishment quantities extend
 to stockout recovery.
-Across the 55 rollouts with eligible events,
-LLM agents average 20.9\% on $S_4$, compared with 57.8\%
-for OR-Composite and 85.9\% for the privileged heuristic.
+Across the 54 rollouts with eligible events,
+LLM agents average 28.0\% on $S_4$, compared with 68.9\%
+for OR-Composite and 80.0\% for the privileged heuristic.
 
-At the event level, pooling all 1{,}514 actionable stockouts
+At the event level, pooling all 1{,}282 actionable stockouts
 reveals two recurring failures.
-LLM agents place incorrectly sized orders after 34.3\%
-of stockouts and place no new orders after another 41.9\%.
-Only 23.8\% of stockouts receive adequate replenishment.
+LLM agents place incorrectly sized orders after 28.9\%
+of stockouts and place no new orders after another 39.3\%.
+Only 31.7\% of stockouts receive adequate replenishment.
 
 The consequences extend well beyond the initial stockout.
 Without a new order, sales recover primarily through
-previously scheduled deliveries, meeting only 12.6\% of
+previously scheduled deliveries, meeting only 12.1\% of
 estimated demand over the following seven days.
-An inadequate order raises this figure to 16.5\%, compared
-with 42.2\% following adequate replenishment
+An inadequate order raises this figure to 13.8\%, compared
+with 42.6\% following adequate replenishment
 (Table~\ref{tab:stockout_recovery} in
 Appendix~\ref{appendix:evaluation}).
 
@@ -102,7 +106,7 @@ Appendix~\ref{appendix:evaluation}).
 \centering
 \caption{\textbf{Rank correlations between process scores and survival.}
 The All rollouts column reports Spearman's $\rho$ across
-57 rollouts (55 for $S_4$) with 95\% bootstrap confidence
+57 rollouts (54 for $S_4$) with 95\% bootstrap confidence
 intervals.
 Within reports correlations after subtracting model means
 for the six LLMs evaluated with multiple scaffolds.
@@ -116,51 +120,42 @@ Score & All rollouts [95\% CI] & Within & Seeds \\
 \midrule
 Monitoring $S_1$ & $+0.56$ [$+0.35$, $+0.70$] & $+0.18$ & $0.89$ \\
 Evidence $S_2$ & $+0.57$ [$+0.34$, $+0.74$] & $+0.16$ & $0.90$ \\
-Decision $S_3$ & \bestval{+0.68} [$+0.47$, $+0.82$] & \bestval{+0.73} & $0.92$ \\
+Decision $S_3$ & \bestval{+0.72} [$+0.52$, $+0.85$] & \bestval{+0.69} & $0.93$ \\
 \quad Supplier & $+0.08$ [$-0.18$, $+0.34$] & $-0.26$ & $0.81$ \\
-\quad Pricing & $+0.29$ [$+0.03$, $+0.55$] & $+0.51$ & $0.91$ \\
-\quad Quantity & $+0.66$ [$+0.45$, $+0.81$] & $+0.67$ & $0.94$ \\
-Response $S_4$ & $+0.41$ [$+0.16$, $+0.63$] & $+0.43$ & $0.74$ \\
+\quad Pricing & $+0.31$ [$+0.03$, $+0.56$] & $+0.52$ & $0.90$ \\
+\quad Quantity & $+0.75$ [$+0.56$, $+0.87$] & $+0.65$ & $0.91$ \\
+Response $S_4$ & $+0.43$ [$+0.17$, $+0.66$] & $+0.38$ & $0.83$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Decision quality $S_3$ exhibits the strongest association
-with survival among the four process scores
+Decision quality ($S_3$) correlates most strongly
+with survival among the four stages
 (Table~\ref{tab:survival_association}).
-After accounting for differences across models, its
-correlation rises to 0.73, while those of monitoring and
-evidence collection fall below 0.20.
-Among the three decision components, order quantity
-correlates most strongly with survival ($\rho=0.67$).
-For a given LLM, survival therefore tracks replenishment
-accuracy more closely than additional information gathering.
+Within models, its correlation remains high
+($\rho=0.69$), compared with 0.18 for monitoring
+and 0.16 for evidence collection.
+Order quantity shows the strongest within-model
+association among the decision components
+($\rho=0.65$).
 
-Stockout response $S_4$ captures another aspect of inventory
-management, with a within-model correlation of 0.43.
-Timely replenishment can improve product availability while
-tying up substantial cash in unsold inventory.
-Of the 51 runs that end in bankruptcy, 26 retain positive
-net worth after accounting for inventory.
-Sustained operations therefore require agents to balance
-inventory availability with cash reserves.
+Stockout response ($S_4$) exhibits a weaker
+within-model correlation ($\rho=0.38$).
+Of the 51 bankrupt runs, 26 retain positive final
+net worth, highlighting the importance of balancing
+inventory investment against cash reserves.
 
-The contribution of supplier quality to business outcomes
-depends on replenishment levels.
-A $2\times 3$ ablation on OR-Composite reveals how these
-two decisions interact
+A $2\times3$ ablation on OR-Composite
 (Table~\ref{tab:t13_ablation} in
-Appendix~\ref{appendix:ablation}).
-Severe under-ordering leads to bankruptcy regardless of
-supplier quality.
-At intermediate replenishment levels, quality-based sourcing
-extends mean survival from 138 to 180 days.
-Once replenishment is sufficient, both sourcing policies
-complete all 180 days, but choosing the cheapest
-supplier reduces final net worth by 87.7\%.
-Accurate replenishment thus helps sustain daily operations,
-while supplier quality becomes increasingly important for
-long-term profitability.
+Appendix~\ref{appendix:ablation}) reveals how
+replenishment and sourcing interact.
+Under severe under-ordering, both sourcing rules
+lead to bankruptcy.
+At intermediate replenishment levels, quality-first
+sourcing extends mean survival from 138 to 180 days.
+With calibrated replenishment, both rules sustain
+180 days of operation, but cheapest-quote sourcing
+reduces mean final net worth by 87.7\%.
 
 \subsection{Interventions on LLM Ordering Decisions}
 \label{sec:llm_intervention}

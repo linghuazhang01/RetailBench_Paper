@@ -1,14 +1,18 @@
-RetailBench links long-horizon supermarket outcomes to daily operational
-decisions through a transaction-grounded simulator, a partially
-observable tool interface, and a four-stage diagnostic protocol anchored
-by two reference policies.
-Across 57 rollouts of seven LLMs, only six survive all 180 days, and
-GPT-5.5 attains just 22.9\% of OR-Composite's mean final net worth
-using the same observable store records.
-Trajectory auditing shows that most models monitor sold items and
-collect required records reliably, yet falter when translating evidence
-into actions: miscalibrated order quantities govern early survival,
-while cheapest-quote sourcing erodes long-horizon net worth through
-rating-mediated demand losses.
-Future work can test whether process-level training and explicit
-forecasting tools narrow this execution gap.
+RetailBench evaluates long-horizon supermarket
+management through a transaction-grounded simulator,
+two rule-based reference policies, and a four-stage
+diagnostic framework.
+Across 57 rollouts of seven LLMs, only six complete
+all 180 days, and even GPT-5.5 achieves just 22.9\%
+of OR-Composite's mean final net worth under identical
+information access.
+Most agents reliably collect evidence but struggle
+to translate it into effective decisions.
+Poor quantitative calibration threatens early
+survival through inaccurate replenishment, while
+short-sighted supplier selection erodes long-term
+profitability through declining ratings and demand.
+Correcting both decisions enables DeepSeek-V4-Pro
+and Kimi-K2.6 with ReAct to complete all 180 days,
+closing 65.9\% and 54.3\% of their respective
+net worth gaps to OR-Composite.

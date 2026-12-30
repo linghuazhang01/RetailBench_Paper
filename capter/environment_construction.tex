@@ -171,13 +171,17 @@ contemporaneous quality $\theta_{jkt}$ among available quotes; because
 supplier quality drifts over time, historical returns provide a delayed
 signal.
 
-To evaluate pricing and replenishment under standardized
-demand conditions, we construct a deterministic reference
-demand $\hat d_{jt}(p)$ using Equation~\ref{eq:demand}.
-The reference includes all shelved products and the focal
-item, $\widehat V_{ct}^{(+j)}
-=V_{ct}^{\mathrm{shelf}}\cup\{j\}$, independent of stock
-availability (Appendix~\ref{appendix:evaluation}).
+To evaluate pricing and replenishment, we construct a
+deterministic, state-conditioned reference demand
+$\hat d_{jt}(p)$ from
+Equations~\ref{eq:attraction}--\ref{eq:demand}.
+We omit idiosyncratic noise $\epsilon_{it}$ while
+retaining ratings from the preceding 60 days and
+realized news shocks across all shelved products
+and the focal item,
+$\widehat V_{ct}^{(+j)}=V_{ct}^{\mathrm{shelf}}\cup\{j\}$,
+regardless of stock availability
+(Appendix~\ref{appendix:evaluation}).
 For each eligible price update $a\in\mathcal{B}_{\mathrm{p}}$ with
 reconstructed FIFO refund-adjusted unit cost $\kappa_a$ and reference
 profit $\Pi_a(p)=(p-\kappa_a)\hat d_{jt}(p)$, let $p_a^\star$ denote
